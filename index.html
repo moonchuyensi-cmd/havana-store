@@ -1270,181 +1270,205 @@
   
     /* [BLOCK:RACK_3D_CSS_START] */
     .rack-section {
-      padding: 26px 0 30px;
-      background: linear-gradient(180deg, rgba(235, 247, 247, 0.55) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 34px 0 38px;
+      background: linear-gradient(180deg, #F7FBFB 0%, #EFEFEF 100%);
       border-bottom: 1px solid var(--line);
       overflow: hidden;
     }
-    .rack-head {
+    .rack-eyebrow {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
     }
-    .rack-sub {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: var(--muted);
+    .rack-eyebrow-sep {
+      width: 1px;
+      height: 12px;
+      background: #CBD5E1;
     }
     .rack-stage {
       position: relative;
-      padding-top: 22px;
-      perspective: 1100px;
+      padding-top: 12px;
     }
     .rack-bar {
       position: absolute;
-      top: 10px;
+      top: 12px;
       left: 0;
       right: 0;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 48%, #475569 100%);
-      box-shadow: 0 4px 10px rgba(22, 34, 34, 0.16);
+      height: 4px;
+      background: linear-gradient(180deg, #94A3B8 0%, #475569 55%, #CBD5E1 100%);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
       z-index: 2;
     }
-    .rack-bar::before, .rack-bar::after {
-      content: "";
-      position: absolute;
-      top: -3px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--mint-dark);
-      border: 2px solid #fff;
-    }
-    .rack-bar::before { left: 4px; }
-    .rack-bar::after { right: 4px; }
     .rack-rail {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      justify-content: flex-start;
+      gap: 14px;
       overflow-x: auto;
-      padding: 16px 24px 26px;
+      padding: 4px 20px 22px;
       scrollbar-width: none;
-      scroll-snap-type: x proximity;
     }
     .rack-rail::-webkit-scrollbar { display: none; }
     @media (min-width: 960px) {
       .rack-rail {
         justify-content: center;
         overflow-x: visible;
-        padding: 16px 10px 28px;
+        gap: 18px;
+        padding: 4px 12px 24px;
       }
     }
     .rack-item {
       position: relative;
-      flex: 0 0 132px;
-      scroll-snap-align: center;
-      transform-style: preserve-3d;
-      transform-origin: top center;
-      transform: rotateY(-34deg) scale(0.92);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.35s ease, z-index 0.1s;
+      flex: 0 0 68px;
+      width: 68px;
+      transition: flex-basis 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
       cursor: pointer;
-      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
     }
     @media (min-width: 768px) {
-      .rack-item { flex: 0 0 144px; }
+      .rack-item {
+        flex: 0 0 82px;
+        width: 82px;
+      }
     }
-    .rack-item.active, .rack-item:hover {
-      transform: rotateY(0deg) scale(1.08) translateY(6px);
-      z-index: 10;
+    .rack-item.active {
+      flex: 0 0 186px;
+      width: 186px;
+      z-index: 5;
+    }
+    @media (min-width: 768px) {
+      .rack-item.active {
+        flex: 0 0 228px;
+        width: 228px;
+      }
+    }
+    .rack-hanger {
+      position: relative;
+      width: 100%;
+      height: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
     }
     .rack-hook {
-      width: 24px;
-      height: 22px;
-      margin: -20px auto 0;
-      border: 3px solid #64748B;
+      width: 12px;
+      height: 16px;
+      border: 2.5px solid #334155;
       border-bottom: 0;
-      border-radius: 14px 14px 0 0;
-      position: relative;
+      border-radius: 10px 10px 0 0;
+      margin-top: -4px;
       z-index: 3;
+      background: transparent;
     }
-    .rack-clip {
-      width: 56%;
-      height: 7px;
-      margin: 0 auto;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #CBD5E1, #64748B, #CBD5E1);
+    .rack-shoulder {
+      width: 44px;
+      height: 10px;
+      border-top: 3px solid #1E293B;
+      border-radius: 50% 50% 0 0;
+      margin-top: -1px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rack-item.active .rack-shoulder {
+      width: 112px;
     }
     .rack-garment {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 248px;
       border-radius: 12px;
       overflow: hidden;
       background: #fff;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 12px 24px rgba(22, 34, 34, 0.14);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
+      border: 2px solid transparent;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+      filter: brightness(0.92) saturate(0.88);
     }
-    .rack-item.active .rack-garment, .rack-item:hover .rack-garment {
+    @media (min-width: 768px) {
+      .rack-garment { height: 292px; }
+    }
+    .rack-item.active .rack-garment {
       border-color: var(--mint);
-      box-shadow: 0 18px 34px rgba(74, 158, 157, 0.3);
+      box-shadow: 0 20px 38px rgba(22, 34, 34, 0.18);
+      filter: brightness(1) saturate(1);
     }
     .rack-garment img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
-    .rack-tag {
+    .rack-pill-badge {
       position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 6px;
-      padding: 6px 8px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(138, 210, 209, 0.5);
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 20, 22, 0.84);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      z-index: 3;
     }
-    .rack-item.active .rack-tag, .rack-item:hover .rack-tag {
-      opacity: 1;
-      transform: translateY(0);
+    .rack-pill-badge.new {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
     }
-    .rack-tag-name {
-      font-size: 11px;
+    .rack-pill-badge.sale {
+      background: var(--danger);
+      color: #fff;
+    }
+    .rack-caption {
+      margin-top: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .rack-cap-title {
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 0;
     }
-    .rack-tag-price {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--mint-dark);
-      margin-top: 2px;
+    .rack-cap-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
     }
-    .rack-spotlight {
-      margin-top: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(138, 210, 209, 0.45);
-      flex-wrap: wrap;
-    }
-    .rack-spot-btn {
-      border: 0;
-      background: var(--mint);
+    .rack-cap-btn {
+      margin-top: 6px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
       color: var(--ink);
-      padding: 8px 16px;
+      padding: 9px 22px;
       border-radius: var(--radius-pill);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .rack-cap-btn:hover {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
     }
     /* [BLOCK:RACK_3D_CSS_END] */
 
@@ -1601,18 +1625,18 @@
   <!-- [BLOCK:RACK_3D_START] -->
   <section class="rack-section" id="rackSection">
     <div class="container">
-      <div class="rack-head">
-        <div>
-          <h2 class="section-title">SÀO ĐỒ NỔI BẬT • GẠT CHỌN NHƯ TẠI SHOP</h2>
-          <p class="rack-sub">Chạm hoặc rê chuột vào từng móc đồ để xoay xem mặt trước và chọn nhanh mẫu yêu thích</p>
-        </div>
-        <span class="section-count">Tự động cập nhật từ Sapo</span>
+      <div class="rack-eyebrow">
+        <span>BỘ SƯU TẬP MỚI</span>
+        <span class="rack-eyebrow-sep"></span>
+        <span>THỜI TRANG NỮ HAVANA</span>
       </div>
-      <div class="rack-stage">
-        <div class="rack-bar"></div>
-        <div class="rack-rail" id="rackRail"></div>
-      </div>
-      <div class="rack-spotlight" id="rackSpotlight"></div>
+    </div>
+    <div class="rack-stage">
+      <div class="rack-bar"></div>
+      <div class="rack-rail" id="rackRail"></div>
+    </div>
+    <div class="container">
+      <div class="rack-caption" id="rackSpotlight"></div>
     </div>
   </section>
   <!-- [BLOCK:RACK_3D_END] -->
@@ -2386,14 +2410,9 @@
       if (!box || !rackItems.length) return;
       const p = rackItems[activeRackIdx] || rackItems[0];
       box.innerHTML = `
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:11px;font-weight:800;color:var(--mint-dark);">${p.code} • ${getBranchSummaryText(p)}</div>
-          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;">${p.name}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <strong class="num" style="font-size:16px;color:var(--ink);">${formatVND(p.price)}</strong>
-          <button class="rack-spot-btn" onclick="openDetailModal('${p.code}')">Xem chi tiết →</button>
-        </div>
+        <h3 class="rack-cap-title">${p.name}</h3>
+        <p class="rack-cap-sub num">${p.code} • <strong>${formatVND(p.price)}</strong> • ${getBranchSummaryText(p)}</p>
+        <button class="rack-cap-btn" onclick="openDetailModal('${p.code}')">Xem chi tiết sản phẩm</button>
       `;
     }
 
@@ -2413,27 +2432,32 @@
       const sec = document.getElementById('rackSection');
       if (!rail || !sec) return;
       const valid = (catalog.products || []).filter(p => (Number(p.stock) || 0) > 3);
-      rackItems = valid.slice(0, 8);
+      rackItems = valid.slice(0, 7);
       if (!rackItems.length) {
         sec.style.display = 'none';
         return;
       }
       sec.style.display = 'block';
-      activeRackIdx = Math.min(2, rackItems.length - 1);
+      activeRackIdx = Math.floor(rackItems.length / 2);
       rail.innerHTML = rackItems.map((p, idx) => {
         const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/EBF7F7/162222?text=HAVANA';
+        const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
+        let badge = '';
+        if (pct > 0) badge = `<span class="rack-pill-badge sale num">-${pct}%</span>`;
+        else if (p.is_new) badge = `<span class="rack-pill-badge new">MỚI</span>`;
+        else if ((Number(p.stock) || 0) <= 8) badge = `<span class="rack-pill-badge num">CÒN ${p.stock}</span>`;
+
         return `
           <div class="rack-item ${idx === activeRackIdx ? 'active' : ''}"
                onmouseenter="selectRackItem(${idx}, false)"
                onclick="selectRackItem(${idx}, true)">
-            <div class="rack-hook"></div>
-            <div class="rack-clip"></div>
+            <div class="rack-hanger">
+              <div class="rack-hook"></div>
+              <div class="rack-shoulder"></div>
+            </div>
             <div class="rack-garment">
+              ${badge}
               <img src="${img}" alt="${p.name}" loading="lazy" />
-              <div class="rack-tag">
-                <div class="rack-tag-name">${p.name}</div>
-                <div class="rack-tag-price num">${formatVND(p.price)}</div>
-              </div>
             </div>
           </div>
         `;
@@ -2455,6 +2479,7 @@
       }
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
       renderNavs();
+      renderInteractiveRack();
       renderProducts();
       updateCartUI();
     }
