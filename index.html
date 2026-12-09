@@ -1935,6 +1935,318 @@
     }
     /* [BLOCK:YODY_CONVERSION_CSS_END] */
 
+  
+    /* [BLOCK:COMPACT_SIDEBAR_CSS_START] */
+    /* Compact Scale & Tighter Proportions */
+    .container {
+      max-width: 1240px;
+      padding: 0 12px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 20px; }
+    }
+    .marquee-bar {
+      padding: 5px 0 !important;
+      font-size: 10px !important;
+    }
+    .header-inner {
+      height: 50px !important;
+    }
+    .brand-logo-badge {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 8px !important;
+    }
+    .brand-text {
+      font-size: 16px !important;
+      letter-spacing: 0.14em !important;
+    }
+    .icon-btn {
+      height: 32px !important;
+      min-width: 32px !important;
+      font-size: 11.5px !important;
+      padding: 0 9px !important;
+    }
+
+    /* Compact Hero Slider (much shorter, no giant vertical bloat) */
+    .hero-grid {
+      padding: 14px 0 26px !important;
+      gap: 14px !important;
+    }
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr !important;
+        padding: 20px 0 28px !important;
+        gap: 24px !important;
+      }
+    }
+    .hero-eyebrow {
+      font-size: 10px !important;
+      padding: 3px 8px !important;
+    }
+    .hero-title {
+      font-size: 20px !important;
+      margin: 6px 0 6px !important;
+      line-height: 1.15 !important;
+    }
+    @media (min-width: 768px) {
+      .hero-title { font-size: 28px !important; }
+    }
+    .hero-desc {
+      font-size: 12px !important;
+      margin: 0 0 12px !important;
+      line-height: 1.45 !important;
+    }
+    .btn-editorial {
+      padding: 8px 14px !important;
+      font-size: 11px !important;
+    }
+    .hero-visual-strip {
+      gap: 8px !important;
+      max-width: 340px;
+      margin-left: auto;
+    }
+    .hero-card {
+      aspect-ratio: 4 / 4.2 !important;
+      border-radius: 10px !important;
+    }
+    .hero-card-label {
+      font-size: 10px !important;
+      padding: 3px 7px !important;
+    }
+
+    /* Compact Trust Bar */
+    .trust-bar {
+      padding: 8px 0 !important;
+    }
+    .trust-item {
+      padding: 6px 9px !important;
+      border-radius: 9px !important;
+      gap: 7px !important;
+    }
+    .trust-ico {
+      width: 26px !important;
+      height: 26px !important;
+      font-size: 13px !important;
+      border-radius: 7px !important;
+    }
+    .trust-title { font-size: 11.5px !important; }
+    .trust-sub { font-size: 10px !important; }
+
+    /* Mobile-only sticky filter bar (hidden on desktop because desktop uses Left Sidebar) */
+    .filter-sticky {
+      top: 50px !important;
+    }
+    @media (min-width: 960px) {
+      .filter-sticky {
+        display: none !important;
+      }
+      .filter-sticky.search-open-desktop {
+        display: block !important;
+      }
+      .filter-sticky.search-open-desktop .niche-strip,
+      .filter-sticky.search-open-desktop .toolbar-row,
+      .filter-sticky.search-open-desktop .quick-filter-row {
+        display: none !important;
+      }
+    }
+
+    /* 2-Column Storefront Layout: Left Category Sidebar + Main Product Grid */
+    .catalog-section {
+      padding: 16px 0 44px !important;
+    }
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .shop-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 22px;
+      }
+    }
+
+    /* Left Category Sidebar (Desktop) */
+    .cat-sidebar {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .cat-sidebar {
+        display: block;
+        position: sticky;
+        top: 66px;
+        max-height: calc(100vh - 82px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        background: #FFFFFF;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+      }
+    }
+    .sb-block {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sb-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+    .sb-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .sb-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sb-cat-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sb-cat-btn:hover {
+      background: var(--mint-soft);
+      color: var(--ink);
+    }
+    .sb-cat-btn.active {
+      background: var(--mint);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .sb-cat-count {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+    .sb-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 0 4px 12px;
+      margin-left: 8px;
+      border-left: 2px solid var(--mint-soft);
+    }
+    .sb-sub-btn {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sb-sub-btn:hover { color: var(--ink); background: #F7FBFB; }
+    .sb-sub-btn.active {
+      color: var(--mint-dark);
+      font-weight: 700;
+      background: var(--mint-soft);
+    }
+    .sb-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .sb-pill {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sb-pill:hover { border-color: var(--mint-deep); }
+    .sb-pill.active {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Compact Section Head & Product Grid */
+    .section-head-editorial {
+      margin-bottom: 12px !important;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      font-size: 17px !important;
+    }
+    .section-subtitle {
+      display: none !important;
+    }
+    .product-grid {
+      gap: 18px 10px !important;
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 22px 14px !important;
+      }
+      .product-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 24px 16px !important;
+      }
+    }
+    .p-media {
+      border-radius: 10px !important;
+      margin-bottom: 7px !important;
+    }
+    .p-quick-fab {
+      height: 30px !important;
+      min-width: 30px !important;
+      font-size: 12px !important;
+      right: 7px !important;
+      bottom: 7px !important;
+    }
+    .p-swatches {
+      gap: 5px !important;
+      margin-bottom: 5px !important;
+      min-height: 14px !important;
+    }
+    .swatch-dot {
+      width: 12px !important;
+      height: 12px !important;
+    }
+    .p-name {
+      font-size: 12.5px !important;
+    }
+    .p-price {
+      font-size: 13px !important;
+    }
+    .p-meta-sub {
+      font-size: 10.5px !important;
+    }
+    /* [BLOCK:COMPACT_SIDEBAR_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -2122,35 +2434,11 @@
   </section>
   <!-- [BLOCK:TRUST_BAR_END] -->
 
-  <!-- [BLOCK:FLASH_SALE_START] -->
-  <section class="flash-section" id="flashSection" style="display:none;">
-    <div class="container">
-      <div class="flash-head">
-        <div class="flash-title-wrap">
-          <span class="flash-badge">⚡ ƯU ĐÃI FLASH SALE</span>
-          <div class="flash-timer num">
-            <span>Kết thúc sau</span>
-            <span class="timer-box" id="fsHour">00</span>:
-            <span class="timer-box" id="fsMin">00</span>:
-            <span class="timer-box" id="fsSec">00</span>
-          </div>
-        </div>
-        <button class="flash-more-btn" onclick="jumpToNiche('goc-sale')">Xem tất cả deal →</button>
-      </div>
-      <div class="flash-rail" id="flashRail"></div>
-    </div>
-  </section>
-  <!-- [BLOCK:FLASH_SALE_END] -->
+  
 
   
 
-    <!-- [BLOCK:VISUAL_CAT_START] -->
-  <section class="visual-cat-section">
-    <div class="container">
-      <div class="visual-cat-strip" id="visualCatStrip"></div>
-    </div>
-  </section>
-  <!-- [BLOCK:VISUAL_CAT_END] -->
+    
 
   <!-- [BLOCK:FILTER_NAV_START] -->
   <div class="filter-sticky" id="catalogAnchor">
@@ -2195,22 +2483,59 @@
   <!-- [BLOCK:PRODUCT_GRID_START] -->
   <main class="catalog-section">
     <div class="container">
-      <div class="section-head-editorial">
-        <div>
-          <div class="title-with-count">
-            <h2 class="section-title" id="sectionTitle">TẤT CẢ SẢN PHẨM</h2>
-            <span class="count-circle num" id="resultCount">0</span>
+      <div class="shop-layout">
+        <aside class="cat-sidebar" id="catSidebar">
+          <div class="sb-block">
+            <div class="sb-title">Danh mục sản phẩm</div>
+            <div class="sb-cat-list" id="sidebarCatList"></div>
           </div>
-          <p class="section-subtitle">Thiết kế nữ tính, tinh tế và dễ phối cho mọi khoảnh khắc hằng ngày cùng Havana.</p>
-        </div>
-        <div class="view-controls">
-          <div class="grid-toggle" aria-label="Đổi kiểu lưới">
-            <button id="btnCols4" class="active" onclick="setGridCols(4)" title="4 cột">::::</button>
-            <button id="btnCols3" onclick="setGridCols(3)" title="3 cột lớn">:::</button>
+          <div class="sb-block">
+            <div class="sb-title">Khoảng giá</div>
+            <div class="sb-pill-grid" id="sidebarPriceList">
+              <button class="sb-pill active" data-price="all" onclick="setPriceRange('all')">Tất cả</button>
+              <button class="sb-pill num" data-price="under200" onclick="setPriceRange('under200')">Dưới 200k</button>
+              <button class="sb-pill num" data-price="200to400" onclick="setPriceRange('200to400')">200k – 400k</button>
+              <button class="sb-pill num" data-price="over400" onclick="setPriceRange('over400')">Trên 400k</button>
+            </div>
           </div>
+          <div class="sb-block">
+            <div class="sb-title">Kích cỡ (Size)</div>
+            <div class="sb-pill-grid" id="sidebarSizeList">
+              <button class="sb-pill active" data-size="all" onclick="setSizeFilter('all')">Mọi size</button>
+              <button class="sb-pill" data-size="S" onclick="setSizeFilter('S')">S</button>
+              <button class="sb-pill" data-size="M" onclick="setSizeFilter('M')">M</button>
+              <button class="sb-pill" data-size="L" onclick="setSizeFilter('L')">L</button>
+              <button class="sb-pill" data-size="Freesize" onclick="setSizeFilter('Freesize')">FS</button>
+              <button class="sb-pill num" data-size="35" onclick="setSizeFilter('35')">35</button>
+              <button class="sb-pill num" data-size="36" onclick="setSizeFilter('36')">36</button>
+              <button class="sb-pill num" data-size="37" onclick="setSizeFilter('37')">37</button>
+              <button class="sb-pill num" data-size="38" onclick="setSizeFilter('38')">38</button>
+              <button class="sb-pill num" data-size="39" onclick="setSizeFilter('39')">39</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="shop-main">
+          <div class="section-head-editorial">
+            <div class="title-with-count">
+              <h2 class="section-title" id="sectionTitle">TẤT CẢ SẢN PHẨM</h2>
+              <span class="count-circle num" id="resultCount">0</span>
+            </div>
+            <div class="view-controls">
+              <select class="sort-select" id="desktopSortSelect" onchange="handleSort(this.value)">
+                <option value="default">Sắp xếp: Mặc định</option>
+                <option value="price-asc">Giá: Thấp → Cao</option>
+                <option value="price-desc">Giá: Cao → Thấp</option>
+              </select>
+              <div class="grid-toggle" aria-label="Đổi kiểu lưới">
+                <button id="btnCols4" class="active" onclick="setGridCols(4)" title="4 cột">::::</button>
+                <button id="btnCols3" onclick="setGridCols(3)" title="3 cột lớn">:::</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
         </div>
       </div>
-      <div class="product-grid" id="productGrid"></div>
     </div>
   </main>
   <!-- [BLOCK:PRODUCT_GRID_END] -->
@@ -2595,7 +2920,7 @@
         </button>
       `).join('');
       renderSubChips();
-      renderVisualCats();
+      renderSidebarCats();
     }
     function renderSubChips() {
       const wrap = document.getElementById('subChips');
@@ -2626,14 +2951,16 @@
       currentPage = 1;
       activeSub = id;
       renderSubChips();
+      renderSidebarCats();
       renderProducts();
     }
     function toggleSearch() {
       const box = document.getElementById('searchCollapse');
+      const sticky = document.getElementById('catalogAnchor');
       const isOpen = box.classList.toggle('open');
+      if (sticky) sticky.classList.toggle('search-open-desktop', isOpen);
       if (isOpen) {
-        document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => document.getElementById('searchInput').focus(), 200);
+        setTimeout(() => document.getElementById('searchInput').focus(), 150);
       }
     }
     function handleSearch(val) {
@@ -2651,9 +2978,54 @@
     function handleSort(val) {
       currentPage = 1;
       sortMode = val;
+      const s1 = document.getElementById('sortSelect');
+      const s2 = document.getElementById('desktopSortSelect');
+      if (s1 && s1.value !== val) s1.value = val;
+      if (s2 && s2.value !== val) s2.value = val;
       renderProducts();
     }
     /* [BLOCK:NAV_JS_END] */
+
+    /* [BLOCK:SIDEBAR_JS_START] */
+    function countForNiche(nicheId) {
+      const valid = (catalog.products || []).filter(p => {
+        if ((Number(p.stock) || 0) <= 3) return false;
+        if (p.created_on && Number(String(p.created_on).slice(0, 4)) < 2026) return false;
+        return true;
+      });
+      if (nicheId === 'all') return valid.length;
+      if (nicheId === 'hang-moi') return valid.filter(p => p.is_new).length;
+      if (nicheId === 'goc-sale') return valid.filter(p => p.is_sale).length;
+      return valid.filter(p => p.niche === nicheId).length;
+    }
+
+    function renderSidebarCats() {
+      const wrap = document.getElementById('sidebarCatList');
+      if (!wrap) return;
+      wrap.innerHTML = NICHES.map(n => {
+        const isAct = activeNiche === n.id;
+        const cnt = countForNiche(n.id);
+        const subHtml = (isAct && n.subs && n.subs.length) ? `
+          <div class="sb-sub-list">
+            ${n.subs.map(s => `
+              <button class="sb-sub-btn ${activeSub === s.id ? 'active' : ''}" onclick="selectSub('${s.id}')">${s.label}</button>
+            `).join('')}
+          </div>
+        ` : '';
+        return `
+          <div>
+            <button class="sb-cat-btn ${isAct ? 'active' : ''}" onclick="selectNiche('${n.id}')">
+              <span>${n.label}</span>
+              <span class="sb-cat-count num">${cnt}</span>
+            </button>
+            ${subHtml}
+          </div>
+        `;
+      }).join('');
+    }
+    /* [BLOCK:SIDEBAR_JS_END] */
+
+
 
         /* [BLOCK:PAGINATION_JS_START] */
     const ITEMS_PER_PAGE = 24;
@@ -3200,7 +3572,7 @@
     function setPriceRange(range) {
       currentPage = 1;
       priceRangeFilter = range;
-      document.querySelectorAll('#quickFilterRow [data-price]').forEach(btn => {
+      document.querySelectorAll('[data-price]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-price') === range);
       });
       renderProducts();
@@ -3209,7 +3581,7 @@
     function setSizeFilter(sz) {
       currentPage = 1;
       sizeFilter = sz;
-      document.querySelectorAll('#quickFilterRow [data-size]').forEach(btn => {
+      document.querySelectorAll('[data-size]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-size') === sz);
       });
       renderProducts();
