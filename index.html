@@ -1622,6 +1622,84 @@
     }
     /* [BLOCK:EDITORIAL_ALIGNE_CSS_END] */
 
+  
+    /* [BLOCK:UNIVERSAL_MOBILE_CSS_START] */
+    html, body {
+      max-width: 100vw;
+      overflow-x: clip !important;
+      overscroll-behavior-y: none;
+    }
+    img, video, svg { max-width: 100%; }
+    .container, .site-header, .filter-sticky, .hero-slider, .catalog-section {
+      max-width: 100vw;
+    }
+    .detail-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .share-link-btn {
+      border: 1px solid var(--line);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .phone-hint {
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 600;
+      min-height: 15px;
+    }
+    .phone-hint.ok { color: #0F766E; }
+    .phone-hint.warn { color: #D97706; }
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid var(--mint-deep);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      background: #FFFFFF;
+      color: var(--mint-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover { background: var(--mint-soft); }
+    .carousel-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      background: rgba(20, 20, 22, 0.35);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+    }
+    .carousel-dot.active {
+      background: var(--mint);
+      width: 16px;
+      border-radius: 999px;
+    }
+    /* [BLOCK:UNIVERSAL_MOBILE_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -2025,6 +2103,165 @@
     }
     /* [BLOCK:UTILS_END] */
 
+    /* [BLOCK:UNIVERSAL_WEBAPP_JS_START] */
+    function normalizeVN(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    }
+
+    function copyProductDeepLink(code) {
+      const url = `${location.origin}${location.pathname}?sp=${encodeURIComponent(code)}`;
+      copyTextSync(url);
+      showToast(`Đã copy link sản phẩm ${code}!`);
+    }
+
+    function checkDeepLinkOnLoad() {
+      const params = new URLSearchParams(location.search);
+      const sp = (params.get('sp') || '').trim().toUpperCase();
+      if (!sp) return;
+      const found = (catalog.products || []).find(p => (p.code || '').toUpperCase() === sp);
+      if (found) openDetailModal(found.code);
+    }
+
+    function validatePhoneSoft(val) {
+      const digits = String(val || '').replace(/\D/g, '');
+      const hint = document.getElementById('phoneHint');
+      if (!hint) return;
+      if (!digits.length) {
+        hint.textContent = '';
+        hint.className = 'phone-hint';
+      } else if (/^0\d{9}$/.test(digits)) {
+        hint.textContent = '✓ SĐT 10 số hợp lệ';
+        hint.className = 'phone-hint ok';
+      } else {
+        hint.textContent = `Gợi ý: SĐT Việt Nam gồm 10 số bắt đầu bằng 0 (hiện có ${digits.length} số)`;
+        hint.className = 'phone-hint warn';
+      }
+    }
+
+    let detailTouchStartX = 0;
+    function bindDetailSwipe() {
+      const box = document.getElementById('detailCarouselBox');
+      if (!box) return;
+      box.addEventListener('touchstart', (e) => {
+        detailTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - detailTouchStartX;
+        if (Math.abs(dx) > 40) stepSlide(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    async function exportBillImage() {
+      snapshotCustomerDraft();
+      if (!cart.length) {
+        showToast('Giỏ hàng đang trống!');
+        return;
+      }
+      const { name, phone, address, note } = customerDraft;
+      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const W = 720;
+      const itemH = 68;
+      const H = Math.max(540, 340 + cart.length * itemH + (note ? 36 : 0));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header mint bar
+      ctx.fillStyle = '#8AD2D1';
+      ctx.fillRect(0, 0, W, 118);
+
+      ctx.fillStyle = '#162222';
+      ctx.font = '800 34px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('HAVANA OFFICIAL', 36, 58);
+      ctx.font = '600 16px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('PHIẾU ĐẶT HÀNG • 93–95 HỒ PHI TÍCH, ĐÀ NẴNG', 36, 90);
+
+      // Customer info
+      let y = 156;
+      ctx.fillStyle = '#162222';
+      ctx.font = '700 18px "Be Vietnam Pro", sans-serif';
+      ctx.fillText(`Khách hàng: ${name || '(Chưa nhập)'}`, 36, y); y += 30;
+      ctx.font = '600 16px "Be Vietnam Pro", sans-serif';
+      ctx.fillStyle = '#3D5252';
+      ctx.fillText(`SĐT / Zalo: ${phone || '(Chưa nhập)'}`, 36, y); y += 28;
+      const addrText = `Địa chỉ: ${address || '(Chưa nhập)'}`;
+      ctx.fillText(addrText.length > 62 ? addrText.slice(0, 62) + '…' : addrText, 36, y); y += 28;
+      if (note && note.trim()) {
+        ctx.fillText(`Ghi chú: ${note.trim().slice(0, 58)}`, 36, y); y += 28;
+      }
+
+      // Divider
+      y += 8;
+      ctx.strokeStyle = '#DCEBEB';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(36, y); ctx.lineTo(W - 36, y); ctx.stroke();
+      y += 32;
+
+      // Items
+      cart.forEach((it, idx) => {
+        ctx.fillStyle = '#162222';
+        ctx.font = '700 17px "Be Vietnam Pro", sans-serif';
+        const title = `${idx + 1}. [${it.code}] ${it.name}`;
+        ctx.fillText(title.length > 46 ? title.slice(0, 46) + '…' : title, 36, y);
+
+        ctx.fillStyle = '#6B7F7F';
+        ctx.font = '500 15px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(`${it.color} / Size ${it.size} • SL: ${it.qty}`, 36, y + 24);
+
+        ctx.fillStyle = '#2C6E6D';
+        ctx.font = '800 18px "Be Vietnam Pro", sans-serif';
+        const priceStr = formatVND(it.price * it.qty);
+        const tw = ctx.measureText(priceStr).width;
+        ctx.fillText(priceStr, W - 36 - tw, y + 10);
+        y += itemH;
+      });
+
+      // Total box
+      ctx.fillStyle = '#EBF7F7';
+      ctx.fillRect(36, y + 4, W - 72, 68);
+      ctx.fillStyle = '#162222';
+      ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('TỔNG TẠM TÍNH', 56, y + 46);
+      ctx.fillStyle = '#2C6E6D';
+      ctx.font = '800 26px "Be Vietnam Pro", sans-serif';
+      const totStr = formatVND(totalAmt);
+      const totW = ctx.measureText(totStr).width;
+      ctx.fillText(totStr, W - 56 - totW, y + 47);
+
+      // Share or download PNG
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], `bill-havana-${Date.now()}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'Đơn hàng Havana' });
+            showToast('Đã chia sẻ ảnh Bill Havana!');
+            return;
+          } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        showToast('Đã tải ảnh Bill Havana về máy!');
+      }, 'image/png');
+    }
+    /* [BLOCK:UNIVERSAL_WEBAPP_JS_END] */
+
+
+
     /* [BLOCK:NAV_JS_START] */
     function renderNavs() {
       const desktop = document.getElementById('desktopNav');
@@ -2222,8 +2459,9 @@
         if (!['all', 'hang-moi', 'goc-sale'].includes(activeNiche) && p.niche !== activeNiche) return false;
         if (activeSub !== 'all' && p.sub_niche !== activeSub) return false;
         if (searchQuery) {
-          const hay = (p.code + ' ' + p.name).toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
+          const qNorm = normalizeVN(searchQuery);
+          const hay = normalizeVN(p.code + ' ' + p.name + ' ' + (p.colors || []).join(' '));
+          if (!hay.includes(qNorm)) return false;
         }
         return true;
       });
@@ -2385,14 +2623,20 @@
         : `<img src="${cur.src}" alt="${p.name}" onclick="openLightbox('${cur.src}')" />`;
 
       document.getElementById('detailContent').innerHTML = `
-        <div class="carousel-box">
+        <div class="carousel-box" id="detailCarouselBox">
           ${mediaHtml}
           ${slides.length > 1 ? `
             <button class="carousel-nav carousel-prev" onclick="stepSlide(-1)">‹</button>
             <button class="carousel-nav carousel-next" onclick="stepSlide(1)">›</button>
+            <div class="carousel-dots">
+              ${slides.map((_, i) => `<span class="carousel-dot ${i === detailSlideIndex ? 'active' : ''}"></span>`).join('')}
+            </div>
           ` : ''}
         </div>
-        <div style="font-size:11px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em;">${p.code} • CHẠM ẢNH ĐỂ PHÓNG TO</div>
+        <div class="detail-top-bar">
+          <div style="font-size:11px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em;">${p.code} • CHẠM ẢNH ĐỂ PHÓNG TO</div>
+          <button class="share-link-btn" onclick="copyProductDeepLink('${p.code}')">🔗 Copy link</button>
+        </div>
         <h2 style="margin:4px 0 6px;font-size:18px;line-height:1.3;">${p.name}</h2>
         <div style="display:flex;align-items:baseline;gap:8px;">
           <strong class="num" style="font-size:20px;">${formatVND(p.price)}</strong>
@@ -2414,8 +2658,11 @@
           `).join('')}
         </div>
 
+        ${renderBranchStocksHtml(p)}
+
         <button class="btn-primary" onclick="addToCart()">Thêm vào giỏ • ${formatVND(p.price)}</button>
       `;
+      bindDetailSwipe();
     }
     function addToCart() {
       if (!activeDetail) return;
@@ -2433,6 +2680,7 @@
       });
       saveCart();
       updateCartUI();
+      checkDeepLinkOnLoad();
       renderProducts();
       closeDetailModal();
       showToast(`Đã thêm ${activeDetail.code} vào giỏ`);
@@ -2518,7 +2766,8 @@
         </div>
         <div class="field">
           <label for="custPhone">Số điện thoại (Zalo) *</label>
-          <input id="custPhone" type="tel" placeholder="VD: 0905xxxxxx" value="${customerDraft.phone || ''}" oninput="snapshotCustomerDraft()" />
+          <input id="custPhone" type="tel" inputmode="numeric" placeholder="VD: 0905xxxxxx" value="${customerDraft.phone || ''}" oninput="snapshotCustomerDraft(); validatePhoneSoft(this.value)" />
+          <div id="phoneHint" class="phone-hint"></div>
         </div>
         <div class="field">
           <label for="custAddr">Địa chỉ nhận hàng *</label>
@@ -2530,7 +2779,9 @@
         </div>
 
         <button class="btn-primary" onclick="submitOrder()">Copy Đơn & Mở Zalo Chốt Đơn</button>
+        <button class="btn-secondary" onclick="exportBillImage()">🖼️ Lưu / Chia sẻ Ảnh Bill Havana</button>
       `;
+      validatePhoneSoft(customerDraft.phone || '');
     }
     function submitOrder() {
       snapshotCustomerDraft();
