@@ -1268,209 +1268,7 @@
     /* [BLOCK:PATCH03_THEME_BLUR_PAGE_CSS_END] */
 
   
-    /* [BLOCK:RACK_3D_CSS_START] */
-    .rack-section {
-      padding: 34px 0 38px;
-      background: linear-gradient(180deg, #F7FBFB 0%, #EFEFEF 100%);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .rack-eyebrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 24px;
-    }
-    .rack-eyebrow-sep {
-      width: 1px;
-      height: 12px;
-      background: #CBD5E1;
-    }
-    .rack-stage {
-      position: relative;
-      padding-top: 12px;
-    }
-    .rack-bar {
-      position: absolute;
-      top: 12px;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(180deg, #94A3B8 0%, #475569 55%, #CBD5E1 100%);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
-      z-index: 2;
-    }
-    .rack-rail {
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 4px 20px 22px;
-      scrollbar-width: none;
-    }
-    .rack-rail::-webkit-scrollbar { display: none; }
-    @media (min-width: 960px) {
-      .rack-rail {
-        justify-content: center;
-        overflow-x: visible;
-        gap: 18px;
-        padding: 4px 12px 24px;
-      }
-    }
-    .rack-item {
-      position: relative;
-      flex: 0 0 68px;
-      width: 68px;
-      transition: flex-basis 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      user-select: none;
-    }
-    @media (min-width: 768px) {
-      .rack-item {
-        flex: 0 0 82px;
-        width: 82px;
-      }
-    }
-    .rack-item.active {
-      flex: 0 0 186px;
-      width: 186px;
-      z-index: 5;
-    }
-    @media (min-width: 768px) {
-      .rack-item.active {
-        flex: 0 0 228px;
-        width: 228px;
-      }
-    }
-    .rack-hanger {
-      position: relative;
-      width: 100%;
-      height: 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-    }
-    .rack-hook {
-      width: 12px;
-      height: 16px;
-      border: 2.5px solid #334155;
-      border-bottom: 0;
-      border-radius: 10px 10px 0 0;
-      margin-top: -4px;
-      z-index: 3;
-      background: transparent;
-    }
-    .rack-shoulder {
-      width: 44px;
-      height: 10px;
-      border-top: 3px solid #1E293B;
-      border-radius: 50% 50% 0 0;
-      margin-top: -1px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .rack-item.active .rack-shoulder {
-      width: 112px;
-    }
-    .rack-garment {
-      position: relative;
-      width: 100%;
-      height: 248px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14);
-      border: 2px solid transparent;
-      transition: box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
-      filter: brightness(0.92) saturate(0.88);
-    }
-    @media (min-width: 768px) {
-      .rack-garment { height: 292px; }
-    }
-    .rack-item.active .rack-garment {
-      border-color: var(--mint);
-      box-shadow: 0 20px 38px rgba(22, 34, 34, 0.18);
-      filter: brightness(1) saturate(1);
-    }
-    .rack-garment img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-    .rack-pill-badge {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 20, 22, 0.84);
-      color: #fff;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      z-index: 3;
-    }
-    .rack-pill-badge.new {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--ink);
-    }
-    .rack-pill-badge.sale {
-      background: var(--danger);
-      color: #fff;
-    }
-    .rack-caption {
-      margin-top: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .rack-cap-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0;
-    }
-    .rack-cap-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .rack-cap-btn {
-      margin-top: 6px;
-      border: 1px solid #CBD5E1;
-      background: #FFFFFF;
-      color: var(--ink);
-      padding: 9px 22px;
-      border-radius: var(--radius-pill);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .rack-cap-btn:hover {
-      background: var(--mint);
-      border-color: var(--mint);
-      color: var(--ink);
-    }
-    /* [BLOCK:RACK_3D_CSS_END] */
+    
 
   </style>
 </head>
@@ -1622,25 +1420,7 @@
     </div>
   </section>
   <!-- [BLOCK:HERO_END] -->
-  <!-- [BLOCK:RACK_3D_START] -->
-  <section class="rack-section" id="rackSection">
-    <div class="container">
-      <div class="rack-eyebrow">
-        <span>BỘ SƯU TẬP MỚI</span>
-        <span class="rack-eyebrow-sep"></span>
-        <span>THỜI TRANG NỮ HAVANA</span>
-      </div>
-    </div>
-    <div class="rack-stage">
-      <div class="rack-bar"></div>
-      <div class="rack-rail" id="rackRail"></div>
-    </div>
-    <div class="container">
-      <div class="rack-caption" id="rackSpotlight"></div>
-    </div>
-  </section>
-  <!-- [BLOCK:RACK_3D_END] -->
-
+  
 
   <!-- [BLOCK:FILTER_NAV_START] -->
   <div class="filter-sticky" id="catalogAnchor">
@@ -1908,7 +1688,6 @@
       if (btnEl) btnEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       const obj = NICHES.find(n => n.id === id);
       document.getElementById('sectionTitle').textContent = (obj ? obj.label : 'Tất cả').toUpperCase();
-      renderInteractiveRack();
       renderProducts();
     }
     function jumpToNiche(id) {
@@ -2401,70 +2180,7 @@
     }
     /* [BLOCK:HERO_SLIDER_JS_END] */
 
-        /* [BLOCK:RACK_3D_JS_START] */
-    let rackItems = [];
-    let activeRackIdx = 0;
-
-    function renderRackSpotlight() {
-      const box = document.getElementById('rackSpotlight');
-      if (!box || !rackItems.length) return;
-      const p = rackItems[activeRackIdx] || rackItems[0];
-      box.innerHTML = `
-        <h3 class="rack-cap-title">${p.name}</h3>
-        <p class="rack-cap-sub num">${p.code} • <strong>${formatVND(p.price)}</strong> • ${getBranchSummaryText(p)}</p>
-        <button class="rack-cap-btn" onclick="openDetailModal('${p.code}')">Xem chi tiết sản phẩm</button>
-      `;
-    }
-
-    function selectRackItem(idx, openIfSame) {
-      if (openIfSame && idx === activeRackIdx && rackItems[idx]) {
-        openDetailModal(rackItems[idx].code);
-        return;
-      }
-      activeRackIdx = idx;
-      const nodes = document.querySelectorAll('#rackRail .rack-item');
-      nodes.forEach((el, i) => el.classList.toggle('active', i === idx));
-      renderRackSpotlight();
-    }
-
-    function renderInteractiveRack() {
-      const rail = document.getElementById('rackRail');
-      const sec = document.getElementById('rackSection');
-      if (!rail || !sec) return;
-      const valid = (catalog.products || []).filter(p => (Number(p.stock) || 0) > 3);
-      rackItems = valid.slice(0, 7);
-      if (!rackItems.length) {
-        sec.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      activeRackIdx = Math.floor(rackItems.length / 2);
-      rail.innerHTML = rackItems.map((p, idx) => {
-        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/EBF7F7/162222?text=HAVANA';
-        const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
-        let badge = '';
-        if (pct > 0) badge = `<span class="rack-pill-badge sale num">-${pct}%</span>`;
-        else if (p.is_new) badge = `<span class="rack-pill-badge new">MỚI</span>`;
-        else if ((Number(p.stock) || 0) <= 8) badge = `<span class="rack-pill-badge num">CÒN ${p.stock}</span>`;
-
-        return `
-          <div class="rack-item ${idx === activeRackIdx ? 'active' : ''}"
-               onmouseenter="selectRackItem(${idx}, false)"
-               onclick="selectRackItem(${idx}, true)">
-            <div class="rack-hanger">
-              <div class="rack-hook"></div>
-              <div class="rack-shoulder"></div>
-            </div>
-            <div class="rack-garment">
-              ${badge}
-              <img src="${img}" alt="${p.name}" loading="lazy" />
-            </div>
-          </div>
-        `;
-      }).join('');
-      renderRackSpotlight();
-    }
-    /* [BLOCK:RACK_3D_JS_END] */
+        
 
     /* [BLOCK:INIT_START] */
     async function reloadCatalog() {
@@ -2479,7 +2195,6 @@
       }
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
       renderNavs();
-      renderInteractiveRack();
       renderProducts();
       updateCartUI();
     }
