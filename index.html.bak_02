@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HAVANA • Official Online Store | Thời Trang Nữ & Áo Dài Thiết Kế</title>
+  <meta name="description" content="HAVANA Official Store - Thời trang nữ hiện đại 18-24t, Áo dài thiết kế, Baby Tee, Set bộ & Phụ kiện tại Đà Nẵng. Freeship đơn từ 299K." />
+  <meta property="og:title" content="HAVANA • Official Online Store" />
+  <meta property="og:description" content="Modern Feminine & Contemporary Ao Dai • Đà Nẵng" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* [BLOCK:THEME_START] */
+    :root {
+      --mint: #8AD2D1;
+      --mint-deep: #4DA8A7;
+      --mint-soft: #EDF8F8;
+      --blush: #FDF2F4;
+      --ink: #141416;
+      --ink-soft: #3F3F46;
+      --muted: #71717A;
+      --line: #E4E4E7;
+      --surface: #FFFFFF;
+      --bg: #FAFAFA;
+      --danger: #E11D48;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background: var(--surface);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+    body.modal-open {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 28px; }
+    }
+    /* [BLOCK:THEME_END] */
+
+    /* [BLOCK:ANNOUNCEMENT_HEADER_CSS_START] */
+    .admin-bar {
+      display: none;
+      background: #141416;
+      color: #fff;
+      font-size: 12px;
+      padding: 7px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    body.is-admin .admin-bar { display: flex; }
+    .admin-btn {
+      background: var(--mint);
+      color: var(--ink);
+      border: 0;
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .marquee-bar {
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 36px;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-dot { color: var(--mint); }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--mint);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+    .brand-text {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (min-width: 960px) {
+      .desktop-nav { display: flex; }
+    }
+    .desktop-nav button {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .desktop-nav button.active, .desktop-nav button:hover {
+      color: var(--ink);
+      border-bottom-color: var(--mint);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .icon-btn.cart-trigger {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .cart-badge-mint {
+      background: var(--mint);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+    }
+    /* [BLOCK:ANNOUNCEMENT_HEADER_CSS_END] */
+
+    /* [BLOCK:HERO_LOOKBOOK_CSS_START] */
+    .hero-slider {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--mint-soft);
+    }
+    .hero-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .hero-slide {
+      min-width: 100%;
+      position: relative;
+    }
+    .hero-slide.s1 {
+      background: linear-gradient(135deg, #EDF8F8 0%, #FFFFFF 52%, #FDF2F4 100%);
+    }
+    .hero-slide.s2 {
+      background: linear-gradient(135deg, #FDF2F4 0%, #FFFFFF 55%, #FAF5E8 100%);
+    }
+    .hero-slide.s3 {
+      background: linear-gradient(135deg, #141416 0%, #27272A 60%, #1E3A3A 100%);
+      color: #FFFFFF;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px 0 38px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        padding: 42px 0 48px;
+        gap: 32px;
+      }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mint-deep);
+      background: #fff;
+      border: 1px solid var(--mint);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .hero-slide.s3 .hero-eyebrow {
+      background: rgba(138, 210, 209, 0.16);
+      color: var(--mint);
+      border-color: var(--mint);
+    }
+    .hero-title {
+      margin: 10px 0 8px;
+      font-size: 26px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 768px) {
+      .hero-title { font-size: 44px; }
+    }
+    .hero-desc {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 480px;
+    }
+    .hero-slide.s3 .hero-desc { color: #D4D4D8; }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-editorial {
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-editorial.mint {
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .hero-slide.s3 .btn-editorial {
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .hero-visual-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .hero-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(20, 20, 22, 0.08);
+      cursor: pointer;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-card-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 20, 22, 0.12);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) {
+      .hero-nav-btn { display: inline-flex; }
+    }
+    .hero-prev { left: 14px; }
+    .hero-next { right: 14px; }
+    .hero-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      gap: 6px;
+      background: rgba(20, 20, 22, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .hero-dot.active {
+      width: 22px;
+      background: var(--mint);
+    }
+    /* [BLOCK:HERO_LOOKBOOK_CSS_END] */
+
+    /* [BLOCK:FILTER_NAV_CSS_START] */
+    .filter-sticky {
+      position: sticky;
+      top: 58px;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .search-collapse {
+      display: none;
+      padding: 10px 0 4px;
+    }
+    .search-collapse.open { display: block; }
+    .search-wrap { position: relative; }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--mint-deep); background: #fff; }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: #A1A1AA;
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: flex; }
+    .niche-strip {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .niche-strip::-webkit-scrollbar { display: none; }
+    .niche-tab {
+      border: 0;
+      background: transparent;
+      padding: 12px 12px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .niche-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--mint);
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toolbar-row::-webkit-scrollbar { display: none; }
+    .sub-chips { display: flex; gap: 6px; }
+    .sub-chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .sub-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .sort-select {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    /* [BLOCK:FILTER_NAV_CSS_END] */
+
+    /* [BLOCK:PRODUCT_GRID_CSS_START] */
+    .catalog-section {
+      padding: 18px 0 40px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .section-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 10px;
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 26px 18px;
+      }
+    }
+    .p-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .p-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .p-card:hover .p-media img { transform: scale(1.03); }
+    .p-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .badge-new { background: var(--mint); color: var(--ink); }
+    .badge-sale { background: var(--danger); color: #fff; }
+    .badge-vid { background: rgba(20,20,22,0.82); color: #fff; }
+    .p-size-bar {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .p-size-pill {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .p-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 3px;
+    }
+    .p-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mint-deep);
+    }
+    .p-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 35px;
+    }
+    .p-price-row {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .p-price { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .p-compare {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 5px;
+      font-weight: 500;
+    }
+    .quick-add {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      height: 28px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .quick-add.in-cart {
+      background: var(--ink);
+      color: var(--mint);
+      border-color: var(--ink);
+    }
+    /* [BLOCK:PRODUCT_GRID_CSS_END] */
+
+    /* [BLOCK:LOOKBOOK_FOOTER_CSS_START] */
+    .vibe-strip {
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .vibe-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 768px) {
+      .vibe-cards { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+    .vibe-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      cursor: pointer;
+    }
+    .vibe-card:hover { border-color: var(--mint-deep); }
+    .vibe-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mint-deep);
+    }
+    .vibe-name {
+      margin: 6px 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .vibe-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .site-footer {
+      background: var(--ink);
+      color: #E4E4E7;
+      padding: 36px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+      font-size: 13px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+    .footer-h {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: #D4D4D8;
+    }
+    .footer-list a { color: #D4D4D8; text-decoration: none; }
+    .footer-list a:hover { color: var(--mint); }
+    /* [BLOCK:LOOKBOOK_FOOTER_CSS_END] */
+
+    /* [BLOCK:MODALS_DRAWER_CSS_START] */
+    .floating-cart {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+      z-index: 48;
+      cursor: pointer;
+    }
+    .floating-cart.show { display: flex; }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 22, 0.55);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+    @media (min-width: 768px) {
+      .backdrop.drawer-mode {
+        align-items: stretch;
+        justify-content: flex-end;
+      }
+      .backdrop.drawer-mode .sheet {
+        border-radius: 0;
+        max-height: 100dvh;
+        max-width: 440px;
+      }
+    }
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #D4D4D8;
+      margin: 10px auto 6px;
+      flex-shrink: 0;
+    }
+    .sheet-scroll {
+      overflow-y: auto;
+      padding: 0 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+    .carousel-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 52dvh;
+      background: #141416;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .carousel-box img, .carousel-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+    }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255,255,255,0.9);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .carousel-prev { left: 8px; }
+    .carousel-next { right: 8px; }
+    .opt-label { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 6px; }
+    .opt-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .opt-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .opt-pill.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--mint);
+    }
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-pill);
+      padding: 13px 16px;
+      background: var(--mint);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .freeship-bar {
+      background: var(--mint-soft);
+      color: #0F766E;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border-radius: var(--radius-pill);
+      padding: 3px 8px;
+    }
+    .qty-ctrl button {
+      border: 0;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+    }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90dvh;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 0;
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+    }
+    .toast.show { display: block; }
+    /* [BLOCK:MODALS_DRAWER_CSS_END] */
+  </style>
+</head>
+<body>
+
+  <!-- [BLOCK:ADMIN_BAR_START] -->
+  <div class="admin-bar">
+    <span>HAVANA ADMIN • <strong id="adminStats">0 sản phẩm</strong></span>
+    <button class="admin-btn" onclick="reloadCatalog()">Đồng bộ lại</button>
+  </div>
+  <!-- [BLOCK:ADMIN_BAR_END] -->
+
+  <!-- [BLOCK:ANNOUNCEMENT_START] -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>FREESHIP ĐƠN TỪ 299K</span><span class="marquee-dot">✦</span>
+      <span>BST ÁO DÀI & THỜI TRANG NỮ 2026</span><span class="marquee-dot">✦</span>
+      <span>ĐỔI SIZE LINH HOẠT TRONG 7 NGÀY</span><span class="marquee-dot">✦</span>
+      <span>HAVANA ĐÀ NẴNG • 93–95 HỒ PHI TÍCH</span><span class="marquee-dot">✦</span>
+      <span>FREESHIP ĐƠN TỪ 299K</span><span class="marquee-dot">✦</span>
+      <span>BST ÁO DÀI & THỜI TRANG NỮ 2026</span><span class="marquee-dot">✦</span>
+      <span>ĐỔI SIZE LINH HOẠT TRONG 7 NGÀY</span><span class="marquee-dot">✦</span>
+      <span>HAVANA ĐÀ NẴNG • 93–95 HỒ PHI TÍCH</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+  <!-- [BLOCK:ANNOUNCEMENT_END] -->
+
+  <!-- [BLOCK:HEADER_START] -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wordmark" href="#top" onclick="selectNiche('all'); return false;">
+        <span class="brand-mark">HV</span>
+        <span class="brand-text">HAVANA</span>
+      </a>
+
+      <nav class="desktop-nav" id="desktopNav"></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSearch()" aria-label="Tìm kiếm">🔍 Tìm</button>
+        <button class="icon-btn cart-trigger" onclick="openCartSheet()">
+          Giỏ <span class="cart-badge-mint num" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- [BLOCK:HEADER_END] -->
+
+  <!-- [BLOCK:HERO_START] -->
+  <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
+    <div class="hero-track" id="heroTrack">
+      <!-- Slide 1 -->
+      <div class="hero-slide s1">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">✦ NEW SEASON DROP • 18–24 STYLE</span>
+            <h1 class="hero-title">BE FRESH.<br/>BE HAVANA GIRL.</h1>
+            <p class="hero-desc">
+              Thời trang nữ chuẩn gu Gen Z & Áo dài thiết kế nhẹ nhàng, tôn dáng. Tự tin xuống phố, đi học, đi cafe hay chụp ảnh cuối tuần.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-editorial" onclick="jumpToNiche('hang-moi')">Khám phá hàng mới</button>
+              <button class="btn-editorial mint" onclick="jumpToNiche('ao-dai')">BST Áo Dài 2026</button>
+            </div>
+          </div>
+          <div class="hero-visual-strip">
+            <div class="hero-card" onclick="jumpToNiche('ao-dai')">
+              <img src="https://placehold.co/600x800/F9EAEF/141416?text=AO+DAI+COLLECTION" alt="BST Áo Dài Havana" />
+              <span class="hero-card-label">Áo Dài ↗</span>
+            </div>
+            <div class="hero-card" onclick="jumpToNiche('ao')">
+              <img src="https://placehold.co/600x800/E6F6F6/141416?text=DAILY+TOPS+%26+TEE" alt="Áo Gen Z Havana" />
+              <span class="hero-card-label">Daily Tops ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide s2">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">✦ SIGNATURE AO DAI • 2026</span>
+            <h2 class="hero-title">LỤA TENCEL &<br/>ORGANZA HOA NHÍ.</h2>
+            <p class="hero-desc">
+              Phom dáng trẻ trung, mềm rũ thoáng mát, tôn dáng chuẩn chỉnh cho các buổi chụp ảnh kỷ yếu, dạo phố và lễ Tết.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-editorial" onclick="jumpToNiche('ao-dai')">Xem BST Áo Dài</button>
+              <button class="btn-editorial mint" onclick="jumpToNiche('set-dam')">Set Bộ & Đầm</button>
+            </div>
+          </div>
+          <div class="hero-visual-strip">
+            <div class="hero-card" onclick="jumpToNiche('ao-dai')">
+              <img src="https://placehold.co/600x800/FAF5E8/141416?text=AD204+ORGANZA" alt="Áo Dài Organza" />
+              <span class="hero-card-label">Organza ↗</span>
+            </div>
+            <div class="hero-card" onclick="jumpToNiche('set-dam')">
+              <img src="https://placehold.co/600x800/FDF2F4/141416?text=COQUETTE+DRESS" alt="Đầm Babydoll Havana" />
+              <span class="hero-card-label">Đầm & Set ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide s3">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">✦ OUTLET & DAILY DEALS</span>
+            <h2 class="hero-title">SĂN DEAL GIÁ HỜI.<br/>FREESHIP TỪ 299K.</h2>
+            <p class="hero-desc">
+              Áo thun Baby Tee, chân váy xếp ly và giày Mary Jane ưu đãi trực tiếp theo tồn kho thật tại Havana Đà Nẵng.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-editorial" onclick="jumpToNiche('goc-sale')">Vào Góc Sale Ngay</button>
+            </div>
+          </div>
+          <div class="hero-visual-strip">
+            <div class="hero-card" onclick="jumpToNiche('goc-sale')">
+              <img src="https://placehold.co/600x800/E6F6F6/141416?text=BABY+TEE+SALE" alt="Baby Tee Sale" />
+              <span class="hero-card-label">Sale -26% ↗</span>
+            </div>
+            <div class="hero-card" onclick="jumpToNiche('phu-kien')">
+              <img src="https://placehold.co/600x800/F9E6E8/141416?text=MARY+JANE+SHOES" alt="Giày Mary Jane" />
+              <span class="hero-card-label">Phụ Kiện ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="hero-nav-btn hero-prev" onclick="moveHeroSlide(-1)" aria-label="Slide trước">‹</button>
+    <button class="hero-nav-btn hero-next" onclick="moveHeroSlide(1)" aria-label="Slide tiếp">›</button>
+    <div class="hero-dots" id="heroDots">
+      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Slide 1"></button>
+      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Slide 2"></button>
+      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Slide 3"></button>
+    </div>
+  </section>
+  <!-- [BLOCK:HERO_END] -->
+
+  <!-- [BLOCK:FILTER_NAV_START] -->
+  <div class="filter-sticky" id="catalogAnchor">
+    <div class="container">
+      <div class="search-collapse" id="searchCollapse">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="search" placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..." oninput="handleSearch(this.value)" />
+          <button id="searchClear" class="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+      </div>
+      <div class="niche-strip" id="nicheTabs"></div>
+      <div class="toolbar-row">
+        <div class="sub-chips" id="subChips"></div>
+        <select class="sort-select" id="sortSelect" onchange="handleSort(this.value)">
+          <option value="default">Mặc định</option>
+          <option value="price-asc">Giá: Thấp → Cao</option>
+          <option value="price-desc">Giá: Cao → Thấp</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <!-- [BLOCK:FILTER_NAV_END] -->
+
+  <!-- [BLOCK:PRODUCT_GRID_START] -->
+  <main class="catalog-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="sectionTitle">TẤT CẢ SẢN PHẨM</h2>
+        <span class="section-count num" id="resultCount">0 sản phẩm</span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </main>
+  <!-- [BLOCK:PRODUCT_GRID_END] -->
+
+  <!-- [BLOCK:LOOKBOOK_VIBE_START] -->
+  <section class="vibe-strip">
+    <div class="container">
+      <h2 class="section-title">CHỌN GU THEO DỊP • HAVANA GIRLS</h2>
+      <div class="vibe-cards">
+        <div class="vibe-card" onclick="jumpToNiche('ao')">
+          <div class="vibe-tag">01 / CAMPUS & CAFE</div>
+          <div class="vibe-name">Baby Tee & Áo Kiểu</div>
+          <p class="vibe-sub">Năng động, dễ phối mọi loại quần & chân váy.</p>
+        </div>
+        <div class="vibe-card" onclick="jumpToNiche('ao-dai')">
+          <div class="vibe-tag">02 / SIGNATURE</div>
+          <div class="vibe-name">Áo Dài Lụa & Organza</div>
+          <p class="vibe-sub">Phom dáng trẻ trung, chụp ảnh cực ăn hình.</p>
+        </div>
+        <div class="vibe-card" onclick="jumpToNiche('set-dam')">
+          <div class="vibe-tag">03 / DATE & PARTY</div>
+          <div class="vibe-name">Set Bộ & Đầm Babydoll</div>
+          <p class="vibe-sub">Mặc nhanh trong 1 phút, nổi bật mọi khung hình.</p>
+        </div>
+        <div class="vibe-card" onclick="jumpToNiche('goc-sale')">
+          <div class="vibe-tag">04 / OUTLET DEALS</div>
+          <div class="vibe-name">Góc Sale Giá Hời</div>
+          <p class="vibe-sub">Săn deal chuẩn gu sinh viên, số lượng có hạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- [BLOCK:LOOKBOOK_VIBE_END] -->
+
+  <!-- [BLOCK:FOOTER_START] -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-h">HAVANA OFFICIAL • ĐÀ NẴNG</div>
+        <p style="margin:0 0 10px;line-height:1.6;color:#D4D4D8;">
+          Thương hiệu thời trang nữ & Áo dài thiết kế dành cho các cô gái hiện đại 18–24 tuổi.
+        </p>
+        <div style="color:#A1A1AA;line-height:1.6;">
+          📍 93–95 Hồ Phi Tích, Hòa Xuân, Đà Nẵng<br/>
+          🕒 08:30 – 21:30 (Tất cả các ngày trong tuần)<br/>
+          📞 Hotline / Zalo: 0563 229 549
+        </div>
+      </div>
+      <div>
+        <div class="footer-h">CHÍNH SÁCH & HỖ TRỢ</div>
+        <ul class="footer-list">
+          <li>• Miễn phí vận chuyển đơn từ 299.000đ</li>
+          <li>• Kiểm tra hàng trước khi thanh toán</li>
+          <li>• Hỗ trợ đổi size trong vòng 7 ngày</li>
+          <li>• Đặt hàng nhanh, chốt đơn trực tiếp qua Zalo</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">KẾT NỐI CÙNG HAVANA</div>
+        <ul class="footer-list">
+          <li><a href="https://instagram.com/havana.danang" target="_blank" rel="noopener">Instagram • @havana.danang</a></li>
+          <li><a href="https://tiktok.com/@havana.danang" target="_blank" rel="noopener">TikTok • @havana.danang</a></li>
+          <li><a href="https://facebook.com/havanadangnang" target="_blank" rel="noopener">Facebook • Havana Đà Nẵng</a></li>
+          <li><a href="https://zalo.me/0563229549" target="_blank" rel="noopener">Zalo CSKH • 0563 229 549</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- [BLOCK:FOOTER_END] -->
+
+  <!-- [BLOCK:FLOATING_CART_START] -->
+  <div class="floating-cart" id="cartBar" onclick="openCartSheet()">
+    <span class="num" style="font-size:13px;font-weight:700;">🛍️ <strong id="cartBarCount">0 món</strong> trong giỏ</span>
+    <span class="num" style="font-size:14px;font-weight:800;color:var(--mint);" id="cartBarTotal">0đ →</span>
+  </div>
+  <!-- [BLOCK:FLOATING_CART_END] -->
+
+  <!-- [BLOCK:DETAIL_MODAL_START] -->
+  <div class="backdrop" id="detailBackdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-scroll" id="detailContent"></div>
+    </div>
+  </div>
+  <!-- [BLOCK:DETAIL_MODAL_END] -->
+
+  <!-- [BLOCK:CART_DRAWER_START] -->
+  <div class="backdrop drawer-mode" id="cartBackdrop" onclick="if(event.target===this) closeCartSheet()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-scroll" id="cartContent"></div>
+    </div>
+  </div>
+  <!-- [BLOCK:CART_DRAWER_END] -->
+
+  <!-- [BLOCK:LIGHTBOX_START] -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightboxImg" src="" alt="Zoom" onclick="toggleZoom(this)" />
+  </div>
+  <!-- [BLOCK:LIGHTBOX_END] -->
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* [BLOCK:CONFIG_START] */
+    const NICHES = [
+      { id: 'all', label: 'Tất cả', subs: [] },
+      { id: 'hang-moi', label: 'Hàng Mới', subs: [] },
+      { id: 'ao-dai', label: 'Áo Dài', subs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'ao-dai', label: 'Áo dài' },
+        { id: 'quan-ao-dai', label: 'Quần áo dài' }
+      ]},
+      { id: 'ao', label: 'Áo', subs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'ao-thun', label: 'Áo thun (ATH)' },
+        { id: 'ao-kieu', label: 'Áo kiểu (AO)' },
+        { id: 'ao-len', label: 'Áo len (LEN)' }
+      ]},
+      { id: 'quan-vay', label: 'Quần & Váy', subs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'quan-jean', label: 'Quần jean (QJ)' },
+        { id: 'quan-kieu', label: 'Quần kiểu (AQ)' },
+        { id: 'chan-vay', label: 'Chân váy (CV)' }
+      ]},
+      { id: 'set-dam', label: 'Set & Đầm', subs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'set-bo', label: 'Set bộ' },
+        { id: 'dam', label: 'Đầm' }
+      ]},
+      { id: 'phu-kien', label: 'Phụ Kiện', subs: [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'giay-dep', label: 'Giày dép' },
+        { id: 'tui-xach', label: 'Túi xách' },
+        { id: 'phu-kien-khac', label: 'Phụ kiện khác' }
+      ]},
+      { id: 'goc-sale', label: 'Góc Sale', subs: [] }
+    ];
+    const FALLBACK_CATALOG = {"updated_at": "2026-12-09T11:25:00+07:00", "store": {"name": "HAVANA", "tagline": "Modern Feminine & Contemporary Ao Dai • Est. Da Nang", "address": "93–95 Hồ Phi Tích, Hòa Xuân, Đà Nẵng", "hours": "08:30 – 21:30 (T2 – CN)", "freeship_threshold": 299000, "zalo_phone": "0563229549", "socials": {"zalo": "https://zalo.me/0563229549", "instagram": "https://instagram.com/havana.danang", "tiktok": "https://tiktok.com/@havana.danang", "facebook": "https://facebook.com/havanadangnang"}}, "products": [{"code": "AD108", "name": "Áo Dài Lụa Tencel Cổ Trụ Tay Lỡ", "niche": "ao-dai", "sub_niche": "ao-dai", "is_new": true, "is_sale": false, "price": 450000, "compare_at_price": 0, "colors": ["Hồng Phấn", "Kem Bơ", "Xanh Mint"], "sizes": ["S", "M", "L"], "stock": 18, "fabric": "Lụa Tencel mềm rũ, thoáng mát, ít nhăn", "video": "", "images": ["https://placehold.co/600x800/F9EAEF/141416?text=AD108+%7C+AO+DAI+TENCEL", "https://placehold.co/600x800/ECF8F8/141416?text=AD108+%7C+DETAIL+VIEW"], "size_chart": ""}, {"code": "AD204", "name": "Áo Dài Organza Hoa Nhí Dáng Suông Gen Z", "niche": "ao-dai", "sub_niche": "ao-dai", "is_new": true, "is_sale": true, "price": 399000, "compare_at_price": 490000, "colors": ["Trắng Kem", "Vàng Bơ"], "sizes": ["S", "M", "L"], "stock": 12, "fabric": "Organza ánh ngọc trai kèm lót lụa cao cấp", "video": "", "images": ["https://placehold.co/600x800/FAF5E8/141416?text=AD204+%7C+ORGANZA+HOA+NHI"], "size_chart": ""}, {"code": "ATH102", "name": "Áo Thun Baby Tee Havana Club Cotton 2 Chiều", "niche": "ao", "sub_niche": "ao-thun", "is_new": true, "is_sale": true, "price": 129000, "compare_at_price": 175000, "colors": ["Trắng", "Đen", "Xanh Mint", "Xám Tiêu"], "sizes": ["S", "M"], "stock": 35, "fabric": "Cotton 100% định lượng 230gsm co giãn êm", "video": "", "images": ["https://placehold.co/600x800/E6F6F6/141416?text=ATH102+%7C+BABY+TEE"], "size_chart": ""}, {"code": "AO815", "name": "Áo Kiểu Cổ Vuông Phối Nơ Ruy Băng Coquette", "niche": "ao", "sub_niche": "ao-kieu", "is_new": true, "is_sale": false, "price": 235000, "compare_at_price": 0, "colors": ["Trắng Sữa", "Hồng Pastel", "Đen"], "sizes": ["S", "M"], "stock": 14, "fabric": "Thô Nhật đứng form, thoáng nhẹ", "video": "", "images": ["https://placehold.co/600x800/F6F2F4/141416?text=AO815+%7C+COQUETTE+TOP"], "size_chart": ""}, {"code": "LEN401", "name": "Cardigan Len Lông Thỏ Dệt Kim Form Cropped", "niche": "ao", "sub_niche": "ao-len", "is_new": true, "is_sale": false, "price": 265000, "compare_at_price": 0, "colors": ["Kem", "Xanh Mint", "Nâu Tây"], "sizes": ["Freesize"], "stock": 16, "fabric": "Len lông thỏ mịn mượt không ngứa", "video": "", "images": ["https://placehold.co/600x800/F1EFEA/141416?text=LEN401+%7C+CARDIGAN"], "size_chart": ""}, {"code": "QJ512", "name": "Quần Jean Ống Suông Cạp Cao Wash Retro", "niche": "quan-vay", "sub_niche": "quan-jean", "is_new": false, "is_sale": false, "price": 320000, "compare_at_price": 0, "colors": ["Xanh Nhạt", "Xanh Đậm"], "sizes": ["S", "M", "L"], "stock": 22, "fabric": "Denim cotton dày dặn hack chiều cao", "video": "", "images": ["https://placehold.co/600x800/E5EEFA/141416?text=QJ512+%7C+WIDE+JEANS"], "size_chart": ""}, {"code": "CV608", "name": "Chân Váy Xếp Ly Tennis Kèm Quần Bảo Hộ", "niche": "quan-vay", "sub_niche": "chan-vay", "is_new": true, "is_sale": true, "price": 189000, "compare_at_price": 240000, "colors": ["Đen", "Xám Chì", "Kem"], "sizes": ["S", "M", "L"], "stock": 20, "fabric": "Tuyết mưa cao cấp giữ nếp ly chuẩn", "video": "", "images": ["https://placehold.co/600x800/ECEEF0/141416?text=CV608+%7C+PLEATED+SKIRT"], "size_chart": ""}, {"code": "SAT701", "name": "Set Áo Gile Kẻ Sọc + Quần Ống Rộng Seoul Vibe", "niche": "set-dam", "sub_niche": "set-bo", "is_new": true, "is_sale": false, "price": 385000, "compare_at_price": 0, "colors": ["Be Sáng", "Đen Kẻ"], "sizes": ["S", "M"], "stock": 11, "fabric": "Chéo Hàn cao cấp đứng dáng", "video": "", "images": ["https://placehold.co/600x800/F3F1ED/141416?text=SAT701+%7C+SEOUL+SET"], "size_chart": ""}, {"code": "DAM305", "name": "Đầm Babydoll Phối Ren Cổ Tròn Đi Cafe / Dự Tiệc", "niche": "set-dam", "sub_niche": "dam", "is_new": true, "is_sale": false, "price": 345000, "compare_at_price": 0, "colors": ["Trắng Kem", "Hồng Phấn"], "sizes": ["S", "M"], "stock": 15, "fabric": "Cotton thêu lỗ mềm mại có lớp lót", "video": "", "images": ["https://placehold.co/600x800/FDF2F4/141416?text=DAM305+%7C+BABYDOLL"], "size_chart": ""}, {"code": "PK902", "name": "Giày Mary Jane Đế Bệt Quai Mảnh Bóng Mịn", "niche": "phu-kien", "sub_niche": "giay-dep", "is_new": false, "is_sale": true, "price": 199000, "compare_at_price": 280000, "colors": ["Đen Bóng", "Đỏ Cherry", "Kem"], "sizes": ["35", "36", "37", "38", "39"], "stock": 28, "fabric": "Da PU mềm êm gót, đế chống trượt", "video": "", "images": ["https://placehold.co/600x800/F9E6E8/141416?text=PK902+%7C+MARY+JANE"], "size_chart": ""}]};
+    /* [BLOCK:CONFIG_END] */
+
+    /* [BLOCK:STATE_START] */
+    let catalog = FALLBACK_CATALOG;
+    let activeNiche = 'all';
+    let activeSub = 'all';
+    let searchQuery = '';
+    let sortMode = 'default';
+    let cart = JSON.parse(localStorage.getItem('havana_cart_v2') || '[]');
+    let customerDraft = JSON.parse(localStorage.getItem('havana_customer_v2') || '{"name":"","phone":"","address":"","note":""}');
+    let activeDetail = null;
+    let detailSlideIndex = 0;
+    let selectedColor = '';
+    let selectedSize = '';
+    let zoomed = false;
+    /* [BLOCK:STATE_END] */
+
+    /* [BLOCK:UTILS_START] */
+    function formatVND(n) {
+      return (Number(n) || 0).toLocaleString('vi-VN') + 'đ';
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+    function saveCart() {
+      localStorage.setItem('havana_cart_v2', JSON.stringify(cart));
+    }
+    function snapshotCustomerDraft() {
+      const n = document.getElementById('custName');
+      const p = document.getElementById('custPhone');
+      const a = document.getElementById('custAddr');
+      const nt = document.getElementById('custNote');
+      if (n) customerDraft.name = n.value;
+      if (p) customerDraft.phone = p.value;
+      if (a) customerDraft.address = a.value;
+      if (nt) customerDraft.note = nt.value;
+      localStorage.setItem('havana_customer_v2', JSON.stringify(customerDraft));
+    }
+    function copyTextSync(text) {
+      let ok = false;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      return ok;
+    }
+    /* [BLOCK:UTILS_END] */
+
+    /* [BLOCK:NAV_JS_START] */
+    function renderNavs() {
+      const desktop = document.getElementById('desktopNav');
+      desktop.innerHTML = NICHES.slice(1).map(n => `
+        <button class="${activeNiche === n.id ? 'active' : ''}" onclick="jumpToNiche('${n.id}')">${n.label}</button>
+      `).join('');
+
+      const tabs = document.getElementById('nicheTabs');
+      tabs.innerHTML = NICHES.map(n => `
+        <button class="niche-tab ${activeNiche === n.id ? 'active' : ''}" onclick="selectNiche('${n.id}', this)">
+          ${n.label}
+        </button>
+      `).join('');
+      renderSubChips();
+    }
+    function renderSubChips() {
+      const wrap = document.getElementById('subChips');
+      const obj = NICHES.find(n => n.id === activeNiche);
+      if (!obj || !obj.subs.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      wrap.innerHTML = obj.subs.map(s => `
+        <button class="sub-chip ${activeSub === s.id ? 'active' : ''}" onclick="selectSub('${s.id}')">${s.label}</button>
+      `).join('');
+    }
+    function selectNiche(id, btnEl) {
+      activeNiche = id;
+      activeSub = 'all';
+      renderNavs();
+      if (btnEl) btnEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      const obj = NICHES.find(n => n.id === id);
+      document.getElementById('sectionTitle').textContent = (obj ? obj.label : 'Tất cả').toUpperCase();
+      renderProducts();
+    }
+    function jumpToNiche(id) {
+      selectNiche(id);
+      document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function selectSub(id) {
+      activeSub = id;
+      renderSubChips();
+      renderProducts();
+    }
+    function toggleSearch() {
+      const box = document.getElementById('searchCollapse');
+      const isOpen = box.classList.toggle('open');
+      if (isOpen) {
+        document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('searchInput').focus(), 200);
+      }
+    }
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('searchClear').classList.toggle('show', !!searchQuery);
+      renderProducts();
+    }
+    function clearSearch() {
+      const inp = document.getElementById('searchInput');
+      inp.value = '';
+      handleSearch('');
+      inp.focus();
+    }
+    function handleSort(val) {
+      sortMode = val;
+      renderProducts();
+    }
+    /* [BLOCK:NAV_JS_END] */
+
+    /* [BLOCK:GRID_JS_START] */
+    function getFilteredProducts() {
+      let list = (catalog.products || []).filter(p => {
+        if (activeNiche === 'hang-moi' && !p.is_new) return false;
+        if (activeNiche === 'goc-sale' && !p.is_sale) return false;
+        if (!['all', 'hang-moi', 'goc-sale'].includes(activeNiche) && p.niche !== activeNiche) return false;
+        if (activeSub !== 'all' && p.sub_niche !== activeSub) return false;
+        if (searchQuery) {
+          const hay = (p.code + ' ' + p.name).toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+      if (sortMode === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+      if (sortMode === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+      return list;
+    }
+    function getCartQtyForCode(code) {
+      return cart.filter(c => c.code === code).reduce((s, c) => s + c.qty, 0);
+    }
+    function renderProducts() {
+      const list = getFilteredProducts();
+      document.getElementById('resultCount').textContent = `${list.length} sản phẩm`;
+      const grid = document.getElementById('productGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">Chưa có sản phẩm phù hợp với bộ lọc này.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(p => {
+        const qty = getCartQtyForCode(p.code);
+        const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
+        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA';
+        const sizePills = (p.sizes || []).slice(0, 5).map(s => `<span class="p-size-pill">${s}</span>`).join('');
+        return `
+          <article class="p-card" onclick="openDetailModal('${p.code}')">
+            <div class="p-media">
+              <img src="${img}" alt="${p.name}" loading="lazy" />
+              <div class="p-badges">
+                ${p.video ? '<span class="badge badge-vid">▶ VIDEO</span>' : ''}
+                ${p.is_new ? '<span class="badge badge-new">NEW</span>' : ''}
+                ${pct > 0 ? `<span class="badge badge-sale num">-${pct}%</span>` : ''}
+              </div>
+              <div class="p-size-bar">${sizePills}</div>
+            </div>
+            <div class="p-info">
+              <div class="p-top-meta">
+                <span>${p.code}</span>
+                <span style="color:var(--muted);font-weight:500;">${(p.colors || []).length} màu</span>
+              </div>
+              <div class="p-name">${p.name}</div>
+              <div class="p-price-row">
+                <div>
+                  <span class="p-price num">${formatVND(p.price)}</span>
+                  ${p.compare_at_price > p.price ? `<span class="p-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
+                </div>
+                <button class="quick-add num ${qty > 0 ? 'in-cart' : ''}" onclick="event.stopPropagation(); openDetailModal('${p.code}')">
+                  ${qty > 0 ? `${qty} • +` : '+'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+    /* [BLOCK:GRID_JS_END] */
+
+    /* [BLOCK:DETAIL_LIGHTBOX_JS_START] */
+    function buildDetailSlides(p) {
+      const slides = [];
+      if (p.video) slides.push({ type: 'video', src: p.video, poster: (p.images && p.images[0]) || '' });
+      (p.images || []).forEach(src => slides.push({ type: 'image', src }));
+      if (p.size_chart) slides.push({ type: 'image', src: p.size_chart });
+      if (!slides.length) slides.push({ type: 'image', src: 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA' });
+      return slides;
+    }
+    function openDetailModal(code) {
+      const p = (catalog.products || []).find(x => x.code === code);
+      if (!p) return;
+      activeDetail = p;
+      detailSlideIndex = 0;
+      selectedColor = (p.colors && p.colors[0]) || 'Mặc định';
+      selectedSize = (p.sizes && p.sizes[0]) || 'Freesize';
+      renderDetailModal();
+      document.getElementById('detailBackdrop').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeDetailModal() {
+      document.getElementById('detailBackdrop').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    function stepSlide(delta) {
+      if (!activeDetail) return;
+      const slides = buildDetailSlides(activeDetail);
+      detailSlideIndex = (detailSlideIndex + delta + slides.length) % slides.length;
+      renderDetailModal();
+    }
+    function openLightbox(src) {
+      zoomed = false;
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.style.transform = 'scale(1)';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function toggleZoom(img) {
+      zoomed = !zoomed;
+      img.style.transform = zoomed ? 'scale(2)' : 'scale(1)';
+      img.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+    }
+    function renderDetailModal() {
+      const p = activeDetail;
+      const slides = buildDetailSlides(p);
+      const cur = slides[detailSlideIndex] || slides[0];
+      const mediaHtml = cur.type === 'video'
+        ? `<video src="${cur.src}" poster="${cur.poster}" autoplay muted loop playsinline controls></video>`
+        : `<img src="${cur.src}" alt="${p.name}" onclick="openLightbox('${cur.src}')" />`;
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="carousel-box">
+          ${mediaHtml}
+          ${slides.length > 1 ? `
+            <button class="carousel-nav carousel-prev" onclick="stepSlide(-1)">‹</button>
+            <button class="carousel-nav carousel-next" onclick="stepSlide(1)">›</button>
+          ` : ''}
+        </div>
+        <div style="font-size:11px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em;">${p.code} • CHẠM ẢNH ĐỂ PHÓNG TO</div>
+        <h2 style="margin:4px 0 6px;font-size:18px;line-height:1.3;">${p.name}</h2>
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <strong class="num" style="font-size:20px;">${formatVND(p.price)}</strong>
+          ${p.compare_at_price > p.price ? `<span class="num" style="text-decoration:line-through;color:var(--muted);font-size:14px;">${formatVND(p.compare_at_price)}</span>` : ''}
+        </div>
+        ${p.fabric ? `<p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Chất liệu: ${p.fabric}</p>` : ''}
+
+        <div class="opt-label">Màu sắc</div>
+        <div class="opt-group">
+          ${(p.colors || ['Mặc định']).map(c => `
+            <button class="opt-pill ${selectedColor === c ? 'active' : ''}" onclick="selectedColor='${c}';renderDetailModal()">${c}</button>
+          `).join('')}
+        </div>
+
+        <div class="opt-label">Kích cỡ</div>
+        <div class="opt-group">
+          ${(p.sizes || ['Freesize']).map(s => `
+            <button class="opt-pill ${selectedSize === s ? 'active' : ''}" onclick="selectedSize='${s}';renderDetailModal()">${s}</button>
+          `).join('')}
+        </div>
+
+        <button class="btn-primary" onclick="addToCart()">Thêm vào giỏ • ${formatVND(p.price)}</button>
+      `;
+    }
+    function addToCart() {
+      if (!activeDetail) return;
+      const key = `${activeDetail.code}|${selectedColor}|${selectedSize}`;
+      const found = cart.find(x => x.key === key);
+      if (found) found.qty += 1;
+      else cart.push({
+        key,
+        code: activeDetail.code,
+        name: activeDetail.name,
+        color: selectedColor,
+        size: selectedSize,
+        price: activeDetail.price,
+        qty: 1
+      });
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      closeDetailModal();
+      showToast(`Đã thêm ${activeDetail.code} vào giỏ`);
+    }
+    /* [BLOCK:DETAIL_LIGHTBOX_JS_END] */
+
+    /* [BLOCK:CART_JS_START] */
+    function updateCartUI() {
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById('headerCartCount').textContent = totalQty;
+      document.getElementById('cartBar').classList.toggle('show', totalQty > 0);
+      document.getElementById('cartBarCount').textContent = `${totalQty} món`;
+      document.getElementById('cartBarTotal').textContent = `${formatVND(totalAmt)} →`;
+    }
+    function openCartSheet() {
+      renderCartSheet();
+      document.getElementById('cartBackdrop').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+    function closeCartSheet() {
+      snapshotCustomerDraft();
+      document.getElementById('cartBackdrop').classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+    function changeCartQty(idx, delta) {
+      snapshotCustomerDraft();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      if (!cart.length) closeCartSheet();
+      else renderCartSheet();
+    }
+    function renderCartSheet() {
+      if (!cart.length) {
+        document.getElementById('cartContent').innerHTML = `
+          <div style="text-align:center;padding:48px 12px;">
+            <div style="font-size:28px;margin-bottom:8px;">🛍️</div>
+            <div style="font-weight:700;margin-bottom:6px;">Giỏ hàng đang trống</div>
+            <p style="font-size:13px;color:var(--muted);margin:0;">Chọn mẫu yêu thích để Havana lên đơn nhé!</p>
+          </div>
+        `;
+        return;
+      }
+      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const threshold = (catalog.store && catalog.store.freeship_threshold) || 299000;
+      const remain = Math.max(0, threshold - totalAmt);
+      const shipText = remain === 0
+        ? '🎉 Đơn của bạn đã đạt MIỄN PHÍ VẬN CHUYỂN!'
+        : `Mua thêm ${formatVND(remain)} để được Freeship (đơn từ ${formatVND(threshold)})`;
+
+      document.getElementById('cartContent').innerHTML = `
+        <h2 style="margin:4px 0 10px;font-size:17px;letter-spacing:.04em;text-transform:uppercase;">Giỏ hàng Havana</h2>
+        <div class="freeship-bar num">${shipText}</div>
+        <div>
+          ${cart.map((item, idx) => `
+            <div class="cart-item">
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;font-size:13px;">${item.code} • ${item.name}</div>
+                <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}</div>
+                <div class="num" style="font-weight:800;font-size:13px;margin-top:2px;">${formatVND(item.price * item.qty)}</div>
+              </div>
+              <div class="qty-ctrl">
+                <button onclick="changeCartQty(${idx}, -1)">−</button>
+                <span class="num" style="font-weight:700;font-size:13px;">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)">+</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:16px;">
+          <strong>Tổng tạm tính</strong>
+          <strong class="num" style="font-size:18px;">${formatVND(totalAmt)}</strong>
+        </div>
+
+        <div class="opt-label" style="margin-top:4px;">Thông tin nhận hàng</div>
+        <div class="field">
+          <label for="custName">Họ và tên *</label>
+          <input id="custName" type="text" placeholder="Nhập họ tên người nhận" value="${customerDraft.name || ''}" oninput="snapshotCustomerDraft()" />
+        </div>
+        <div class="field">
+          <label for="custPhone">Số điện thoại (Zalo) *</label>
+          <input id="custPhone" type="tel" placeholder="VD: 0905xxxxxx" value="${customerDraft.phone || ''}" oninput="snapshotCustomerDraft()" />
+        </div>
+        <div class="field">
+          <label for="custAddr">Địa chỉ nhận hàng *</label>
+          <textarea id="custAddr" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP" oninput="snapshotCustomerDraft()">${customerDraft.address || ''}</textarea>
+        </div>
+        <div class="field">
+          <label for="custNote">Ghi chú (không bắt buộc)</label>
+          <input id="custNote" type="text" placeholder="VD: Giao giờ hành chính..." value="${customerDraft.note || ''}" oninput="snapshotCustomerDraft()" />
+        </div>
+
+        <button class="btn-primary" onclick="submitOrder()">Copy Đơn & Mở Zalo Chốt Đơn</button>
+      `;
+    }
+    function submitOrder() {
+      snapshotCustomerDraft();
+      const { name, phone, address, note } = customerDraft;
+      if (!name.trim() || !phone.trim() || !address.trim()) {
+        showToast('Vui lòng nhập đủ Họ tên, SĐT và Địa chỉ!');
+        return;
+      }
+      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const lines = [
+        '🛍️ ĐƠN ĐẶT HÀNG HAVANA OFFICIAL',
+        `👤 Khách hàng: ${name.trim()}`,
+        `📞 SĐT: ${phone.trim()}`,
+        `📍 Địa chỉ: ${address.trim()}`,
+        note.trim() ? `📝 Ghi chú: ${note.trim()}` : '',
+        '-------------------',
+        ...cart.map((x, i) => `${i + 1}. [${x.code}] ${x.name} (${x.color} - Size ${x.size}) x${x.qty} = ${formatVND(x.price * x.qty)}`),
+        '-------------------',
+        `💰 Tổng đơn: ${formatVND(totalAmt)}`
+      ].filter(Boolean).join('\n');
+
+      copyTextSync(lines);
+      showToast('Đã copy đơn hàng! Đang mở Zalo...');
+      const zaloPhone = (catalog.store && catalog.store.zalo_phone) || '0563229549';
+      setTimeout(() => {
+        window.open(`https://zalo.me/${zaloPhone}`, '_blank');
+      }, 450);
+    }
+    /* [BLOCK:CART_JS_END] */
+
+        /* [BLOCK:HERO_SLIDER_JS_START] */
+    let heroIndex = 0;
+    let heroTimer = null;
+    let heroTouchStartX = 0;
+    const HERO_TOTAL = 3;
+
+    function updateHeroSlider() {
+      const track = document.getElementById('heroTrack');
+      if (!track) return;
+      track.style.transform = `translateX(-${heroIndex * 100}%)`;
+      const dots = document.querySelectorAll('#heroDots .hero-dot');
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === heroIndex));
+    }
+    function goHeroSlide(idx) {
+      heroIndex = (idx + HERO_TOTAL) % HERO_TOTAL;
+      updateHeroSlider();
+      startHeroSlider();
+    }
+    function moveHeroSlide(delta) {
+      goHeroSlide(heroIndex + delta);
+    }
+    function pauseHeroSlider() {
+      if (heroTimer) {
+        clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    }
+    function startHeroSlider() {
+      pauseHeroSlider();
+      heroTimer = setInterval(() => {
+        heroIndex = (heroIndex + 1) % HERO_TOTAL;
+        updateHeroSlider();
+      }, 4500);
+    }
+    function initHeroSlider() {
+      const slider = document.getElementById('top');
+      if (!slider) return;
+      slider.addEventListener('touchstart', (e) => {
+        heroTouchStartX = e.touches[0].clientX;
+        pauseHeroSlider();
+      }, { passive: true });
+      slider.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - heroTouchStartX;
+        if (Math.abs(dx) > 40) moveHeroSlide(dx < 0 ? 1 : -1);
+        else startHeroSlider();
+      }, { passive: true });
+      startHeroSlider();
+    }
+    /* [BLOCK:HERO_SLIDER_JS_END] */
+
+    /* [BLOCK:INIT_START] */
+    async function reloadCatalog() {
+      try {
+        const res = await fetch(`data/catalog.json?v=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.products)) catalog = data;
+        }
+      } catch (e) {
+        console.warn('Using fallback catalog:', e);
+      }
+      document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
+      renderNavs();
+      renderProducts();
+      updateCartUI();
+    }
+
+    (function initApp() {
+      const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
+      if (isAdmin) document.body.classList.add('is-admin');
+      initHeroSlider();
+      reloadCatalog();
+    })();
+    /* [BLOCK:INIT_END] */
+  </script>
+</body>
+</html>
