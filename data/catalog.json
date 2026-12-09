@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:52:57+07:00",
+  "updated_at": "2026-12-10T01:45:18+07:00",
   "sync_rules": {
     "min_year": 2026,
     "min_stock_gt": 3
@@ -40,6 +40,2164 @@
   },
   "products": [
     {
+      "code": "PK1248",
+      "name": "Túi xách da 2 dây kèm búp bê #83105 PK1248",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 349000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem",
+        "Đen",
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 13,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 13
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/e738d9db-1a0e-49d7-bc28-af49666295df.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1247",
+      "name": "Túi xách giả da báo #19082 PK1247",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu",
+        "Đen",
+        "Kem"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 17,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 17
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/e0a86db4-71f7-40de-aee5-60fcba640e89.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/190d46a0-2964-480d-a073-f2b461380110.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/11fcd635-c1de-4698-a591-240fb4e63037.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1246",
+      "name": "Túi xách da PU quai xích #2636 PK1246",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 369000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 4,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 4
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/e9375ad9-a636-4f2b-b9a5-db498a329cf0.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1245",
+      "name": "Túi xách da lộn cầm tay #7726 PK1245",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 269000,
+      "compare_at_price": 0,
+      "colors": [
+        "Rêu",
+        "Nâu Bò"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 8,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 8
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/af7d639f-96d3-45fb-b857-35ff5046ec57.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1244",
+      "name": "Túi xách da lộn kèm gấu #1970 PK1244",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu Bò",
+        "Ghi"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 9,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 9
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/767b4c6a-8af7-47f3-83d2-dd06b276c7f2.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1243",
+      "name": "Túi xách da PU khoá gài #9373 PK1243",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 279000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 10,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 10
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/c137d650-dfee-42f0-afe8-49aad1f035ab.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1242",
+      "name": "Giày búp bê vải lưới PK1242",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 169000,
+      "compare_at_price": 0,
+      "colors": [
+        "Be"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 40,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 20
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 10
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 10
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/4a848d20-b781-4e8d-b1ed-68d2c0242938.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1241",
+      "name": "Giày sandal quai sau cúc kim loại PK1241",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 149000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu",
+        "Đen",
+        "Kem"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 115,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 60
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 25
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 30
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/c8779dc7-418c-4369-8a35-efea7e6f461f.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1240",
+      "name": "Giày búp bê ren hoa 5 cánh PK1240",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 179000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu",
+        "Đen",
+        "Kem"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 80,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 50
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 15
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 15
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/1d061644-0460-4ed3-b642-daaba7061f51.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1239",
+      "name": "Giày búp bê chấm bi phôi cúc hoa PK1239",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 149000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 35,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 25
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 5
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 5
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/4c0c5c48-8e79-4b3c-8a62-c3c8f0ed909e.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1238",
+      "name": "Giày búp bê quai dán chấm bi PK1238",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 159000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 20,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 10
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 5
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 5
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/8be15ffb-08e2-4066-8489-30f2c64d48e6.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1237",
+      "name": "Giày búp bê da lộn phối nơ PK1237",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 149000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 45,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 29
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 7
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 9
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/ba4bd623-5741-49c6-a98b-8ed35d3730ac.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1236",
+      "name": "Túi xách da PU chữ nhật kèm charm #5721 PK1236",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Tím",
+        "Nâu",
+        "Vàng"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 9,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 9
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/b3898f1f-f662-4c08-9981-b8b9cee9997c.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/0e0a51b5-917d-4eb8-9a6f-f8ad1a172a17.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/bc8f66c1-c779-4c72-acff-18887e1293a4.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/e266f30c-154b-446f-bef2-6fe1fea90567.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1235",
+      "name": "Túi xách da PU kèm charm dây nơ #95940 PK1235",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 309000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 12,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 12
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/11577f8d-ecfa-467f-a5ee-96d2181f5998.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/60f56a6d-74a7-4518-992e-1795be69ea72.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/02676675-7397-4b7b-ba3b-2fa3fc69fced.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/e926b654-ae8f-4b7d-9def-a8f05333ca64.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1234",
+      "name": "Túi xách da PU kèm charm #2679 PK1234",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 7,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 7
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/0c0dfb4a-1932-4a83-922a-a8f10d11953b.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/f64cc360-3676-4ca2-9163-4e760d5b0b5d.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1233",
+      "name": "Túi xách da PU xếp nhíu #1715 PK1233",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 279000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 12,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 12
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/1124abfb-9f6b-4ab9-9249-ccc3f3e0de97.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/808690ad-673c-412f-a7ad-155bb31ca67c.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/f66bfa74-85b5-4f5d-b3f3-e95236f487e5.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1232",
+      "name": "Túi xách da PU phối quai gài #1608 PK1232",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu",
+        "Trắng"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 6,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 6
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/b7f55621-96f8-41e5-b120-489095f8efc5.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/a1937106-bfc5-4bac-884c-375a9aa51655.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/6248cdec-1dd8-4008-940e-ccb4ac5b89d2.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1231",
+      "name": "Túi xách da lộn kèm charm hạt tràng #96547 PK1231",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 9,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 9
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/3769501f-cbe1-4d17-83be-65e7a4cf1fe3.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/d0eb3636-feba-4db8-881c-0612bfe241ee.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1229",
+      "name": "Túi xách da chữ nhật #6089 PK1229",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 309000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Đậm",
+        "Kem",
+        "Đen",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 10,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 10
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/5882b25e-bdb1-410f-923e-2cd7ddf87b75.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/eb7f5215-e05c-4c58-8273-967baa8a3b48.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/c6563c4c-8bd8-43a7-80b7-90bab84793fd.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/1ed23c45-14f8-49d3-a792-bfdebf4795fb.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1228",
+      "name": "Túi xách da lộn kèm charm gấu #9023 PK1228",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu Đậm",
+        "Nâu Nhạt"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 10,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 7
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 1
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 2
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/5557d08d-4aa0-479a-bc45-cf23a647887b.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/19d0ee34-26d9-4651-9744-2a41ba30836a.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/23f44355-111a-42dc-8dc0-58d7059b7294.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1227",
+      "name": "Túi xách da lộn in mèo #2772 PK1227",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 269000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu",
+        "Be"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 7,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 5
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 1
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 1
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/54b55c84-433e-41ad-a84e-1ef9504739bd.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/63b7ee2b-c0f3-46d4-8ab0-76c3421fad17.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1226",
+      "name": "Túi da PU 2 dây ngang #6887 PK1226",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Nâu"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 4,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 4
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/4824e600-df79-4133-b22a-44d3819ad2e1.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/b9ef1a09-ba51-443f-9182-bdbab55f3cc1.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1225",
+      "name": "Túi da PU kèm charm trái tim #10587 PK1225",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 309000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Nhạt",
+        "Nâu Đậm",
+        "Be"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 16,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 9
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 3
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 4
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/93c41e63-a0bc-40e4-8c03-cd8303b4ff30.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/769e4392-37b9-481e-9da9-4a89dd5add3a.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1224",
+      "name": "Túi da PU kèm charm hạt tràng #2012 PK1224",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 309000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Be",
+        "Nâu Nhạt",
+        "Nâu Đậm"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 19,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 11
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 3
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 5
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/c760b811-bc77-4c26-b041-0be27a5e5cac.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/894783c3-72f5-4b46-a595-c028293722c1.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/d63c85da-5592-4e91-87be-d1f522f311dd.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/e483b157-2c92-4435-8d9f-ccaa7bbdfd55.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1223",
+      "name": "Giày sandal quai ngang PK1223",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 229000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem",
+        "Đen",
+        "Be"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 35,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 35
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/f87af7df-c988-4d5d-b0cd-f8ae5df38457.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1222",
+      "name": "Giày búp bê hoa nhí #1721 PK1222",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 159000,
+      "compare_at_price": 0,
+      "colors": [
+        "Trắng hoa"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 35,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 20
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 5
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 10
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/16333755-3174-4a8a-93b2-206670bcfa00.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1221",
+      "name": "Dép sục chấm bi phối nơ PK1221",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 179000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Nhạt",
+        "Nâu Đậm"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 30,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 30
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/c381634d-b2e9-4735-a55b-e5625066ed3e.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1220",
+      "name": "Giày da búp bê phối nơ PK1220",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 169000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đỏ Rượu"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 59,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 35
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 10
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 14
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/4c109d2f-365a-465e-9941-ddb52e73b488.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1219",
+      "name": "Giày búp bê hoa nhí #1075 PK1219",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 179000,
+      "compare_at_price": 0,
+      "colors": [
+        "Trắng hoa"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 5,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 5
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/edcb515f-f6e7-4d25-83c4-89c1267ca4fd.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1218",
+      "name": "Dép chấm bi phối nơ #0286 PK1218",
+      "niche": "phu-kien",
+      "sub_niche": "giay-dep",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 149000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu",
+        "Kem",
+        "Đen"
+      ],
+      "sizes": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "39"
+      ],
+      "stock": 100,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 60
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 15
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 25
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/de090c13-00e9-47b3-b70b-0d2caafc0c55.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "AO1133",
+      "name": "Áo hai dây viền ren #6157 (3) AO1133",
+      "niche": "ao",
+      "sub_niche": "ao-kieu",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 199000,
+      "compare_at_price": 0,
+      "colors": [
+        "Be",
+        "Đen",
+        "Ghi",
+        "Nâu"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "stock": 84,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 84
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/8ba5496f-8107-442b-8f77-f9ad202e9daa.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/15129759-5215-42e5-83c7-8306470517fd.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/10175503-44dd-409a-9f0c-c6b1da75ac71.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/81c8ed5d-4b57-437d-8085-391045e79197.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "AO1132",
+      "name": "Áo 2 dây ren kèm mút ngực #6131 (3) AO1132",
+      "niche": "ao",
+      "sub_niche": "ao-kieu",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 219000,
+      "compare_at_price": 0,
+      "colors": [
+        "Be",
+        "Đen",
+        "Kem",
+        "Nâu"
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "stock": 73,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 73
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/29898da0-8423-4aae-bb1e-1c5864d49002.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/3beec8af-9c6c-406c-8e0b-3d36fd860517.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/07f56237-b53a-488d-a94a-0c091e5f4f45.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/60b0e885-e7d8-4ced-b145-61a4ff6f1b9c.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "CV642",
+      "name": "Chân váy ngắn chữ A hình thoi (25) CV642",
+      "niche": "quan-vay",
+      "sub_niche": "chan-vay",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 169000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Xanh Đen",
+        "Nâu"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "stock": 276,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 276
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/a24c7efc-140d-4861-859b-abb8bdd97ffe.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/4c718be3-4501-49a4-afb9-ed6d0422837e.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/ad70c437-d845-40f9-a024-3660e7da7b5b.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "SAT601",
+      "name": "Set áo 2 dây ren kèm sơmi khoác #6954.40 (3) SAT601",
+      "niche": "set-dam",
+      "sub_niche": "set-bo",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 209000,
+      "compare_at_price": 0,
+      "colors": [
+        "Trắng"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 20,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 20
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/7c10ffc8-2baa-432c-87a1-7dd82851d660.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "ATH1003",
+      "name": "Aó thun \"Everything…fine\" #11019 (3) ATH1003",
+      "niche": "ao",
+      "sub_niche": "ao-thun",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 189000,
+      "compare_at_price": 0,
+      "colors": [
+        "Đen",
+        "Trắng",
+        "Đỏ"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 26,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 26
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/33683d50-239c-4737-8b58-0f3995ca0158.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/5e2d181f-2f36-44ee-9a8f-23341a57f370.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/33f251a5-80eb-4516-b085-a90d07d8c7d5.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "DA329",
+      "name": "Đầm gấm tay hến cổ trụ #512968 (3) DA329",
+      "niche": "khac",
+      "sub_niche": "khac",
+      "created_on": "2026-12-09",
+      "is_new": true,
+      "is_sale": false,
+      "price": 279000,
+      "compare_at_price": 0,
+      "colors": [
+        "Be",
+        "Hồng"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 30,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 30
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/2afb3b0f-3a04-4b21-9e52-5ba2e7e796c1.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/5a9ec614-b982-4fdf-a05e-545e4b34dfa6.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
       "code": "PK1217",
       "name": "Giày búp bê đai cài chấm bi PK1217",
       "niche": "phu-kien",
@@ -64,22 +2222,22 @@
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 15
+          "qty": 0
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 5
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 5
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 5
         },
         {
           "id": 781843,
@@ -120,27 +2278,27 @@
         "38",
         "39"
       ],
-      "stock": 50,
+      "stock": 49,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 50
+          "qty": 0
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 29
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 10
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 10
         },
         {
           "id": 781843,
@@ -182,27 +2340,27 @@
         "38",
         "39"
       ],
-      "stock": 190,
+      "stock": 154,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 190
+          "qty": 0
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 114
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 20
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 20
         },
         {
           "id": 781843,
@@ -247,12 +2405,12 @@
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 10
+          "qty": 0
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 10
         },
         {
           "id": 733786,
@@ -309,7 +2467,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -319,7 +2477,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 781843,
@@ -357,7 +2515,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 8,
       "branch_stocks": [
         {
           "id": 587139,
@@ -367,17 +2525,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 4
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -414,7 +2572,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 5,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -424,17 +2582,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -481,7 +2639,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 4
         },
         {
           "id": 733786,
@@ -491,7 +2649,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -508,6 +2666,63 @@
       "video": "",
       "images": [
         "https://sapo.dktcdn.net/100/618/480/variants/30ebb2dd-18a0-4df1-bd96-4e314039c7cb.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1209",
+      "name": "Túi xách da PU kèm charm #2123 PK1209",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-08",
+      "is_new": true,
+      "is_sale": false,
+      "price": 299000,
+      "compare_at_price": 0,
+      "colors": [
+        "Nâu Nhạt",
+        "Nâu Đậm"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 7,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 3
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 2
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 2
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/47ed75eb-ebd6-44f5-82f4-bef58f6b6f12.jpg"
       ],
       "size_chart": ""
     },
@@ -595,17 +2810,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 781843,
@@ -622,6 +2837,62 @@
       "video": "",
       "images": [
         "https://sapo.dktcdn.net/100/618/480/variants/c4edb619-3584-4860-9567-7515a473588e.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1205",
+      "name": "Túi xách da lộn charm gỗ #1757 PK1205",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-08",
+      "is_new": true,
+      "is_sale": false,
+      "price": 275000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 4,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 2
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 1
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 1
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/3e3f7795-609e-4a41-ae53-96eca00ead8c.jpg"
       ],
       "size_chart": ""
     },
@@ -643,7 +2914,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -653,17 +2924,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 2
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -701,7 +2972,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -711,7 +2982,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 4
         },
         {
           "id": 733786,
@@ -721,7 +2992,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -769,7 +3040,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 6
         },
         {
           "id": 733786,
@@ -779,7 +3050,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 3
         },
         {
           "id": 781843,
@@ -817,7 +3088,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 5,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -832,12 +3103,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 781843,
@@ -988,7 +3259,7 @@
         "S",
         "M"
       ],
-      "stock": 19,
+      "stock": 18,
       "branch_stocks": [
         {
           "id": 587139,
@@ -998,7 +3269,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -1143,6 +3414,66 @@
       "size_chart": ""
     },
     {
+      "code": "AK229",
+      "name": "Áo khoác Napoleon (4) AK229",
+      "niche": "ao",
+      "sub_niche": "ao-kieu",
+      "created_on": "2026-12-08",
+      "is_new": true,
+      "is_sale": false,
+      "price": 239000,
+      "compare_at_price": 0,
+      "colors": [
+        "Trắng",
+        "Be",
+        "Nâu"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 41,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 17
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 11
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 13
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/4761e2fb-055f-4c95-a475-cd809801832d.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/83d9273c-cc13-4b7e-b284-6831b8bf85c2.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/5996435f-3ea2-452d-b2f8-61703dbff12c.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
       "code": "QJ526",
       "name": "Quần đùi dạ phối cúc nhựa #2668 (41) QJ526",
       "niche": "quan-vay",
@@ -1160,19 +3491,20 @@
       ],
       "sizes": [
         "S",
-        "M"
+        "M",
+        "L"
       ],
-      "stock": 8,
+      "stock": 81,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 4
+          "qty": 0
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 78
         },
         {
           "id": 733786,
@@ -1182,7 +3514,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 3
         },
         {
           "id": 781843,
@@ -1285,10 +3617,11 @@
         "Ghi"
       ],
       "sizes": [
+        "S",
         "M",
-        "S"
+        "L"
       ],
-      "stock": 8,
+      "stock": 111,
       "branch_stocks": [
         {
           "id": 587139,
@@ -1298,17 +3631,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 48
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 26
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 32
         },
         {
           "id": 781843,
@@ -1346,9 +3679,10 @@
       ],
       "sizes": [
         "S",
-        "M"
+        "M",
+        "L"
       ],
-      "stock": 17,
+      "stock": 111,
       "branch_stocks": [
         {
           "id": 587139,
@@ -1358,17 +3692,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 39
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 28
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 29
         },
         {
           "id": 781843,
@@ -1586,22 +3920,22 @@
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 170
+          "qty": 60
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 40
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 1
+          "qty": 36
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 35
         },
         {
           "id": 781843,
@@ -1642,27 +3976,27 @@
         "M",
         "L"
       ],
-      "stock": 105,
+      "stock": 110,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 105
+          "qty": 35
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 27
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 23
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 25
         },
         {
           "id": 781843,
@@ -1702,27 +4036,27 @@
         "M",
         "L"
       ],
-      "stock": 115,
+      "stock": 114,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 113
+          "qty": 16
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 42
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 27
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 29
         },
         {
           "id": 781843,
@@ -2487,7 +4821,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 15,
+      "stock": 14,
       "branch_stocks": [
         {
           "id": 587139,
@@ -2497,7 +4831,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -2775,27 +5109,27 @@
         "M",
         "L"
       ],
-      "stock": 101,
+      "stock": 100,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 99
+          "qty": 13
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 32
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 26
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 29
         },
         {
           "id": 781843,
@@ -2839,22 +5173,22 @@
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 79
+          "qty": 14
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 26
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 19
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 20
         },
         {
           "id": 781843,
@@ -2945,12 +5279,15 @@
       "price": 259000,
       "compare_at_price": 0,
       "colors": [
-        "Nâu Đậm"
+        "Nâu Đậm",
+        "Nâu Nhạt"
       ],
       "sizes": [
-        "M"
+        "S",
+        "M",
+        "L"
       ],
-      "stock": 5,
+      "stock": 40,
       "branch_stocks": [
         {
           "id": 587139,
@@ -2960,17 +5297,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 0
+          "qty": 19
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 8
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 8
         },
         {
           "id": 781843,
@@ -2999,37 +5336,39 @@
       "created_on": "2026-12-08",
       "is_new": true,
       "is_sale": false,
-      "price": 169000,
+      "price": 179000,
       "compare_at_price": 0,
       "colors": [
         "Be",
         "Đen",
-        "Kem"
+        "Kem",
+        "Nâu"
       ],
       "sizes": [
-        "M"
+        "M",
+        "L"
       ],
-      "stock": 13,
+      "stock": 120,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 10
+          "qty": 66
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 21
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 0
+          "qty": 15
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 18
         },
         {
           "id": 781843,
@@ -3047,7 +5386,8 @@
       "images": [
         "https://sapo.dktcdn.net/100/618/480/variants/4ddded13-d938-4fb1-b044-aa364c68e07d.jpg",
         "https://sapo.dktcdn.net/100/618/480/variants/86d9f1d6-ef30-4ff0-849f-2fd16e7bbef9.jpg",
-        "https://sapo.dktcdn.net/100/618/480/variants/c6c5a334-45e0-441e-bcea-b5e74a22e055.jpg"
+        "https://sapo.dktcdn.net/100/618/480/variants/c6c5a334-45e0-441e-bcea-b5e74a22e055.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/99396b08-f70e-4593-9270-a11dd807e850.jpg"
       ],
       "size_chart": ""
     },
@@ -3128,7 +5468,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 63,
+      "stock": 55,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3138,7 +5478,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 27
+          "qty": 19
         },
         {
           "id": 733786,
@@ -3189,7 +5529,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 43,
+      "stock": 36,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3199,7 +5539,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 9
         },
         {
           "id": 733786,
@@ -3209,7 +5549,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 781843,
@@ -3247,7 +5587,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3257,7 +5597,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 733786,
@@ -3363,7 +5703,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 26,
+      "stock": 22,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3373,12 +5713,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 6
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 8
+          "qty": 6
         },
         {
           "id": 762197,
@@ -3425,7 +5765,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 78,
+      "stock": 75,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3435,12 +5775,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 32
+          "qty": 30
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 21
+          "qty": 20
         },
         {
           "id": 762197,
@@ -3488,7 +5828,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 58,
+      "stock": 53,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3498,12 +5838,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 20
+          "qty": 16
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 18
+          "qty": 17
         },
         {
           "id": 762197,
@@ -3550,7 +5890,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 58,
+      "stock": 50,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3560,12 +5900,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 19
+          "qty": 15
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 19
+          "qty": 15
         },
         {
           "id": 762197,
@@ -3610,7 +5950,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 25,
+      "stock": 22,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3625,12 +5965,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 8
+          "qty": 6
         },
         {
           "id": 781843,
@@ -3672,7 +6012,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 140,
+      "stock": 137,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3682,7 +6022,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 54
+          "qty": 51
         },
         {
           "id": 733786,
@@ -3738,7 +6078,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 150,
+      "stock": 145,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3748,12 +6088,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 57
+          "qty": 55
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 45
+          "qty": 42
         },
         {
           "id": 762197,
@@ -3917,7 +6257,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 108,
+      "stock": 102,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3927,17 +6267,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 1
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 4
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -3975,7 +6315,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -3985,7 +6325,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 3
         },
         {
           "id": 733786,
@@ -3995,7 +6335,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -4012,63 +6352,6 @@
       "video": "",
       "images": [
         "https://sapo.dktcdn.net/100/618/480/variants/396ee457-b77b-43e0-8c85-44f3927933fe.jpg"
-      ],
-      "size_chart": ""
-    },
-    {
-      "code": "PK1194",
-      "name": "Túi xách da khoá kéo kèm charm #8536 PK1194",
-      "niche": "phu-kien",
-      "sub_niche": "tui-xach",
-      "created_on": "2026-12-07",
-      "is_new": true,
-      "is_sale": false,
-      "price": 269000,
-      "compare_at_price": 0,
-      "colors": [
-        "Kem",
-        "Nâu"
-      ],
-      "sizes": [
-        "Freesize"
-      ],
-      "stock": 4,
-      "branch_stocks": [
-        {
-          "id": 587139,
-          "name": "HAVANA",
-          "qty": 0
-        },
-        {
-          "id": 733785,
-          "name": "261 - 263 phan chu trinh",
-          "qty": 4
-        },
-        {
-          "id": 733786,
-          "name": "101 Âu Cơ",
-          "qty": 0
-        },
-        {
-          "id": 762197,
-          "name": "240 Lê Duẩn",
-          "qty": 0
-        },
-        {
-          "id": 781843,
-          "name": "HAVANA ONLINE",
-          "qty": 0
-        },
-        {
-          "id": 790054,
-          "name": "Cửa Hàng mới",
-          "qty": 0
-        }
-      ],
-      "fabric": "",
-      "video": "",
-      "images": [
-        "https://sapo.dktcdn.net/100/618/480/variants/2cb104b0-adfb-4b20-aee7-740bafdbaf6c.jpg"
       ],
       "size_chart": ""
     },
@@ -4149,7 +6432,7 @@
         "38",
         "39"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4159,7 +6442,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 733786,
@@ -4268,7 +6551,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 45,
+      "stock": 44,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4278,7 +6561,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 733786,
@@ -4440,10 +6723,10 @@
         "Be choàng Hồng"
       ],
       "sizes": [
-        "S",
-        "M"
+        "M",
+        "S"
       ],
-      "stock": 10,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4453,7 +6736,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 7
         },
         {
           "id": 733786,
@@ -4485,6 +6768,62 @@
       "size_chart": ""
     },
     {
+      "code": "SAT595",
+      "name": "Set áo sơmi ren kèm áo quây (25) SAT595",
+      "niche": "set-dam",
+      "sub_niche": "set-bo",
+      "created_on": "2026-12-05",
+      "is_new": true,
+      "is_sale": false,
+      "price": 179000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 4,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 4
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 0
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/afc4eb7b-9135-4365-91aa-1078ffd658f3.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
       "code": "SAT594",
       "name": "Set áo cúc Napoleon kèm cv (25) SAT594",
       "niche": "set-dam",
@@ -4502,7 +6841,7 @@
         "S",
         "M"
       ],
-      "stock": 39,
+      "stock": 38,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4512,7 +6851,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 733786,
@@ -4677,7 +7016,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 37,
+      "stock": 33,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4687,7 +7026,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 13
+          "qty": 11
         },
         {
           "id": 733786,
@@ -4697,7 +7036,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 14
+          "qty": 12
         },
         {
           "id": 781843,
@@ -4792,7 +7131,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 21,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4802,7 +7141,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 12
+          "qty": 10
         },
         {
           "id": 733786,
@@ -4851,7 +7190,7 @@
         "S",
         "M"
       ],
-      "stock": 55,
+      "stock": 54,
       "branch_stocks": [
         {
           "id": 587139,
@@ -4866,7 +7205,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 762197,
@@ -5138,7 +7477,7 @@
         "S",
         "M"
       ],
-      "stock": 32,
+      "stock": 28,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5153,12 +7492,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 14
+          "qty": 12
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 10
+          "qty": 8
         },
         {
           "id": 781843,
@@ -5198,7 +7537,7 @@
         "L",
         "S"
       ],
-      "stock": 51,
+      "stock": 50,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5218,7 +7557,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 781843,
@@ -5258,7 +7597,7 @@
         "S",
         "L"
       ],
-      "stock": 14,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5268,7 +7607,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -5430,7 +7769,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 18,
+      "stock": 17,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5440,7 +7779,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -5604,7 +7943,7 @@
         "S",
         "M"
       ],
-      "stock": 82,
+      "stock": 74,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5614,17 +7953,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 44
+          "qty": 41
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 17
+          "qty": 13
         },
         {
           "id": 781843,
@@ -5782,7 +8121,7 @@
         "38",
         "39"
       ],
-      "stock": 41,
+      "stock": 40,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5802,7 +8141,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 781843,
@@ -5843,7 +8182,7 @@
         "38",
         "39"
       ],
-      "stock": 54,
+      "stock": 49,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5853,7 +8192,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 23
+          "qty": 19
         },
         {
           "id": 733786,
@@ -5863,12 +8202,12 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 18
+          "qty": 16
         },
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -5903,7 +8242,7 @@
         "39",
         "36"
       ],
-      "stock": 29,
+      "stock": 28,
       "branch_stocks": [
         {
           "id": 587139,
@@ -5918,7 +8257,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 762197,
@@ -5974,7 +8313,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -5989,7 +8328,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -6094,7 +8433,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
@@ -6109,7 +8448,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 790054,
@@ -6154,7 +8493,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -6169,7 +8508,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -6211,7 +8550,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 4
         },
         {
           "id": 733786,
@@ -6221,7 +8560,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 4
         },
         {
           "id": 781843,
@@ -6258,7 +8597,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 8,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -6268,7 +8607,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 2
         },
         {
           "id": 733786,
@@ -6278,7 +8617,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 3
         },
         {
           "id": 781843,
@@ -6326,7 +8665,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
@@ -6341,7 +8680,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 790054,
@@ -6430,7 +8769,7 @@
         "S",
         "M"
       ],
-      "stock": 14,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -6440,7 +8779,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -6544,7 +8883,7 @@
         "S",
         "M"
       ],
-      "stock": 16,
+      "stock": 14,
       "branch_stocks": [
         {
           "id": 587139,
@@ -6554,7 +8893,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
@@ -6638,6 +8977,64 @@
       "video": "",
       "images": [
         "https://sapo.dktcdn.net/100/618/480/variants/a04d87bc-9a73-4737-adc0-3744b6d91c44.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
+      "code": "PK1176",
+      "name": "Túi xách da lộn cầm tay #96491 PK1176",
+      "niche": "phu-kien",
+      "sub_niche": "tui-xach",
+      "created_on": "2026-12-03",
+      "is_new": true,
+      "is_sale": false,
+      "price": 289000,
+      "compare_at_price": 0,
+      "colors": [
+        "Rêu",
+        "Nâu Nhạt",
+        "Đen"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 8,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 0
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 3
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 3
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 2
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/65a482a1-a768-49e7-947b-228b525550eb.jpg"
       ],
       "size_chart": ""
     },
@@ -6957,7 +9354,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 5
         },
         {
           "id": 733786,
@@ -6967,7 +9364,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 781843,
@@ -7072,7 +9469,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 8
         },
         {
           "id": 733786,
@@ -7082,7 +9479,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 1
+          "qty": 3
         },
         {
           "id": 781843,
@@ -7236,7 +9633,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7246,7 +9643,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733786,
@@ -7298,7 +9695,7 @@
         "38",
         "39"
       ],
-      "stock": 37,
+      "stock": 32,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7308,22 +9705,22 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 23
+          "qty": 19
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 9
+          "qty": 6
         },
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 3
         },
         {
           "id": 790054,
@@ -7357,7 +9754,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7377,7 +9774,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -7417,7 +9814,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 23,
+      "stock": 21,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7427,7 +9824,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733786,
@@ -7437,7 +9834,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 781843,
@@ -7478,7 +9875,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 24,
+      "stock": 23,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7493,7 +9890,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 762197,
@@ -7656,7 +10053,7 @@
         "M",
         "L"
       ],
-      "stock": 83,
+      "stock": 82,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7671,7 +10068,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 22
+          "qty": 21
         },
         {
           "id": 762197,
@@ -7773,7 +10170,7 @@
         "M",
         "L"
       ],
-      "stock": 44,
+      "stock": 43,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7793,7 +10190,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 781843,
@@ -7824,17 +10221,18 @@
       "price": 209000,
       "compare_at_price": 0,
       "colors": [
-        "Trắng"
+        "Trắng",
+        "Xanh Dương"
       ],
       "sizes": [
         "Freesize"
       ],
-      "stock": 70,
+      "stock": 145,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 45
+          "qty": 120
         },
         {
           "id": 733785,
@@ -7865,7 +10263,8 @@
       "fabric": "",
       "video": "",
       "images": [
-        "https://sapo.dktcdn.net/100/618/480/variants/8e306fd9-6db8-4005-820f-a5830e133623.jpg"
+        "https://sapo.dktcdn.net/100/618/480/variants/8e306fd9-6db8-4005-820f-a5830e133623.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/348fc428-6f93-43af-94d6-fa7d7fa874d6.jpg"
       ],
       "size_chart": ""
     },
@@ -7886,7 +10285,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 15,
+      "stock": 14,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7906,7 +10305,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 781843,
@@ -7944,7 +10343,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 16,
+      "stock": 15,
       "branch_stocks": [
         {
           "id": 587139,
@@ -7954,7 +10353,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 733786,
@@ -8001,7 +10400,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 70,
+      "stock": 69,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8016,7 +10415,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 762197,
@@ -8058,12 +10457,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 25,
+      "stock": 21,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 15
+          "qty": 12
         },
         {
           "id": 733785,
@@ -8078,7 +10477,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -8115,12 +10514,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 51,
+      "stock": 48,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 42
+          "qty": 39
         },
         {
           "id": 733785,
@@ -8175,27 +10574,27 @@
         "M",
         "L"
       ],
-      "stock": 126,
+      "stock": 119,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 86
+          "qty": 82
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 781843,
@@ -8235,7 +10634,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 60,
+      "stock": 57,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8245,7 +10644,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 21
+          "qty": 18
         },
         {
           "id": 733786,
@@ -8297,7 +10696,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 58,
+      "stock": 50,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8307,17 +10706,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 21
+          "qty": 18
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 22
+          "qty": 18
         },
         {
           "id": 781843,
@@ -8363,7 +10762,7 @@
         "38",
         "39"
       ],
-      "stock": 45,
+      "stock": 42,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8373,12 +10772,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 19
+          "qty": 17
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 762197,
@@ -8603,7 +11002,7 @@
         "38",
         "39"
       ],
-      "stock": 25,
+      "stock": 24,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8618,7 +11017,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 762197,
@@ -8662,7 +11061,7 @@
         "38",
         "39"
       ],
-      "stock": 20,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8672,7 +11071,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -8717,11 +11116,10 @@
         "Kem"
       ],
       "sizes": [
-        "37",
         "38",
         "39"
       ],
-      "stock": 13,
+      "stock": 9,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8731,7 +11129,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 3
         },
         {
           "id": 733786,
@@ -8790,7 +11188,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 7
         },
         {
           "id": 733786,
@@ -8805,7 +11203,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 790054,
@@ -8842,7 +11240,7 @@
         "38",
         "39"
       ],
-      "stock": 45,
+      "stock": 43,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8852,7 +11250,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 18
+          "qty": 16
         },
         {
           "id": 733786,
@@ -8903,7 +11301,7 @@
         "38",
         "39"
       ],
-      "stock": 26,
+      "stock": 25,
       "branch_stocks": [
         {
           "id": 587139,
@@ -8918,7 +11316,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 762197,
@@ -9024,7 +11422,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 47,
+      "stock": 45,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9039,12 +11437,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 781843,
@@ -9082,12 +11480,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 101,
+      "stock": 299,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 88
+          "qty": 286
         },
         {
           "id": 733785,
@@ -9140,17 +11538,17 @@
         "M",
         "L"
       ],
-      "stock": 90,
+      "stock": 84,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 36
+          "qty": 32
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 733786,
@@ -9160,7 +11558,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 781843,
@@ -9200,7 +11598,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 55,
+      "stock": 54,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9210,7 +11608,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 733786,
@@ -9303,6 +11701,63 @@
       "size_chart": ""
     },
     {
+      "code": "AK216",
+      "name": "Áo khoác kaki cổ trụ #2297 (3) AK216",
+      "niche": "ao",
+      "sub_niche": "ao-kieu",
+      "created_on": "2026-11-28",
+      "is_new": true,
+      "is_sale": false,
+      "price": 279000,
+      "compare_at_price": 0,
+      "colors": [
+        "Kem"
+      ],
+      "sizes": [
+        "Freesize"
+      ],
+      "stock": 11,
+      "branch_stocks": [
+        {
+          "id": 587139,
+          "name": "HAVANA",
+          "qty": 10
+        },
+        {
+          "id": 733785,
+          "name": "261 - 263 phan chu trinh",
+          "qty": 0
+        },
+        {
+          "id": 733786,
+          "name": "101 Âu Cơ",
+          "qty": 1
+        },
+        {
+          "id": 762197,
+          "name": "240 Lê Duẩn",
+          "qty": 0
+        },
+        {
+          "id": 781843,
+          "name": "HAVANA ONLINE",
+          "qty": 0
+        },
+        {
+          "id": 790054,
+          "name": "Cửa Hàng mới",
+          "qty": 0
+        }
+      ],
+      "fabric": "",
+      "video": "",
+      "images": [
+        "https://sapo.dktcdn.net/100/618/480/variants/79786cd2-a5ba-48ff-8dc6-ffbf5db44405.jpg",
+        "https://sapo.dktcdn.net/100/618/480/variants/94973e5b-0063-4fb5-a2ee-e2959d462014.jpg"
+      ],
+      "size_chart": ""
+    },
+    {
       "code": "CV619",
       "name": "Chân váy dạ dài kẻ hình thoi #3442 (6) CV619",
       "niche": "quan-vay",
@@ -9375,7 +11830,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 14,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9385,7 +11840,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 733786,
@@ -9395,7 +11850,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 781843,
@@ -9488,12 +11943,12 @@
         "S",
         "M"
       ],
-      "stock": 21,
+      "stock": 20,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733785,
@@ -9549,7 +12004,7 @@
         "38",
         "39"
       ],
-      "stock": 16,
+      "stock": 15,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9559,7 +12014,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 733786,
@@ -9666,9 +12121,11 @@
       ],
       "sizes": [
         "35",
-        "36"
+        "36",
+        "37",
+        "39"
       ],
-      "stock": 5,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9693,7 +12150,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 790054,
@@ -9790,7 +12247,7 @@
         "38",
         "39"
       ],
-      "stock": 24,
+      "stock": 23,
       "branch_stocks": [
         {
           "id": 587139,
@@ -9810,7 +12267,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 781843,
@@ -10023,7 +12480,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -10033,7 +12490,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -10312,9 +12769,10 @@
       ],
       "sizes": [
         "38",
+        "39",
         "37"
       ],
-      "stock": 5,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -10339,7 +12797,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -10431,22 +12889,22 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 103,
+      "stock": 97,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 52
+          "qty": 51
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 14
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 16
+          "qty": 14
         },
         {
           "id": 762197,
@@ -10488,7 +12946,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 27,
+      "stock": 26,
       "branch_stocks": [
         {
           "id": 587139,
@@ -10498,7 +12956,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 733786,
@@ -10602,7 +13060,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 18,
+      "stock": 17,
       "branch_stocks": [
         {
           "id": 587139,
@@ -10612,7 +13070,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -10776,7 +13234,7 @@
         "S",
         "M"
       ],
-      "stock": 41,
+      "stock": 39,
       "branch_stocks": [
         {
           "id": 587139,
@@ -10786,12 +13244,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 762197,
@@ -10946,12 +13404,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 54,
+      "stock": 381,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 43
+          "qty": 370
         },
         {
           "id": 733785,
@@ -11004,11 +13462,11 @@
       "sizes": [
         "36",
         "37",
-        "38",
         "39",
-        "35"
+        "35",
+        "38"
       ],
-      "stock": 37,
+      "stock": 34,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11018,7 +13476,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 13
         },
         {
           "id": 733786,
@@ -11028,12 +13486,12 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 9
+          "qty": 7
         },
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 1
+          "qty": 3
         },
         {
           "id": 790054,
@@ -11184,7 +13642,7 @@
         "36",
         "38"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11194,7 +13652,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 733786,
@@ -11204,12 +13662,12 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -11240,12 +13698,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 284,
+      "stock": 282,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 265
+          "qty": 264
         },
         {
           "id": 733785,
@@ -11255,7 +13713,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 762197,
@@ -11311,7 +13769,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -11326,7 +13784,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -11368,7 +13826,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -11378,7 +13836,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 781843,
@@ -11415,7 +13873,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 4,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11425,7 +13883,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
@@ -11435,7 +13893,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 781843,
@@ -11475,7 +13933,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 20,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11485,7 +13943,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 733786,
@@ -11590,7 +14048,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 30,
+      "stock": 27,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11600,17 +14058,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 781843,
@@ -11817,7 +14275,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -11832,7 +14290,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 762197,
@@ -12108,7 +14566,7 @@
         "M",
         "S"
       ],
-      "stock": 93,
+      "stock": 90,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12118,17 +14576,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 39
+          "qty": 38
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 28
+          "qty": 27
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 26
+          "qty": 25
         },
         {
           "id": 781843,
@@ -12324,62 +14782,6 @@
       "size_chart": ""
     },
     {
-      "code": "AO1083",
-      "name": "Áo sơmi kiểu tay bồng #1601.26 (3) AO1083",
-      "niche": "ao",
-      "sub_niche": "ao-kieu",
-      "created_on": "2026-11-21",
-      "is_new": true,
-      "is_sale": false,
-      "price": 155000,
-      "compare_at_price": 0,
-      "colors": [
-        "Be"
-      ],
-      "sizes": [
-        "Freesize"
-      ],
-      "stock": 4,
-      "branch_stocks": [
-        {
-          "id": 587139,
-          "name": "HAVANA",
-          "qty": 0
-        },
-        {
-          "id": 733785,
-          "name": "261 - 263 phan chu trinh",
-          "qty": 0
-        },
-        {
-          "id": 733786,
-          "name": "101 Âu Cơ",
-          "qty": 0
-        },
-        {
-          "id": 762197,
-          "name": "240 Lê Duẩn",
-          "qty": 4
-        },
-        {
-          "id": 781843,
-          "name": "HAVANA ONLINE",
-          "qty": 0
-        },
-        {
-          "id": 790054,
-          "name": "Cửa Hàng mới",
-          "qty": 0
-        }
-      ],
-      "fabric": "",
-      "video": "",
-      "images": [
-        "https://sapo.dktcdn.net/100/618/480/variants/971ec16c-5ebf-425f-8427-82b0f3655ce2.jpg"
-      ],
-      "size_chart": ""
-    },
-    {
       "code": "CV615",
       "name": "Chân váy tăm chữ A #562.21 (3) CV615",
       "niche": "quan-vay",
@@ -12397,7 +14799,7 @@
         "S",
         "M"
       ],
-      "stock": 32,
+      "stock": 31,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12417,7 +14819,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 781843,
@@ -12517,7 +14919,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 30,
+      "stock": 29,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12527,7 +14929,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 733786,
@@ -12582,7 +14984,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 33,
+      "stock": 27,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12592,7 +14994,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 18
+          "qty": 12
         },
         {
           "id": 733786,
@@ -12764,7 +15166,7 @@
         "M",
         "L"
       ],
-      "stock": 68,
+      "stock": 66,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12779,7 +15181,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 14
+          "qty": 12
         },
         {
           "id": 762197,
@@ -12824,7 +15226,7 @@
         "M",
         "L"
       ],
-      "stock": 36,
+      "stock": 35,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12834,7 +15236,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 733786,
@@ -12885,7 +15287,7 @@
         "M",
         "L"
       ],
-      "stock": 93,
+      "stock": 91,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12895,7 +15297,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 35
+          "qty": 33
         },
         {
           "id": 733786,
@@ -12947,7 +15349,7 @@
         "M",
         "L"
       ],
-      "stock": 46,
+      "stock": 45,
       "branch_stocks": [
         {
           "id": 587139,
@@ -12967,7 +15369,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 781843,
@@ -13006,7 +15408,7 @@
         "S",
         "M"
       ],
-      "stock": 18,
+      "stock": 17,
       "branch_stocks": [
         {
           "id": 587139,
@@ -13016,7 +15418,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -13064,12 +15466,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 228,
+      "stock": 227,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 190
+          "qty": 189
         },
         {
           "id": 733785,
@@ -13178,17 +15580,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 37,
+      "stock": 34,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 14
+          "qty": 12
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -13353,12 +15755,12 @@
         "S",
         "M"
       ],
-      "stock": 150,
+      "stock": 247,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 118
+          "qty": 217
         },
         {
           "id": 733785,
@@ -13368,12 +15770,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -13471,7 +15873,7 @@
         "38",
         "39"
       ],
-      "stock": 23,
+      "stock": 22,
       "branch_stocks": [
         {
           "id": 587139,
@@ -13486,7 +15888,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 762197,
@@ -13654,7 +16056,7 @@
         "35",
         "38"
       ],
-      "stock": 18,
+      "stock": 17,
       "branch_stocks": [
         {
           "id": 587139,
@@ -13664,7 +16066,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -13785,7 +16187,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -13800,7 +16202,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -13948,7 +16350,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 63,
+      "stock": 62,
       "branch_stocks": [
         {
           "id": 587139,
@@ -13958,7 +16360,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 22
+          "qty": 21
         },
         {
           "id": 733786,
@@ -14008,7 +16410,7 @@
         "M",
         "L"
       ],
-      "stock": 12,
+      "stock": 11,
       "branch_stocks": [
         {
           "id": 587139,
@@ -14018,7 +16420,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733786,
@@ -14068,7 +16470,7 @@
         "M",
         "L"
       ],
-      "stock": 19,
+      "stock": 18,
       "branch_stocks": [
         {
           "id": 587139,
@@ -14088,7 +16490,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -14357,17 +16759,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 23,
+      "stock": 152,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 4
+          "qty": 134
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 733786,
@@ -14414,12 +16816,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 663,
+      "stock": 643,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 647
+          "qty": 628
         },
         {
           "id": 733785,
@@ -14429,7 +16831,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 762197,
@@ -14472,7 +16874,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 5,
+      "stock": 4,
       "branch_stocks": [
         {
           "id": 587139,
@@ -14482,7 +16884,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 733786,
@@ -14709,7 +17111,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -14719,7 +17121,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -14838,7 +17240,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 37
+          "qty": 35
         },
         {
           "id": 733786,
@@ -14853,7 +17255,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 2
         },
         {
           "id": 790054,
@@ -14895,7 +17297,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 3
         },
         {
           "id": 733786,
@@ -14905,7 +17307,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 3
+          "qty": 5
         },
         {
           "id": 781843,
@@ -15120,7 +17522,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 11,
+      "stock": 10,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15130,7 +17532,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 733786,
@@ -15180,22 +17582,22 @@
         "S",
         "M"
       ],
-      "stock": 375,
+      "stock": 371,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 246
+          "qty": 244
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 45
+          "qty": 44
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 38
+          "qty": 37
         },
         {
           "id": 762197,
@@ -15363,7 +17765,7 @@
         "M",
         "L"
       ],
-      "stock": 9,
+      "stock": 8,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15373,7 +17775,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -15422,7 +17824,7 @@
         "S",
         "M"
       ],
-      "stock": 23,
+      "stock": 21,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15432,12 +17834,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 762197,
@@ -15538,7 +17940,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 30,
+      "stock": 28,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15548,7 +17950,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 13
+          "qty": 11
         },
         {
           "id": 733786,
@@ -15598,7 +18000,7 @@
         "38",
         "39"
       ],
-      "stock": 15,
+      "stock": 16,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15623,7 +18025,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -15886,17 +18288,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 77,
+      "stock": 73,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 55
+          "qty": 53
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 9
         },
         {
           "id": 733786,
@@ -15943,7 +18345,7 @@
       "sizes": [
         "S"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -15958,7 +18360,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 762197,
@@ -16122,7 +18524,7 @@
         "M",
         "L"
       ],
-      "stock": 45,
+      "stock": 42,
       "branch_stocks": [
         {
           "id": 587139,
@@ -16132,12 +18534,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 14
+          "qty": 12
         },
         {
           "id": 762197,
@@ -16182,12 +18584,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 84,
+      "stock": 83,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 59
+          "qty": 58
         },
         {
           "id": 733785,
@@ -16422,7 +18824,7 @@
         "M",
         "L"
       ],
-      "stock": 53,
+      "stock": 52,
       "branch_stocks": [
         {
           "id": 587139,
@@ -16432,7 +18834,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 733786,
@@ -16480,12 +18882,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 316,
+      "stock": 315,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 284
+          "qty": 283
         },
         {
           "id": 733785,
@@ -16654,25 +19056,26 @@
         "Xanh Đậm"
       ],
       "sizes": [
+        "S",
         "M",
         "L"
       ],
-      "stock": 30,
+      "stock": 103,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 0
+          "qty": 78
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 12
+          "qty": 8
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 762197,
@@ -16715,12 +19118,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 28,
+      "stock": 27,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 25
+          "qty": 24
         },
         {
           "id": 733785,
@@ -16773,12 +19176,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 35,
+      "stock": 311,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 10
+          "qty": 289
         },
         {
           "id": 733785,
@@ -16788,12 +19191,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 7
+          "qty": 5
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 781843,
@@ -16841,7 +19244,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -16856,7 +19259,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -16949,12 +19352,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 236,
+      "stock": 234,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 202
+          "qty": 201
         },
         {
           "id": 733785,
@@ -16964,7 +19367,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 762197,
@@ -17128,12 +19531,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 220,
+      "stock": 217,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 142
+          "qty": 139
         },
         {
           "id": 733785,
@@ -17359,7 +19762,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 8,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -17374,12 +19777,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 781843,
@@ -17540,12 +19943,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 126,
+      "stock": 125,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 97
+          "qty": 96
         },
         {
           "id": 733785,
@@ -17599,7 +20002,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 269,
+      "stock": 268,
       "branch_stocks": [
         {
           "id": 587139,
@@ -17614,7 +20017,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 762197,
@@ -17775,7 +20178,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 14,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -17795,7 +20198,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 781843,
@@ -17952,12 +20355,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 316,
+      "stock": 314,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 275
+          "qty": 273
         },
         {
           "id": 733785,
@@ -18012,12 +20415,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 270,
+      "stock": 269,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 225
+          "qty": 224
         },
         {
           "id": 733785,
@@ -18134,12 +20537,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 329,
+      "stock": 328,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 258
+          "qty": 257
         },
         {
           "id": 733785,
@@ -18196,7 +20599,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 461,
+      "stock": 460,
       "branch_stocks": [
         {
           "id": 587139,
@@ -18206,7 +20609,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 733786,
@@ -18314,7 +20717,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 188,
+      "stock": 182,
       "branch_stocks": [
         {
           "id": 587139,
@@ -18324,7 +20727,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 20
+          "qty": 14
         },
         {
           "id": 733786,
@@ -18543,7 +20946,7 @@
         "M",
         "L"
       ],
-      "stock": 13,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -18553,7 +20956,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 733786,
@@ -19250,7 +21653,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 9,
+      "stock": 8,
       "branch_stocks": [
         {
           "id": 587139,
@@ -19260,7 +21663,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 733786,
@@ -19308,12 +21711,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 89,
+      "stock": 90,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 80
+          "qty": 81
         },
         {
           "id": 733785,
@@ -19428,12 +21831,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 159,
+      "stock": 158,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 136
+          "qty": 135
         },
         {
           "id": 733785,
@@ -19612,7 +22015,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 8,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -19627,7 +22030,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 762197,
@@ -19733,12 +22136,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 217,
+      "stock": 216,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 172
+          "qty": 171
         },
         {
           "id": 733785,
@@ -19795,7 +22198,7 @@
         "M",
         "L"
       ],
-      "stock": 26,
+      "stock": 25,
       "branch_stocks": [
         {
           "id": 587139,
@@ -19815,7 +22218,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 781843,
@@ -19917,12 +22320,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 1028,
+      "stock": 1010,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 984
+          "qty": 966
         },
         {
           "id": 733785,
@@ -20210,12 +22613,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 307,
+      "stock": 304,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 265
+          "qty": 264
         },
         {
           "id": 733785,
@@ -20225,12 +22628,12 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 781843,
@@ -20270,12 +22673,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 185,
+      "stock": 183,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 143
+          "qty": 141
         },
         {
           "id": 733785,
@@ -20329,12 +22732,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 222,
+      "stock": 220,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 172
+          "qty": 170
         },
         {
           "id": 733785,
@@ -20502,12 +22905,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 381,
+      "stock": 369,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 340
+          "qty": 328
         },
         {
           "id": 733785,
@@ -20619,17 +23022,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 65,
+      "stock": 63,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 19
+          "qty": 18
         },
         {
           "id": 733786,
@@ -20737,7 +23140,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 5,
+      "stock": 4,
       "branch_stocks": [
         {
           "id": 587139,
@@ -20747,7 +23150,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -20858,7 +23261,7 @@
         "M",
         "L"
       ],
-      "stock": 91,
+      "stock": 87,
       "branch_stocks": [
         {
           "id": 587139,
@@ -20868,17 +23271,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 27
+          "qty": 26
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 26
+          "qty": 24
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 38
+          "qty": 37
         },
         {
           "id": 781843,
@@ -20917,12 +23320,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 83,
+      "stock": 186,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 40
+          "qty": 143
         },
         {
           "id": 733785,
@@ -20976,12 +23379,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 593,
+      "stock": 588,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 572
+          "qty": 567
         },
         {
           "id": 733785,
@@ -21093,7 +23496,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 164,
+      "stock": 167,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21118,7 +23521,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 1
+          "qty": 4
         },
         {
           "id": 790054,
@@ -21156,7 +23559,7 @@
         "M",
         "L"
       ],
-      "stock": 31,
+      "stock": 30,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21166,7 +23569,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 18
+          "qty": 17
         },
         {
           "id": 733786,
@@ -21217,12 +23620,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 189,
+      "stock": 188,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 151
+          "qty": 150
         },
         {
           "id": 733785,
@@ -21277,7 +23680,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 70,
+      "stock": 66,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21287,17 +23690,17 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 36
+          "qty": 34
         },
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 27
+          "qty": 26
         },
         {
           "id": 781843,
@@ -21394,7 +23797,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 82,
+      "stock": 81,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21404,7 +23807,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -21453,7 +23856,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 95,
+      "stock": 94,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21463,7 +23866,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 733786,
@@ -21688,7 +24091,7 @@
         "M",
         "L"
       ],
-      "stock": 109,
+      "stock": 107,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21698,12 +24101,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 39
+          "qty": 38
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 30
+          "qty": 29
         },
         {
           "id": 762197,
@@ -21869,7 +24272,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 128,
+      "stock": 126,
       "branch_stocks": [
         {
           "id": 587139,
@@ -21879,7 +24282,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 40
+          "qty": 39
         },
         {
           "id": 733786,
@@ -21889,7 +24292,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 21
+          "qty": 20
         },
         {
           "id": 781843,
@@ -22165,7 +24568,7 @@
         "M",
         "L"
       ],
-      "stock": 82,
+      "stock": 80,
       "branch_stocks": [
         {
           "id": 587139,
@@ -22175,7 +24578,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 29
+          "qty": 28
         },
         {
           "id": 733786,
@@ -22185,7 +24588,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 38
+          "qty": 37
         },
         {
           "id": 781843,
@@ -22277,7 +24680,7 @@
         "38",
         "39"
       ],
-      "stock": 25,
+      "stock": 24,
       "branch_stocks": [
         {
           "id": 587139,
@@ -22287,7 +24690,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 733786,
@@ -22395,12 +24798,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 160,
+      "stock": 159,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 121
+          "qty": 120
         },
         {
           "id": 733785,
@@ -22575,12 +24978,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 439,
+      "stock": 423,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 391
+          "qty": 367
         },
         {
           "id": 733785,
@@ -22600,7 +25003,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 4
+          "qty": 12
         },
         {
           "id": 790054,
@@ -22636,7 +25039,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 26,
+      "stock": 24,
       "branch_stocks": [
         {
           "id": 587139,
@@ -22646,7 +25049,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 733786,
@@ -22656,7 +25059,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 781843,
@@ -22701,7 +25104,7 @@
         "38",
         "39"
       ],
-      "stock": 17,
+      "stock": 15,
       "branch_stocks": [
         {
           "id": 587139,
@@ -22711,7 +25114,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 733786,
@@ -22721,7 +25124,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 781843,
@@ -22760,7 +25163,7 @@
         "38",
         "39"
       ],
-      "stock": 21,
+      "stock": 20,
       "branch_stocks": [
         {
           "id": 587139,
@@ -22775,7 +25178,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 762197,
@@ -23170,12 +25573,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 621,
+      "stock": 617,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 580
+          "qty": 576
         },
         {
           "id": 733785,
@@ -23231,7 +25634,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 29,
+      "stock": 27,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23241,7 +25644,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 733786,
@@ -23251,7 +25654,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 781843,
@@ -23293,7 +25696,7 @@
         "39",
         "37"
       ],
-      "stock": 14,
+      "stock": 12,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23313,7 +25716,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 6
+          "qty": 4
         },
         {
           "id": 781843,
@@ -23412,12 +25815,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 34,
+      "stock": 32,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 34
+          "qty": 32
         },
         {
           "id": 733785,
@@ -23763,7 +26166,7 @@
         "S",
         "M"
       ],
-      "stock": 15,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23773,12 +26176,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 762197,
@@ -23824,7 +26227,7 @@
         "M",
         "L"
       ],
-      "stock": 33,
+      "stock": 32,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23834,7 +26237,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 733786,
@@ -23884,7 +26287,7 @@
         "M",
         "L"
       ],
-      "stock": 44,
+      "stock": 43,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23894,7 +26297,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 733786,
@@ -23944,7 +26347,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 30,
+      "stock": 29,
       "branch_stocks": [
         {
           "id": 587139,
@@ -23954,7 +26357,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -24187,7 +26590,7 @@
         "M",
         "L"
       ],
-      "stock": 17,
+      "stock": 16,
       "branch_stocks": [
         {
           "id": 587139,
@@ -24197,7 +26600,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 733786,
@@ -24249,7 +26652,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 20,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
@@ -24264,7 +26667,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 762197,
@@ -24370,7 +26773,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 23,
+      "stock": 22,
       "branch_stocks": [
         {
           "id": 587139,
@@ -24380,7 +26783,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733786,
@@ -25493,7 +27896,7 @@
         "M",
         "L"
       ],
-      "stock": 184,
+      "stock": 180,
       "branch_stocks": [
         {
           "id": 587139,
@@ -25503,7 +27906,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 49
+          "qty": 45
         },
         {
           "id": 733786,
@@ -25614,7 +28017,7 @@
         "38",
         "39"
       ],
-      "stock": 42,
+      "stock": 41,
       "branch_stocks": [
         {
           "id": 587139,
@@ -25624,7 +28027,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 18
+          "qty": 16
         },
         {
           "id": 733786,
@@ -25639,7 +28042,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -25673,7 +28076,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 31,
+      "stock": 28,
       "branch_stocks": [
         {
           "id": 587139,
@@ -25683,7 +28086,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 12
         },
         {
           "id": 733786,
@@ -25849,12 +28252,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 260,
+      "stock": 258,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 235
+          "qty": 233
         },
         {
           "id": 733785,
@@ -25906,7 +28309,7 @@
         "S",
         "M"
       ],
-      "stock": 21,
+      "stock": 20,
       "branch_stocks": [
         {
           "id": 587139,
@@ -25916,7 +28319,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -26635,7 +29038,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 18,
+      "stock": 16,
       "branch_stocks": [
         {
           "id": 587139,
@@ -26645,7 +29048,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -26655,7 +29058,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 781843,
@@ -27113,7 +29516,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 183,
+      "stock": 181,
       "branch_stocks": [
         {
           "id": 587139,
@@ -27123,12 +29526,12 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 60
+          "qty": 59
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 52
+          "qty": 51
         },
         {
           "id": 762197,
@@ -27477,7 +29880,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 10,
+      "stock": 9,
       "branch_stocks": [
         {
           "id": 587139,
@@ -27487,7 +29890,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 9
         },
         {
           "id": 733786,
@@ -27709,7 +30112,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 39,
+      "stock": 38,
       "branch_stocks": [
         {
           "id": 587139,
@@ -27724,7 +30127,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 762197,
@@ -27942,22 +30345,22 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 3194,
+      "stock": 3131,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 3169
+          "qty": 3109
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 5
         },
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 762197,
@@ -28235,12 +30638,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 192,
+      "stock": 184,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 192
+          "qty": 184
         },
         {
           "id": 733785,
@@ -28356,7 +30759,7 @@
         "M",
         "L"
       ],
-      "stock": 138,
+      "stock": 137,
       "branch_stocks": [
         {
           "id": 587139,
@@ -28371,7 +30774,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 18
+          "qty": 17
         },
         {
           "id": 762197,
@@ -28695,7 +31098,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 49,
+      "stock": 48,
       "branch_stocks": [
         {
           "id": 587139,
@@ -28705,7 +31108,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 13
+          "qty": 12
         },
         {
           "id": 733786,
@@ -28992,7 +31395,7 @@
         "S",
         "M"
       ],
-      "stock": 7,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29002,7 +31405,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -29050,17 +31453,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 435,
+      "stock": 409,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 401
+          "qty": 376
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 13
         },
         {
           "id": 733786,
@@ -29075,7 +31478,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 1
+          "qty": 2
         },
         {
           "id": 790054,
@@ -29285,7 +31688,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 25,
+      "stock": 24,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29305,7 +31708,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 781843,
@@ -29401,7 +31804,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 14,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29411,7 +31814,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 733786,
@@ -29463,12 +31866,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 1901,
+      "stock": 1772,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1844
+          "qty": 1716
         },
         {
           "id": 733785,
@@ -29488,7 +31891,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 790054,
@@ -29714,7 +32117,7 @@
         "M",
         "L"
       ],
-      "stock": 43,
+      "stock": 42,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29724,7 +32127,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 26
+          "qty": 25
         },
         {
           "id": 733786,
@@ -29768,14 +32171,13 @@
       "price": 209000,
       "compare_at_price": 0,
       "colors": [
-        "Be",
         "Xanh Dương",
         "Hồng"
       ],
       "sizes": [
         "Freesize"
       ],
-      "stock": 14,
+      "stock": 13,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29785,7 +32187,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 733786,
@@ -29836,7 +32238,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29846,7 +32248,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 733786,
@@ -29893,13 +32295,12 @@
         "Be",
         "Trắng",
         "Hồng",
-        "Đỏ",
         "Xám"
       ],
       "sizes": [
         "Freesize"
       ],
-      "stock": 39,
+      "stock": 36,
       "branch_stocks": [
         {
           "id": 587139,
@@ -29909,7 +32310,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 10
+          "qty": 7
         },
         {
           "id": 733786,
@@ -30215,7 +32616,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 12,
+      "stock": 11,
       "branch_stocks": [
         {
           "id": 587139,
@@ -30235,7 +32636,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 781843,
@@ -30275,7 +32676,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 72,
+      "stock": 70,
       "branch_stocks": [
         {
           "id": 587139,
@@ -30285,7 +32686,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 28
+          "qty": 26
         },
         {
           "id": 733786,
@@ -30460,12 +32861,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 52,
+      "stock": 51,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733785,
@@ -30807,12 +33208,12 @@
         "S",
         "M"
       ],
-      "stock": 92,
+      "stock": 91,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 92
+          "qty": 91
         },
         {
           "id": 733785,
@@ -30922,17 +33323,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 217,
+      "stock": 215,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 200
+          "qty": 198
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 733786,
@@ -30947,7 +33348,7 @@
         {
           "id": 781843,
           "name": "HAVANA ONLINE",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 790054,
@@ -31158,7 +33559,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -31168,7 +33569,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 733786,
@@ -31215,7 +33616,6 @@
       "price": 175000,
       "compare_at_price": 0,
       "colors": [
-        "Be",
         "Trắng",
         "Hồng",
         "Xám"
@@ -31223,7 +33623,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 9,
+      "stock": 8,
       "branch_stocks": [
         {
           "id": 587139,
@@ -31233,7 +33633,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 733786,
@@ -31283,12 +33683,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 215,
+      "stock": 206,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 191
+          "qty": 183
         },
         {
           "id": 733785,
@@ -31303,7 +33703,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 781843,
@@ -31337,13 +33737,12 @@
       "colors": [
         "Be",
         "Hồng",
-        "Đỏ",
         "Xám"
       ],
       "sizes": [
         "Freesize"
       ],
-      "stock": 20,
+      "stock": 18,
       "branch_stocks": [
         {
           "id": 587139,
@@ -31353,7 +33752,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 9
         },
         {
           "id": 733786,
@@ -31993,7 +34392,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 35,
+      "stock": 33,
       "branch_stocks": [
         {
           "id": 587139,
@@ -32003,7 +34402,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 11
+          "qty": 10
         },
         {
           "id": 733786,
@@ -32013,7 +34412,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 781843,
@@ -32347,7 +34746,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -32357,7 +34756,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 733786,
@@ -32578,7 +34977,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 8,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -32598,7 +34997,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 781843,
@@ -32921,12 +35320,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 46,
+      "stock": 45,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 733785,
@@ -33208,12 +35607,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 8,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733785,
@@ -33507,7 +35906,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -33527,7 +35926,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 2
+          "qty": 1
         },
         {
           "id": 781843,
@@ -34039,7 +36438,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 46,
+      "stock": 45,
       "branch_stocks": [
         {
           "id": 587139,
@@ -34054,7 +36453,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 762197,
@@ -34152,7 +36551,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 130,
+      "stock": 124,
       "branch_stocks": [
         {
           "id": 587139,
@@ -34162,7 +36561,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 53
+          "qty": 47
         },
         {
           "id": 733786,
@@ -34325,7 +36724,7 @@
       "sizes": [
         "S"
       ],
-      "stock": 10,
+      "stock": 9,
       "branch_stocks": [
         {
           "id": 587139,
@@ -34335,7 +36734,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733786,
@@ -34383,12 +36782,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 1191,
+      "stock": 1117,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1188
+          "qty": 1114
         },
         {
           "id": 733785,
@@ -34913,7 +37312,7 @@
         "M",
         "L"
       ],
-      "stock": 41,
+      "stock": 38,
       "branch_stocks": [
         {
           "id": 587139,
@@ -34923,7 +37322,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 33
+          "qty": 30
         },
         {
           "id": 733786,
@@ -35089,7 +37488,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 41,
+      "stock": 40,
       "branch_stocks": [
         {
           "id": 587139,
@@ -35109,7 +37508,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 14
+          "qty": 13
         },
         {
           "id": 781843,
@@ -35210,7 +37609,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 41,
+      "stock": 40,
       "branch_stocks": [
         {
           "id": 587139,
@@ -35220,7 +37619,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 17
+          "qty": 16
         },
         {
           "id": 733786,
@@ -35449,7 +37848,7 @@
         "L",
         "S"
       ],
-      "stock": 99,
+      "stock": 98,
       "branch_stocks": [
         {
           "id": 587139,
@@ -35459,7 +37858,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 46
+          "qty": 45
         },
         {
           "id": 733786,
@@ -35642,7 +38041,7 @@
         "S",
         "M"
       ],
-      "stock": 25,
+      "stock": 24,
       "branch_stocks": [
         {
           "id": 587139,
@@ -35652,7 +38051,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 15
+          "qty": 14
         },
         {
           "id": 733786,
@@ -35823,7 +38222,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 152,
+      "stock": 151,
       "branch_stocks": [
         {
           "id": 587139,
@@ -35833,7 +38232,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 56
+          "qty": 55
         },
         {
           "id": 733786,
@@ -36178,7 +38577,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 20,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
@@ -36198,7 +38597,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 781843,
@@ -36237,7 +38636,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 35,
+      "stock": 34,
       "branch_stocks": [
         {
           "id": 587139,
@@ -36252,7 +38651,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 762197,
@@ -36717,7 +39116,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -36737,7 +39136,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 6
+          "qty": 5
         },
         {
           "id": 781843,
@@ -37019,7 +39418,7 @@
         "S",
         "M"
       ],
-      "stock": 56,
+      "stock": 55,
       "branch_stocks": [
         {
           "id": 587139,
@@ -37029,7 +39428,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 16
+          "qty": 15
         },
         {
           "id": 733786,
@@ -37076,12 +39475,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 100,
+      "stock": 96,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 100
+          "qty": 96
         },
         {
           "id": 733785,
@@ -37304,7 +39703,7 @@
       "sizes": [
         "M"
       ],
-      "stock": 6,
+      "stock": 5,
       "branch_stocks": [
         {
           "id": 587139,
@@ -37314,7 +39713,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 4
+          "qty": 3
         },
         {
           "id": 733786,
@@ -37539,17 +39938,17 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 99,
+      "stock": 96,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 79
+          "qty": 77
         },
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -37768,12 +40167,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 246,
+      "stock": 236,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 237
+          "qty": 227
         },
         {
           "id": 733785,
@@ -38172,7 +40571,7 @@
         "S",
         "M"
       ],
-      "stock": 10,
+      "stock": 9,
       "branch_stocks": [
         {
           "id": 587139,
@@ -38182,7 +40581,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -38234,7 +40633,7 @@
         "M",
         "L"
       ],
-      "stock": 18,
+      "stock": 14,
       "branch_stocks": [
         {
           "id": 587139,
@@ -38244,7 +40643,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 18
+          "qty": 14
         },
         {
           "id": 733786,
@@ -39176,16 +41575,15 @@
       "price": 179000,
       "compare_at_price": 0,
       "colors": [
-        "Xanh đen",
         "Trắng",
         "Trắng"
       ],
       "sizes": [
-        "M",
         "S",
+        "M",
         "L"
       ],
-      "stock": 69,
+      "stock": 68,
       "branch_stocks": [
         {
           "id": 587139,
@@ -39195,7 +41593,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 25
+          "qty": 24
         },
         {
           "id": 733786,
@@ -39529,7 +41927,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 5,
+      "stock": 4,
       "branch_stocks": [
         {
           "id": 587139,
@@ -39549,7 +41947,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 781843,
@@ -39759,12 +42157,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 191,
+      "stock": 173,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 190
+          "qty": 172
         },
         {
           "id": 733785,
@@ -40337,14 +42735,13 @@
       "price": 249000,
       "compare_at_price": 0,
       "colors": [
-        "Be",
         "Đen",
         "Trắng"
       ],
       "sizes": [
         "M"
       ],
-      "stock": 5,
+      "stock": 4,
       "branch_stocks": [
         {
           "id": 587139,
@@ -40354,7 +42751,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 5
+          "qty": 4
         },
         {
           "id": 733786,
@@ -40405,7 +42802,7 @@
         "M",
         "L"
       ],
-      "stock": 12,
+      "stock": 11,
       "branch_stocks": [
         {
           "id": 587139,
@@ -40415,7 +42812,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 733786,
@@ -40520,13 +42917,12 @@
       "colors": [
         "Đen",
         "Be",
-        "Trắng",
         "Xanh Dương"
       ],
       "sizes": [
         "Freesize"
       ],
-      "stock": 9,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -40546,7 +42942,7 @@
         {
           "id": 762197,
           "name": "240 Lê Duẩn",
-          "qty": 9
+          "qty": 7
         },
         {
           "id": 781843,
@@ -40585,7 +42981,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 27,
+      "stock": 26,
       "branch_stocks": [
         {
           "id": 587139,
@@ -40595,7 +42991,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 733786,
@@ -40885,7 +43281,7 @@
         "M",
         "L"
       ],
-      "stock": 51,
+      "stock": 50,
       "branch_stocks": [
         {
           "id": 587139,
@@ -40900,7 +43296,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 762197,
@@ -41004,7 +43400,7 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 7,
+      "stock": 6,
       "branch_stocks": [
         {
           "id": 587139,
@@ -41014,7 +43410,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 7
+          "qty": 6
         },
         {
           "id": 733786,
@@ -41063,12 +43459,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 102,
+      "stock": 92,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 101
+          "qty": 91
         },
         {
           "id": 733785,
@@ -41181,7 +43577,7 @@
         "M",
         "L"
       ],
-      "stock": 8,
+      "stock": 7,
       "branch_stocks": [
         {
           "id": 587139,
@@ -41191,7 +43587,7 @@
         {
           "id": 733785,
           "name": "261 - 263 phan chu trinh",
-          "qty": 8
+          "qty": 7
         },
         {
           "id": 733786,
@@ -41520,12 +43916,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 21,
+      "stock": 20,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 733785,
@@ -41635,12 +44031,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 89,
+      "stock": 85,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 60
+          "qty": 57
         },
         {
           "id": 733785,
@@ -41650,7 +44046,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 9
+          "qty": 8
         },
         {
           "id": 762197,
@@ -41692,12 +44088,12 @@
         "S",
         "M"
       ],
-      "stock": 1197,
+      "stock": 1170,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1133
+          "qty": 1106
         },
         {
           "id": 733785,
@@ -41929,7 +44325,7 @@
         "M",
         "L"
       ],
-      "stock": 110,
+      "stock": 109,
       "branch_stocks": [
         {
           "id": 587139,
@@ -41944,7 +44340,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 20
+          "qty": 19
         },
         {
           "id": 762197,
@@ -41986,7 +44382,7 @@
         "S",
         "M"
       ],
-      "stock": 23,
+      "stock": 22,
       "branch_stocks": [
         {
           "id": 587139,
@@ -42001,7 +44397,7 @@
         {
           "id": 733786,
           "name": "101 Âu Cơ",
-          "qty": 3
+          "qty": 2
         },
         {
           "id": 762197,
