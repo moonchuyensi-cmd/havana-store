@@ -1700,6 +1700,241 @@
     }
     /* [BLOCK:UNIVERSAL_MOBILE_CSS_END] */
 
+  
+    /* [BLOCK:YODY_CONVERSION_CSS_START] */
+    /* 1. Trust Policy Bar */
+    .trust-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #F7FBFB;
+      border: 1px solid rgba(138, 210, 209, 0.35);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .trust-item:hover {
+      border-color: var(--mint-deep);
+      background: var(--mint-soft);
+    }
+    .trust-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(22, 34, 34, 0.06);
+    }
+    .trust-txt { min-width: 0; }
+    .trust-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trust-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 2. Flash Sale Strip + Countdown */
+    .flash-section {
+      padding: 22px 0 18px;
+      background: linear-gradient(180deg, #F3FBFB 0%, #FFFFFF 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .flash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .flash-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--ink);
+      color: var(--mint);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .flash-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 5px;
+      border-radius: 7px;
+      background: var(--mint);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .flash-more-btn {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .flash-more-btn:hover {
+      border-color: var(--mint-deep);
+      background: var(--mint-soft);
+    }
+    .flash-rail {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .flash-rail::-webkit-scrollbar { display: none; }
+    .flash-card {
+      flex: 0 0 156px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 768px) {
+      .flash-card { flex: 0 0 194px; }
+    }
+    .flash-card .p-media {
+      margin-bottom: 7px !important;
+    }
+
+    /* 3. Quick Price & Size Filter Bar */
+    .quick-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 0 10px;
+    }
+    .quick-filter-row::-webkit-scrollbar { display: none; }
+    .qf-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+    .qf-pill {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .qf-pill.active {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* 4. Size Guide & Info Modal Table */
+    .size-guide-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mint-dark);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+    .opt-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 6px;
+    }
+    .opt-label-row .opt-label { margin: 0; }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin: 10px 0 14px;
+    }
+    .info-table th, .info-table td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .info-table th {
+      background: var(--mint-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .policy-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+    /* [BLOCK:YODY_CONVERSION_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -1850,6 +2085,63 @@
     </div>
   </section>
   <!-- [BLOCK:HERO_END] -->
+  <!-- [BLOCK:TRUST_BAR_START] -->
+  <section class="trust-bar">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item" onclick="openInfoModal('policy')">
+          <span class="trust-ico">🔄</span>
+          <div class="trust-txt">
+            <div class="trust-title">Đổi size trong 7 ngày</div>
+            <div class="trust-sub">Xem chính sách đổi trả ›</div>
+          </div>
+        </div>
+        <div class="trust-item" onclick="openInfoModal('policy')">
+          <span class="trust-ico">🚚</span>
+          <div class="trust-txt">
+            <div class="trust-title">Freeship đơn từ 299K</div>
+            <div class="trust-sub">Kiểm hàng trước khi nhận</div>
+          </div>
+        </div>
+        <div class="trust-item" onclick="openInfoModal('size')">
+          <span class="trust-ico">📏</span>
+          <div class="trust-txt">
+            <div class="trust-title">Hướng dẫn chọn Size</div>
+            <div class="trust-sub">Áo dài, Quần áo & Giày</div>
+          </div>
+        </div>
+        <div class="trust-item" onclick="openInfoModal('stores')">
+          <span class="trust-ico">📍</span>
+          <div class="trust-txt">
+            <div class="trust-title">Hệ thống Havana Đà Nẵng</div>
+            <div class="trust-sub">Xem địa chỉ & giờ mở cửa ›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- [BLOCK:TRUST_BAR_END] -->
+
+  <!-- [BLOCK:FLASH_SALE_START] -->
+  <section class="flash-section" id="flashSection" style="display:none;">
+    <div class="container">
+      <div class="flash-head">
+        <div class="flash-title-wrap">
+          <span class="flash-badge">⚡ ƯU ĐÃI FLASH SALE</span>
+          <div class="flash-timer num">
+            <span>Kết thúc sau</span>
+            <span class="timer-box" id="fsHour">00</span>:
+            <span class="timer-box" id="fsMin">00</span>:
+            <span class="timer-box" id="fsSec">00</span>
+          </div>
+        </div>
+        <button class="flash-more-btn" onclick="jumpToNiche('goc-sale')">Xem tất cả deal →</button>
+      </div>
+      <div class="flash-rail" id="flashRail"></div>
+    </div>
+  </section>
+  <!-- [BLOCK:FLASH_SALE_END] -->
+
   
 
     <!-- [BLOCK:VISUAL_CAT_START] -->
@@ -1877,6 +2169,24 @@
           <option value="price-asc">Giá: Thấp → Cao</option>
           <option value="price-desc">Giá: Cao → Thấp</option>
         </select>
+      </div>
+      <div class="quick-filter-row" id="quickFilterRow">
+        <span class="qf-label">Mức giá:</span>
+        <button class="qf-pill active" data-price="all" onclick="setPriceRange('all')">Tất cả</button>
+        <button class="qf-pill num" data-price="under200" onclick="setPriceRange('under200')">Dưới 200k</button>
+        <button class="qf-pill num" data-price="200to400" onclick="setPriceRange('200to400')">200k – 400k</button>
+        <button class="qf-pill num" data-price="over400" onclick="setPriceRange('over400')">Trên 400k</button>
+        <span class="qf-label" style="margin-left:8px;">Size:</span>
+        <button class="qf-pill active" data-size="all" onclick="setSizeFilter('all')">Mọi size</button>
+        <button class="qf-pill" data-size="S" onclick="setSizeFilter('S')">S</button>
+        <button class="qf-pill" data-size="M" onclick="setSizeFilter('M')">M</button>
+        <button class="qf-pill" data-size="L" onclick="setSizeFilter('L')">L</button>
+        <button class="qf-pill" data-size="Freesize" onclick="setSizeFilter('Freesize')">Freesize</button>
+        <button class="qf-pill num" data-size="35" onclick="setSizeFilter('35')">35</button>
+        <button class="qf-pill num" data-size="36" onclick="setSizeFilter('36')">36</button>
+        <button class="qf-pill num" data-size="37" onclick="setSizeFilter('37')">37</button>
+        <button class="qf-pill num" data-size="38" onclick="setSizeFilter('38')">38</button>
+        <button class="qf-pill num" data-size="39" onclick="setSizeFilter('39')">39</button>
       </div>
     </div>
   </div>
@@ -1995,6 +2305,15 @@
     </div>
   </div>
   <!-- [BLOCK:CART_DRAWER_END] -->
+
+    <!-- [BLOCK:INFO_MODAL_START] -->
+  <div class="backdrop" id="infoBackdrop" onclick="if(event.target===this) closeInfoModal()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-scroll" id="infoContent"></div>
+    </div>
+  </div>
+  <!-- [BLOCK:INFO_MODAL_END] -->
 
   <!-- [BLOCK:LIGHTBOX_START] -->
   <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
@@ -2463,6 +2782,13 @@
           const hay = normalizeVN(p.code + ' ' + p.name + ' ' + (p.colors || []).join(' '));
           if (!hay.includes(qNorm)) return false;
         }
+        if (priceRangeFilter === 'under200' && p.price >= 200000) return false;
+        if (priceRangeFilter === '200to400' && (p.price < 200000 || p.price > 400000)) return false;
+        if (priceRangeFilter === 'over400' && p.price <= 400000) return false;
+        if (sizeFilter !== 'all') {
+          const sizesUp = (p.sizes || []).map(x => String(x).toUpperCase());
+          if (!sizesUp.includes(sizeFilter.toUpperCase())) return false;
+        }
         return true;
       });
       if (sortMode === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
@@ -2651,7 +2977,10 @@
           `).join('')}
         </div>
 
-        <div class="opt-label">Kích cỡ</div>
+        <div class="opt-label-row">
+          <div class="opt-label">Kích cỡ</div>
+          <button type="button" class="size-guide-btn" onclick="openInfoModal('size', '${p.niche}')">📏 Bảng hướng dẫn chọn size</button>
+        </div>
         <div class="opt-group">
           ${(p.sizes || ['Freesize']).map(s => `
             <button class="opt-pill ${selectedSize === s ? 'active' : ''}" onclick="selectedSize='${s}';renderDetailModal()">${s}</button>
@@ -2864,6 +3193,160 @@
 
         
 
+        /* [BLOCK:YODY_CONVERSION_JS_START] */
+    let priceRangeFilter = 'all';
+    let sizeFilter = 'all';
+
+    function setPriceRange(range) {
+      currentPage = 1;
+      priceRangeFilter = range;
+      document.querySelectorAll('#quickFilterRow [data-price]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-price') === range);
+      });
+      renderProducts();
+    }
+
+    function setSizeFilter(sz) {
+      currentPage = 1;
+      sizeFilter = sz;
+      document.querySelectorAll('#quickFilterRow [data-size]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-size') === sz);
+      });
+      renderProducts();
+    }
+
+    function startFlashCountdown() {
+      function tick() {
+        const now = new Date();
+        const end = new Date(now);
+        end.setHours(23, 59, 59, 999);
+        const diff = Math.max(0, Math.floor((end - now) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+        const s = String(diff % 60).padStart(2, '0');
+        const eh = document.getElementById('fsHour');
+        const em = document.getElementById('fsMin');
+        const es = document.getElementById('fsSec');
+        if (eh) eh.textContent = h;
+        if (em) em.textContent = m;
+        if (es) es.textContent = s;
+      }
+      tick();
+      clearInterval(window._flashTimer);
+      window._flashTimer = setInterval(tick, 1000);
+    }
+
+    function renderFlashSaleStrip() {
+      const sec = document.getElementById('flashSection');
+      const rail = document.getElementById('flashRail');
+      if (!sec || !rail) return;
+      const valid = (catalog.products || []).filter(p => (Number(p.stock) || 0) > 3);
+      let deals = valid.filter(p => p.is_sale && p.compare_at_price > p.price);
+      if (!deals.length) deals = valid.filter(p => p.is_new).slice(0, 8);
+      if (!deals.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      rail.innerHTML = deals.slice(0, 10).map(p => {
+        const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
+        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA';
+        return `
+          <article class="flash-card" onclick="openDetailModal('${p.code}')">
+            <div class="p-media">
+              <img src="${img}" alt="${p.name}" loading="lazy" />
+              <div class="p-badges">
+                ${pct > 0 ? `<span class="badge badge-sale num">-${pct}%</span>` : '<span class="badge badge-new">HOT</span>'}
+              </div>
+            </div>
+            <div class="p-info">
+              <div class="p-name">${p.name}</div>
+              <div class="p-price-row">
+                <span class="p-price num">${formatVND(p.price)}</span>
+                ${p.compare_at_price > p.price ? `<span class="p-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openInfoModal(type, nicheHint) {
+      const box = document.getElementById('infoContent');
+      if (!box) return;
+      if (type === 'policy') {
+        box.innerHTML = `
+          <h2 style="margin:4px 0 8px;font-size:18px;">Chính Sách Đổi Trả & Giao Hàng</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.</p>
+          <ul class="policy-list">
+            <li><strong>Đổi size / đổi mẫu trong 7 ngày:</strong> Hỗ trợ đổi trực tiếp tại cửa hàng Đà Nẵng hoặc gửi chuyển phát nhanh (sản phẩm còn nguyên tem mác, chưa qua giặt ủi).</li>
+            <li><strong>Miễn phí vận chuyển (Freeship):</strong> Áp dụng cho mọi đơn hàng từ <strong>299.000đ</strong> trên toàn quốc.</li>
+            <li><strong>Kiểm tra hàng trước khi thanh toán:</strong> Khách được kiểm tra đúng mẫu, đúng màu, đúng size trước khi nhận.</li>
+            <li><strong>Hỗ trợ nhanh qua Zalo:</strong> 0563 229 549 (08:30 – 21:30 hằng ngày).</li>
+          </ul>
+          <button class="btn-primary" onclick="closeInfoModal()">Đã hiểu</button>
+        `;
+      } else if (type === 'size') {
+        const isShoes = nicheHint === 'phu-kien';
+        box.innerHTML = `
+          <h2 style="margin:4px 0 8px;font-size:18px;">Hướng Dẫn Chọn Size Chuẩn Havana</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Thông số tham khảo cho nữ 18–24 tuổi (nếu phân vân giữa 2 size, hãy chọn nhỉnh hơn 1 size hoặc nhắn Zalo để shop tư vấn).</p>
+          ${!isShoes ? `
+            <div class="opt-label">Áo Dài • Áo • Đầm • Set Bộ</div>
+            <table class="info-table num">
+              <thead><tr><th>Size</th><th>Chiều cao</th><th>Cân nặng</th><th>Vòng eo</th></tr></thead>
+              <tbody>
+                <tr><td><strong>S</strong></td><td>1m50 – 1m60</td><td>40 – 47 kg</td><td>60 – 66 cm</td></tr>
+                <tr><td><strong>M</strong></td><td>1m55 – 1m65</td><td>48 – 54 kg</td><td>67 – 72 cm</td></tr>
+                <tr><td><strong>L</strong></td><td>1m60 – 1m70</td><td>55 – 62 kg</td><td>73 – 78 cm</td></tr>
+                <tr><td><strong>Freesize</strong></td><td>1m50 – 1m68</td><td>42 – 58 kg</td><td>Co giãn</td></tr>
+              </tbody>
+            </table>
+          ` : ''}
+          <div class="opt-label">Bảng Quy Đổi Size Giày Dép Nữ</div>
+          <table class="info-table num">
+            <thead><tr><th>Size VN</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dài chân (cm)</strong></td><td>22.5</td><td>23.0</td><td>23.5</td><td>24.0</td><td>24.5</td></tr>
+            </tbody>
+          </table>
+          <button class="btn-primary" onclick="closeInfoModal()">Đóng bảng size</button>
+        `;
+      } else {
+        const locs = Array.isArray(catalog.locations) && catalog.locations.length
+          ? catalog.locations
+          : [{ name: 'Kho Tổng & Cửa hàng Havana (93–95 Hồ Phi Tích, Hòa Xuân, Đà Nẵng)' }];
+        box.innerHTML = `
+          <h2 style="margin:4px 0 8px;font-size:18px;">Hệ Thống Cửa Hàng Havana</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Giờ mở cửa: <strong>08:30 – 21:30</strong> (Thứ 2 – Chủ Nhật)</p>
+          <div class="branch-stock-list">
+            ${locs.map(l => `
+              <div class="branch-stock-row">
+                <span class="branch-name">📍 ${l.name}</span>
+                <span class="branch-qty in">Đang mở</span>
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-top:12px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;">
+            Địa chỉ trung tâm: <strong>93–95 Hồ Phi Tích, Hòa Xuân, Cẩm Lệ, Đà Nẵng</strong><br/>
+            Hotline / Zalo tư vấn: <strong>0563 229 549</strong>
+          </div>
+          <button class="btn-primary" onclick="window.open('https://zalo.me/0563229549','_blank')">Nhắn Zalo Tư Vấn Ngay</button>
+        `;
+      }
+      document.getElementById('infoBackdrop').classList.add('open');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoBackdrop').classList.remove('open');
+      if (!document.getElementById('detailBackdrop').classList.contains('open') &&
+          !document.getElementById('cartBackdrop').classList.contains('open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+    /* [BLOCK:YODY_CONVERSION_JS_END] */
+
     /* [BLOCK:INIT_START] */
     async function reloadCatalog() {
       try {
@@ -2877,6 +3360,7 @@
       }
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
       renderNavs();
+      renderFlashSaleStrip();
       renderProducts();
       updateCartUI();
     }
@@ -2885,6 +3369,7 @@
       const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
       if (isAdmin) document.body.classList.add('is-admin');
       initHeroSlider();
+      startFlashCountdown();
       reloadCatalog();
     })();
     /* [BLOCK:INIT_END] */
