@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HAVANA • Official Online Store | Thời Trang Nữ & Áo Dài Thiết Kế</title>
+  <title>HAVANA • Thời Trang Nữ & Áo Dài Thiết Kế Đà Nẵng</title>
   <meta name="description" content="HAVANA Official Store - Thời trang nữ hiện đại 18-24t, Áo dài thiết kế, Baby Tee, Set bộ & Phụ kiện tại Đà Nẵng. Freeship đơn từ 299K." />
   <meta property="og:title" content="HAVANA • Official Online Store" />
   <meta property="og:description" content="Modern Feminine & Contemporary Ao Dai • Đà Nẵng" />
@@ -1267,6 +1267,187 @@
     }
     /* [BLOCK:PATCH03_THEME_BLUR_PAGE_CSS_END] */
 
+  
+    /* [BLOCK:RACK_3D_CSS_START] */
+    .rack-section {
+      padding: 26px 0 30px;
+      background: linear-gradient(180deg, rgba(235, 247, 247, 0.55) 0%, rgba(255, 255, 255, 0.9) 100%);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .rack-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .rack-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .rack-stage {
+      position: relative;
+      padding-top: 22px;
+      perspective: 1100px;
+    }
+    .rack-bar {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 48%, #475569 100%);
+      box-shadow: 0 4px 10px rgba(22, 34, 34, 0.16);
+      z-index: 2;
+    }
+    .rack-bar::before, .rack-bar::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--mint-dark);
+      border: 2px solid #fff;
+    }
+    .rack-bar::before { left: 4px; }
+    .rack-bar::after { right: 4px; }
+    .rack-rail {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 16px 24px 26px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    .rack-rail::-webkit-scrollbar { display: none; }
+    @media (min-width: 960px) {
+      .rack-rail {
+        justify-content: center;
+        overflow-x: visible;
+        padding: 16px 10px 28px;
+      }
+    }
+    .rack-item {
+      position: relative;
+      flex: 0 0 132px;
+      scroll-snap-align: center;
+      transform-style: preserve-3d;
+      transform-origin: top center;
+      transform: rotateY(-34deg) scale(0.92);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), flex-basis 0.35s ease, z-index 0.1s;
+      cursor: pointer;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      .rack-item { flex: 0 0 144px; }
+    }
+    .rack-item.active, .rack-item:hover {
+      transform: rotateY(0deg) scale(1.08) translateY(6px);
+      z-index: 10;
+    }
+    .rack-hook {
+      width: 24px;
+      height: 22px;
+      margin: -20px auto 0;
+      border: 3px solid #64748B;
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+      position: relative;
+      z-index: 3;
+    }
+    .rack-clip {
+      width: 56%;
+      height: 7px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #CBD5E1, #64748B, #CBD5E1);
+    }
+    .rack-garment {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 24px rgba(22, 34, 34, 0.14);
+    }
+    .rack-item.active .rack-garment, .rack-item:hover .rack-garment {
+      border-color: var(--mint);
+      box-shadow: 0 18px 34px rgba(74, 158, 157, 0.3);
+    }
+    .rack-garment img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rack-tag {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(138, 210, 209, 0.5);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .rack-item.active .rack-tag, .rack-item:hover .rack-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .rack-tag-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rack-tag-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint-dark);
+      margin-top: 2px;
+    }
+    .rack-spotlight {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(138, 210, 209, 0.45);
+      flex-wrap: wrap;
+    }
+    .rack-spot-btn {
+      border: 0;
+      background: var(--mint);
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    /* [BLOCK:RACK_3D_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -1331,10 +1512,10 @@
       <div class="hero-slide s1">
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">✦ NEW SEASON DROP • 18–24 STYLE</span>
-            <h1 class="hero-title">BE FRESH.<br/>BE HAVANA GIRL.</h1>
+            <span class="hero-eyebrow">✦ BỘ SƯU TẬP MỚI • PHONG CÁCH 18–24T</span>
+            <h1 class="hero-title">TƯƠI TRẺ.<br/>CHUẨN GU NÀNG HAVANA.</h1>
             <p class="hero-desc">
-              Thời trang nữ chuẩn gu Gen Z & Áo dài thiết kế nhẹ nhàng, tôn dáng. Tự tin xuống phố, đi học, đi cafe hay chụp ảnh cuối tuần.
+              Thời trang nữ trẻ trung & Áo dài thiết kế nhẹ nhàng, tôn dáng. Tự tin xuống phố, đi học, đi cà phê hay chụp ảnh cuối tuần.
             </p>
             <div class="hero-cta-row">
               <button class="btn-editorial" onclick="jumpToNiche('hang-moi')">Khám phá hàng mới</button>
@@ -1343,12 +1524,12 @@
           </div>
           <div class="hero-visual-strip">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="https://placehold.co/600x800/F9EAEF/141416?text=AO+DAI+COLLECTION" alt="BST Áo Dài Havana" />
+              <img src="https://placehold.co/600x800/F9EAEF/162222?text=BST+AO+DAI+2026" alt="BST Áo Dài Havana" />
               <span class="hero-card-label">Áo Dài ↗</span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('ao')">
-              <img src="https://placehold.co/600x800/E6F6F6/141416?text=DAILY+TOPS+%26+TEE" alt="Áo Gen Z Havana" />
-              <span class="hero-card-label">Daily Tops ↗</span>
+              <img src="https://placehold.co/600x800/E6F6F6/162222?text=AO+THUN+%26+AO+KIEU" alt="Áo Nữ Havana" />
+              <span class="hero-card-label">Áo Mặc Hằng Ngày ↗</span>
             </div>
           </div>
         </div>
@@ -1358,7 +1539,7 @@
       <div class="hero-slide s2">
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">✦ SIGNATURE AO DAI • 2026</span>
+            <span class="hero-eyebrow">✦ DÒNG ÁO DÀI ĐẶC TRƯNG • 2026</span>
             <h2 class="hero-title">LỤA TENCEL &<br/>ORGANZA HOA NHÍ.</h2>
             <p class="hero-desc">
               Phom dáng trẻ trung, mềm rũ thoáng mát, tôn dáng chuẩn chỉnh cho các buổi chụp ảnh kỷ yếu, dạo phố và lễ Tết.
@@ -1370,12 +1551,12 @@
           </div>
           <div class="hero-visual-strip">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="https://placehold.co/600x800/FAF5E8/141416?text=AD204+ORGANZA" alt="Áo Dài Organza" />
-              <span class="hero-card-label">Organza ↗</span>
+              <img src="https://placehold.co/600x800/FAF5E8/162222?text=AO+DAI+ORGANZA" alt="Áo Dài Organza" />
+              <span class="hero-card-label">Áo Dài Organza ↗</span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('set-dam')">
-              <img src="https://placehold.co/600x800/FDF2F4/141416?text=COQUETTE+DRESS" alt="Đầm Babydoll Havana" />
-              <span class="hero-card-label">Đầm & Set ↗</span>
+              <img src="https://placehold.co/600x800/FDF2F4/162222?text=DAM+%26+SET+BO" alt="Đầm & Set Bộ Havana" />
+              <span class="hero-card-label">Đầm & Set Bộ ↗</span>
             </div>
           </div>
         </div>
@@ -1385,10 +1566,10 @@
       <div class="hero-slide s3">
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">✦ OUTLET & DAILY DEALS</span>
-            <h2 class="hero-title">SĂN DEAL GIÁ HỜI.<br/>FREESHIP TỪ 299K.</h2>
+            <span class="hero-eyebrow">✦ ƯU ĐÃI MỖI NGÀY • GIÁ HỜI</span>
+            <h2 class="hero-title">SĂN DEAL GIÁ HỜI.<br/>MIỄN SHIP TỪ 299K.</h2>
             <p class="hero-desc">
-              Áo thun Baby Tee, chân váy xếp ly và giày Mary Jane ưu đãi trực tiếp theo tồn kho thật tại Havana Đà Nẵng.
+              Áo thun, chân váy xếp ly và giày dép nữ ưu đãi trực tiếp theo tồn kho thật tại hệ thống cửa hàng Havana Đà Nẵng.
             </p>
             <div class="hero-cta-row">
               <button class="btn-editorial" onclick="jumpToNiche('goc-sale')">Vào Góc Sale Ngay</button>
@@ -1396,11 +1577,11 @@
           </div>
           <div class="hero-visual-strip">
             <div class="hero-card" onclick="jumpToNiche('goc-sale')">
-              <img src="https://placehold.co/600x800/E6F6F6/141416?text=BABY+TEE+SALE" alt="Baby Tee Sale" />
-              <span class="hero-card-label">Sale -26% ↗</span>
+              <img src="https://placehold.co/600x800/E6F6F6/162222?text=UU+DAI+GIAM+GIA" alt="Ưu Đãi Giảm Giá" />
+              <span class="hero-card-label">Giảm Sâu ↗</span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('phu-kien')">
-              <img src="https://placehold.co/600x800/F9E6E8/141416?text=MARY+JANE+SHOES" alt="Giày Mary Jane" />
+              <img src="https://placehold.co/600x800/F9E6E8/162222?text=GIAY+DEP+%26+PHU+KIEN" alt="Giày Dép & Phụ Kiện" />
               <span class="hero-card-label">Phụ Kiện ↗</span>
             </div>
           </div>
@@ -1417,6 +1598,25 @@
     </div>
   </section>
   <!-- [BLOCK:HERO_END] -->
+  <!-- [BLOCK:RACK_3D_START] -->
+  <section class="rack-section" id="rackSection">
+    <div class="container">
+      <div class="rack-head">
+        <div>
+          <h2 class="section-title">SÀO ĐỒ NỔI BẬT • GẠT CHỌN NHƯ TẠI SHOP</h2>
+          <p class="rack-sub">Chạm hoặc rê chuột vào từng móc đồ để xoay xem mặt trước và chọn nhanh mẫu yêu thích</p>
+        </div>
+        <span class="section-count">Tự động cập nhật từ Sapo</span>
+      </div>
+      <div class="rack-stage">
+        <div class="rack-bar"></div>
+        <div class="rack-rail" id="rackRail"></div>
+      </div>
+      <div class="rack-spotlight" id="rackSpotlight"></div>
+    </div>
+  </section>
+  <!-- [BLOCK:RACK_3D_END] -->
+
 
   <!-- [BLOCK:FILTER_NAV_START] -->
   <div class="filter-sticky" id="catalogAnchor">
@@ -1455,25 +1655,25 @@
   <!-- [BLOCK:LOOKBOOK_VIBE_START] -->
   <section class="vibe-strip">
     <div class="container">
-      <h2 class="section-title">CHỌN GU THEO DỊP • HAVANA GIRLS</h2>
+      <h2 class="section-title">CHỌN GU THEO DỊP • NÀNG HAVANA</h2>
       <div class="vibe-cards">
         <div class="vibe-card" onclick="jumpToNiche('ao')">
-          <div class="vibe-tag">01 / CAMPUS & CAFE</div>
-          <div class="vibe-name">Baby Tee & Áo Kiểu</div>
-          <p class="vibe-sub">Năng động, dễ phối mọi loại quần & chân váy.</p>
+          <div class="vibe-tag">01 / ĐI HỌC & CÀ PHÊ</div>
+          <div class="vibe-name">Áo Thun & Áo Kiểu</div>
+          <p class="vibe-sub">Năng động, dễ phối cùng mọi loại quần và chân váy.</p>
         </div>
         <div class="vibe-card" onclick="jumpToNiche('ao-dai')">
-          <div class="vibe-tag">02 / SIGNATURE</div>
+          <div class="vibe-tag">02 / ĐẶC TRƯNG HAVANA</div>
           <div class="vibe-name">Áo Dài Lụa & Organza</div>
           <p class="vibe-sub">Phom dáng trẻ trung, chụp ảnh cực ăn hình.</p>
         </div>
         <div class="vibe-card" onclick="jumpToNiche('set-dam')">
-          <div class="vibe-tag">03 / DATE & PARTY</div>
-          <div class="vibe-name">Set Bộ & Đầm Babydoll</div>
+          <div class="vibe-tag">03 / HẸN HÒ & DỰ TIỆC</div>
+          <div class="vibe-name">Set Bộ & Đầm Xinh</div>
           <p class="vibe-sub">Mặc nhanh trong 1 phút, nổi bật mọi khung hình.</p>
         </div>
         <div class="vibe-card" onclick="jumpToNiche('goc-sale')">
-          <div class="vibe-tag">04 / OUTLET DEALS</div>
+          <div class="vibe-tag">04 / GÓC ƯU ĐÃI</div>
           <div class="vibe-name">Góc Sale Giá Hời</div>
           <p class="vibe-sub">Săn deal chuẩn gu sinh viên, số lượng có hạn.</p>
         </div>
@@ -1486,7 +1686,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <div class="footer-h">HAVANA OFFICIAL • ĐÀ NẴNG</div>
+        <div class="footer-h">HAVANA CHÍNH HÃNG • ĐÀ NẴNG</div>
         <p style="margin:0 0 10px;line-height:1.6;color:#D4D4D8;">
           Thương hiệu thời trang nữ & Áo dài thiết kế dành cho các cô gái hiện đại 18–24 tuổi.
         </p>
@@ -1684,6 +1884,7 @@
       if (btnEl) btnEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       const obj = NICHES.find(n => n.id === id);
       document.getElementById('sectionTitle').textContent = (obj ? obj.label : 'Tất cả').toUpperCase();
+      renderInteractiveRack();
       renderProducts();
     }
     function jumpToNiche(id) {
@@ -2175,6 +2376,71 @@
       startHeroSlider();
     }
     /* [BLOCK:HERO_SLIDER_JS_END] */
+
+        /* [BLOCK:RACK_3D_JS_START] */
+    let rackItems = [];
+    let activeRackIdx = 0;
+
+    function renderRackSpotlight() {
+      const box = document.getElementById('rackSpotlight');
+      if (!box || !rackItems.length) return;
+      const p = rackItems[activeRackIdx] || rackItems[0];
+      box.innerHTML = `
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:11px;font-weight:800;color:var(--mint-dark);">${p.code} • ${getBranchSummaryText(p)}</div>
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px;">${p.name}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong class="num" style="font-size:16px;color:var(--ink);">${formatVND(p.price)}</strong>
+          <button class="rack-spot-btn" onclick="openDetailModal('${p.code}')">Xem chi tiết →</button>
+        </div>
+      `;
+    }
+
+    function selectRackItem(idx, openIfSame) {
+      if (openIfSame && idx === activeRackIdx && rackItems[idx]) {
+        openDetailModal(rackItems[idx].code);
+        return;
+      }
+      activeRackIdx = idx;
+      const nodes = document.querySelectorAll('#rackRail .rack-item');
+      nodes.forEach((el, i) => el.classList.toggle('active', i === idx));
+      renderRackSpotlight();
+    }
+
+    function renderInteractiveRack() {
+      const rail = document.getElementById('rackRail');
+      const sec = document.getElementById('rackSection');
+      if (!rail || !sec) return;
+      const valid = (catalog.products || []).filter(p => (Number(p.stock) || 0) > 3);
+      rackItems = valid.slice(0, 8);
+      if (!rackItems.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      activeRackIdx = Math.min(2, rackItems.length - 1);
+      rail.innerHTML = rackItems.map((p, idx) => {
+        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/EBF7F7/162222?text=HAVANA';
+        return `
+          <div class="rack-item ${idx === activeRackIdx ? 'active' : ''}"
+               onmouseenter="selectRackItem(${idx}, false)"
+               onclick="selectRackItem(${idx}, true)">
+            <div class="rack-hook"></div>
+            <div class="rack-clip"></div>
+            <div class="rack-garment">
+              <img src="${img}" alt="${p.name}" loading="lazy" />
+              <div class="rack-tag">
+                <div class="rack-tag-name">${p.name}</div>
+                <div class="rack-tag-price num">${formatVND(p.price)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderRackSpotlight();
+    }
+    /* [BLOCK:RACK_3D_JS_END] */
 
     /* [BLOCK:INIT_START] */
     async function reloadCatalog() {
