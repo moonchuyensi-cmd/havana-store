@@ -1023,6 +1023,250 @@
     }
     /* [BLOCK:BRANCH_STOCK_CSS_END] */
     /* [BLOCK:MODALS_DRAWER_CSS_END] */
+  
+    /* [BLOCK:PATCH03_THEME_BLUR_PAGE_CSS_START] */
+    :root {
+      --mint: #8AD2D1;
+      --mint-deep: #4A9E9D;
+      --mint-dark: #2C6E6D;
+      --mint-soft: #EBF7F7;
+      --mint-glow: rgba(138, 210, 209, 0.28);
+      --cream: #F6F5EE;
+      --ink: #162222;
+      --ink-soft: #3D5252;
+      --muted: #6B7F7F;
+      --line: #DCEBEB;
+      --bg: #F4FAFA;
+    }
+    body {
+      background: linear-gradient(180deg, #F6FBFB 0%, #FFFFFF 34%, #F4FAFA 100%);
+      color: var(--ink);
+    }
+    .marquee-bar {
+      background: var(--mint);
+      color: var(--ink);
+    }
+    .marquee-dot { color: #FFFFFF; }
+    .site-header {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border-bottom: 1px solid rgba(138, 210, 209, 0.35);
+    }
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(138, 210, 209, 0.45);
+    }
+    .brand-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+    }
+    .icon-btn.cart-trigger {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+      box-shadow: 0 4px 12px rgba(138, 210, 209, 0.35);
+    }
+    .cart-badge-mint {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .filter-sticky {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border-bottom: 1px solid rgba(138, 210, 209, 0.35);
+    }
+    .niche-tab.active {
+      color: var(--mint-dark);
+      border-bottom-color: var(--mint);
+    }
+    .sub-chip.active {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+    }
+    .site-footer {
+      background: #1B2B2B;
+      border-top: 3px solid var(--mint);
+    }
+    .floating-cart {
+      background: rgba(22, 34, 34, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(138, 210, 209, 0.35);
+    }
+
+    /* Frosted Glass Blur Product Cards */
+    .p-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(138, 210, 209, 0.42);
+      border-radius: 16px;
+      padding: 7px;
+      box-shadow: 0 8px 24px rgba(74, 158, 157, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+      box-shadow: 0 14px 32px rgba(138, 210, 209, 0.28);
+    }
+    .p-media {
+      border-radius: 12px;
+      margin-bottom: 0;
+    }
+    .p-size-bar {
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 6px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      width: fit-content;
+      max-width: calc(100% - 16px);
+    }
+    .p-size-pill {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .p-info {
+      position: relative;
+      margin-top: 8px;
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(235, 247, 247, 0.72) 0%, rgba(255, 255, 255, 0.88) 100%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(138, 210, 209, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      gap: 4px;
+    }
+    .p-top-meta {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--mint-dark);
+      letter-spacing: 0.03em;
+    }
+    .p-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 35px;
+    }
+    .p-price-row {
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(138, 210, 209, 0.45);
+    }
+    .p-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .quick-add {
+      border: 1px solid var(--mint);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      height: 30px;
+      min-width: 30px;
+      padding: 0 10px;
+      font-size: 13px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .quick-add:hover, .quick-add.in-cart {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+    }
+
+    /* Pagination Bar */
+    .pagination-wrap {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(138, 210, 209, 0.55);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--mint-deep);
+      background: var(--mint-soft);
+    }
+    .page-btn.active {
+      background: var(--mint);
+      color: var(--ink);
+      border-color: var(--mint);
+      box-shadow: 0 4px 12px rgba(138, 210, 209, 0.45);
+    }
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .page-ellipsis {
+      padding: 0 4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .page-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    /* [BLOCK:PATCH03_THEME_BLUR_PAGE_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -1052,8 +1296,19 @@
   <!-- [BLOCK:HEADER_START] -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-wordmark" href="#top" onclick="selectNiche('all'); return false;">
-        <span class="brand-mark">HV</span>
+            <a class="brand-logo-wrap" href="#top" onclick="selectNiche('all'); return false;">
+        <span class="brand-logo-badge">
+          <img src="images/logo-havana.png" alt="HAVANA" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;width:100%;height:100%;"><svg viewBox="0 0 100 100" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-label="Havana Logo">
+  <rect width="100" height="100" fill="#8AD2D1"/>
+  <path d="M56 17 A32 32 0 1 0 77 65 A27 27 0 1 1 56 17 Z" fill="#F6F5EE"/>
+  <g fill="none" stroke="#F6F5EE" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 31 V67"/>
+    <path d="M40 50 H61 V67"/>
+    <path d="M51 37 C51 32 58 32 58 37 C58 40 55 41 55 43 H64 C67 43 67 49 63 49 H40"/>
+  </g>
+</svg></span>
+        </span>
         <span class="brand-text">HAVANA</span>
       </a>
 
@@ -1422,6 +1677,7 @@
       `).join('');
     }
     function selectNiche(id, btnEl) {
+      currentPage = 1;
       activeNiche = id;
       activeSub = 'all';
       renderNavs();
@@ -1435,6 +1691,7 @@
       document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function selectSub(id) {
+      currentPage = 1;
       activeSub = id;
       renderSubChips();
       renderProducts();
@@ -1448,6 +1705,7 @@
       }
     }
     function handleSearch(val) {
+      currentPage = 1;
       searchQuery = val.trim().toLowerCase();
       document.getElementById('searchClear').classList.toggle('show', !!searchQuery);
       renderProducts();
@@ -1459,10 +1717,68 @@
       inp.focus();
     }
     function handleSort(val) {
+      currentPage = 1;
       sortMode = val;
       renderProducts();
     }
     /* [BLOCK:NAV_JS_END] */
+
+        /* [BLOCK:PAGINATION_JS_START] */
+    const ITEMS_PER_PAGE = 24;
+    let currentPage = 1;
+
+    function goToPage(page) {
+      const total = getFilteredProducts().length;
+      const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      renderProducts();
+      const anchor = document.getElementById('catalogAnchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderPagination(totalItems) {
+      let wrap = document.getElementById('paginationWrap');
+      if (!wrap) {
+        const grid = document.getElementById('productGrid');
+        if (!grid) return;
+        wrap = document.createElement('div');
+        wrap.id = 'paginationWrap';
+        wrap.className = 'pagination-wrap';
+        grid.insertAdjacentElement('afterend', wrap);
+      }
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (totalPages <= 1) {
+        wrap.innerHTML = '';
+        return;
+      }
+
+      const pages = [];
+      const addPage = (p) => { if (!pages.includes(p)) pages.push(p); };
+      addPage(1);
+      for (let p = Math.max(2, currentPage - 1); p <= Math.min(totalPages - 1, currentPage + 1); p++) {
+        addPage(p);
+      }
+      addPage(totalPages);
+      pages.sort((a, b) => a - b);
+
+      let btns = `<button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''}>‹ Trước</button>`;
+      let prev = 0;
+      for (const p of pages) {
+        if (prev && p - prev > 1) btns += `<span class="page-ellipsis">…</span>`;
+        btns += `<button class="page-btn num ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+        prev = p;
+      }
+      btns += `<button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''}>Sau ›</button>`;
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+      const endIdx = Math.min(totalItems, currentPage * ITEMS_PER_PAGE);
+      wrap.innerHTML = `
+        <div class="pagination-bar">${btns}</div>
+        <div class="page-meta num">Trang ${currentPage} / ${totalPages} • Hiển thị ${startIdx}–${endIdx} / ${totalItems} sản phẩm</div>
+      `;
+    }
+    /* [BLOCK:PAGINATION_JS_END] */
 
     /* [BLOCK:GRID_JS_START] */
     function getFilteredProducts() {
@@ -1488,13 +1804,18 @@
     }
     function renderProducts() {
       const list = getFilteredProducts();
-      document.getElementById('resultCount').textContent = `${list.length} sản phẩm`;
+      const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      document.getElementById('resultCount').textContent = `${list.length} sản phẩm • Trang ${currentPage}/${totalPages}`;
       const grid = document.getElementById('productGrid');
       if (!list.length) {
         grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">Chưa có sản phẩm phù hợp với bộ lọc này.</div>';
+        renderPagination(0);
         return;
       }
-      grid.innerHTML = list.map(p => {
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = list.slice(start, start + ITEMS_PER_PAGE);
+      grid.innerHTML = pageItems.map(p => {
         const qty = getCartQtyForCode(p.code);
         const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
         const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA';
@@ -1529,6 +1850,7 @@
           </article>
         `;
       }).join('');
+          renderPagination(list.length);
     }
     /* [BLOCK:GRID_JS_END] */
 
