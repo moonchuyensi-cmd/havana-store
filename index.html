@@ -1270,6 +1270,358 @@
   
     
 
+  
+    /* [BLOCK:EDITORIAL_ALIGNE_CSS_START] */
+    body {
+      background: #FFFFFF !important;
+      color: var(--ink);
+    }
+    .marquee-bar {
+      background: var(--mint-soft) !important;
+      color: var(--mint-dark) !important;
+      border-bottom: 1px solid rgba(138, 210, 209, 0.35);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+    }
+    .marquee-dot { color: var(--mint-deep) !important; }
+
+    /* Visual Category Strip (Aligné-style) */
+    .visual-cat-section {
+      padding: 20px 0 8px;
+      background: #FFFFFF;
+    }
+    .visual-cat-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(136px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .visual-cat-strip::-webkit-scrollbar { display: none; }
+    .vcat-card {
+      position: relative;
+      height: 112px;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1.5px solid transparent;
+      transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    @media (min-width: 768px) {
+      .vcat-card { height: 132px; }
+    }
+    .vcat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(74, 158, 157, 0.14);
+    }
+    .vcat-card.active {
+      border-color: var(--mint-dark);
+      box-shadow: 0 8px 20px rgba(138, 210, 209, 0.35);
+    }
+    .vcat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(22,34,34,0.02) 35%, rgba(22,34,34,0.52) 100%);
+      z-index: 1;
+    }
+    .vcat-bg-1 { background: linear-gradient(135deg, #F8E8EE 0%, #E7F5F5 100%); }
+    .vcat-bg-2 { background: linear-gradient(135deg, #E2F4F3 0%, #F7FBFB 100%); }
+    .vcat-bg-3 { background: linear-gradient(135deg, #EEF2F6 0%, #DCEBEB 100%); }
+    .vcat-bg-4 { background: linear-gradient(135deg, #FAF3E8 0%, #F4E6EA 100%); }
+    .vcat-bg-5 { background: linear-gradient(135deg, #F3ECE7 0%, #EBF7F7 100%); }
+    .vcat-bg-6 { background: linear-gradient(135deg, #FFE8EC 0%, #E8F6F6 100%); }
+    .vcat-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: transform 0.4s ease;
+    }
+    .vcat-card:hover .vcat-img { transform: scale(1.06); }
+    .vcat-label {
+      position: relative;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    }
+    .vcat-arrow {
+      position: relative;
+      z-index: 2;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* Editorial Section Header + Toolbar */
+    .catalog-section {
+      padding: 20px 0 52px !important;
+      background: #FFFFFF;
+    }
+    .section-head-editorial {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .title-with-count {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 22px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em !important;
+      color: var(--ink);
+    }
+    .count-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #FFFFFF;
+    }
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .view-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-toggle {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: #fff;
+    }
+    @media (min-width: 768px) {
+      .grid-toggle { display: inline-flex; }
+    }
+    .grid-toggle button {
+      border: 0;
+      background: transparent;
+      width: 28px;
+      height: 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-toggle button.active {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+
+    /* Borderless Editorial Product Grid (Aligné Style) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 12px !important;
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 34px 20px !important;
+      }
+      .product-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 38px 24px !important;
+      }
+    }
+    .p-card {
+      position: relative;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .p-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .p-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #F6F7F7;
+      border-radius: 12px !important;
+      overflow: hidden;
+      margin-bottom: 10px !important;
+    }
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .p-card:hover .p-media img {
+      transform: scale(1.045);
+    }
+    .p-badges {
+      top: 10px !important;
+      left: 10px !important;
+      gap: 5px;
+    }
+    .badge {
+      font-size: 9.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      padding: 4px 8px !important;
+      border-radius: 6px !important;
+    }
+    .badge-new {
+      background: #162222 !important;
+      color: #FFFFFF !important;
+    }
+    .badge-sale {
+      background: #E11D48 !important;
+      color: #FFFFFF !important;
+    }
+    .p-quick-fab {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(22, 34, 34, 0.12);
+      transition: all 0.2s ease;
+    }
+    .p-quick-fab:hover, .p-quick-fab.in-cart {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--ink);
+    }
+
+    /* Color Swatches Row (Aligné Signature) */
+    .p-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      min-height: 16px;
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 34, 34, 0.16);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-dot.first {
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3px var(--ink-soft);
+      margin-left: 2px;
+      margin-right: 1px;
+    }
+    .swatch-more {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Pure Editorial Text Block (Zero Boxes) */
+    .p-info {
+      margin-top: 0 !important;
+      padding: 0 2px !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      gap: 3px !important;
+    }
+    .p-name {
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      line-height: 1.38 !important;
+      color: var(--ink) !important;
+      min-height: auto !important;
+      -webkit-line-clamp: 1 !important;
+    }
+    .p-price-row {
+      margin-top: 2px !important;
+      padding-top: 0 !important;
+      border-top: 0 !important;
+      justify-content: flex-start !important;
+      align-items: baseline !important;
+      gap: 8px !important;
+    }
+    .p-price {
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      color: var(--ink) !important;
+    }
+    .p-compare {
+      font-size: 12px !important;
+      color: #D48A94 !important;
+      text-decoration: line-through;
+      margin-left: 0 !important;
+    }
+    .p-meta-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    /* [BLOCK:EDITORIAL_ALIGNE_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -1422,6 +1774,14 @@
   <!-- [BLOCK:HERO_END] -->
   
 
+    <!-- [BLOCK:VISUAL_CAT_START] -->
+  <section class="visual-cat-section">
+    <div class="container">
+      <div class="visual-cat-strip" id="visualCatStrip"></div>
+    </div>
+  </section>
+  <!-- [BLOCK:VISUAL_CAT_END] -->
+
   <!-- [BLOCK:FILTER_NAV_START] -->
   <div class="filter-sticky" id="catalogAnchor">
     <div class="container">
@@ -1447,9 +1807,20 @@
   <!-- [BLOCK:PRODUCT_GRID_START] -->
   <main class="catalog-section">
     <div class="container">
-      <div class="section-head">
-        <h2 class="section-title" id="sectionTitle">TẤT CẢ SẢN PHẨM</h2>
-        <span class="section-count num" id="resultCount">0 sản phẩm</span>
+      <div class="section-head-editorial">
+        <div>
+          <div class="title-with-count">
+            <h2 class="section-title" id="sectionTitle">TẤT CẢ SẢN PHẨM</h2>
+            <span class="count-circle num" id="resultCount">0</span>
+          </div>
+          <p class="section-subtitle">Thiết kế nữ tính, tinh tế và dễ phối cho mọi khoảnh khắc hằng ngày cùng Havana.</p>
+        </div>
+        <div class="view-controls">
+          <div class="grid-toggle" aria-label="Đổi kiểu lưới">
+            <button id="btnCols4" class="active" onclick="setGridCols(4)" title="4 cột">::::</button>
+            <button id="btnCols3" onclick="setGridCols(3)" title="3 cột lớn">:::</button>
+          </div>
+        </div>
       </div>
       <div class="product-grid" id="productGrid"></div>
     </div>
@@ -1668,6 +2039,7 @@
         </button>
       `).join('');
       renderSubChips();
+      renderVisualCats();
     }
     function renderSubChips() {
       const wrap = document.getElementById('subChips');
@@ -1784,6 +2156,62 @@
     }
     /* [BLOCK:PAGINATION_JS_END] */
 
+        /* [BLOCK:EDITORIAL_JS_START] */
+    const VISUAL_CATS = [
+      { id: 'ao-dai', label: 'Áo Dài', bg: 'vcat-bg-1' },
+      { id: 'ao', label: 'Áo Nữ', bg: 'vcat-bg-2' },
+      { id: 'quan-vay', label: 'Quần & Váy', bg: 'vcat-bg-3' },
+      { id: 'set-dam', label: 'Set & Đầm', bg: 'vcat-bg-4' },
+      { id: 'phu-kien', label: 'Phụ Kiện', bg: 'vcat-bg-5' },
+      { id: 'goc-sale', label: 'Góc Sale', bg: 'vcat-bg-6' }
+    ];
+
+    function mapColorToHex(colorName) {
+      const c = (colorName || '').toLowerCase();
+      if (c.includes('đen') || c.includes('black')) return '#1E1E20';
+      if (c.includes('trắng') || c.includes('white')) return '#FFFFFF';
+      if (c.includes('kem') || c.includes('bơ') || c.includes('sữa')) return '#F5EEDB';
+      if (c.includes('be') || c.includes('beige')) return '#E5D5C0';
+      if (c.includes('nâu') || c.includes('cà phê') || c.includes('choco')) return '#8B6248';
+      if (c.includes('hồng') || c.includes('pink')) return '#F2C6CE';
+      if (c.includes('đỏ') || c.includes('đô') || c.includes('cherry')) return '#A62639';
+      if (c.includes('mint') || c.includes('bạc hà')) return '#8AD2D1';
+      if (c.includes('xanh lá') || c.includes('rêu')) return '#7FA087';
+      if (c.includes('xanh') || c.includes('jean') || c.includes('blue')) return '#9BB8D3';
+      if (c.includes('vàng')) return '#F2DF9F';
+      if (c.includes('tím') || c.includes('lavender')) return '#C8B8DB';
+      if (c.includes('xám') || c.includes('ghi') || c.includes('tiêu')) return '#B8BCC2';
+      return '#D7E7E6';
+    }
+
+    function renderVisualCats() {
+      const wrap = document.getElementById('visualCatStrip');
+      if (!wrap) return;
+      const products = catalog.products || [];
+      wrap.innerHTML = VISUAL_CATS.map(vc => {
+        const sample = products.find(p => (vc.id === 'goc-sale' ? p.is_sale : p.niche === vc.id) && p.images && p.images[0]);
+        const imgHtml = sample ? `<img class="vcat-img" src="${sample.images[0]}" alt="${vc.label}" loading="lazy" />` : '';
+        return `
+          <div class="vcat-card ${vc.bg} ${activeNiche === vc.id ? 'active' : ''}" onclick="jumpToNiche('${vc.id}')">
+            ${imgHtml}
+            <span class="vcat-label">${vc.label}</span>
+            <span class="vcat-arrow">›</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGridCols(cols) {
+      const grid = document.getElementById('productGrid');
+      if (!grid) return;
+      grid.classList.toggle('cols-3', cols === 3);
+      const b4 = document.getElementById('btnCols4');
+      const b3 = document.getElementById('btnCols3');
+      if (b4) b4.classList.toggle('active', cols === 4);
+      if (b3) b3.classList.toggle('active', cols === 3);
+    }
+    /* [BLOCK:EDITORIAL_JS_END] */
+
     /* [BLOCK:GRID_JS_START] */
     function getFilteredProducts() {
       let list = (catalog.products || []).filter(p => {
@@ -1810,7 +2238,7 @@
       const list = getFilteredProducts();
       const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
-      document.getElementById('resultCount').textContent = `${list.length} sản phẩm • Trang ${currentPage}/${totalPages}`;
+      document.getElementById('resultCount').textContent = `${list.length}`;
       const grid = document.getElementById('productGrid');
       if (!list.length) {
         grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">Chưa có sản phẩm phù hợp với bộ lọc này.</div>';
@@ -1822,33 +2250,36 @@
       grid.innerHTML = pageItems.map(p => {
         const qty = getCartQtyForCode(p.code);
         const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
-        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA';
-        const sizePills = (p.sizes || []).slice(0, 5).map(s => `<span class="p-size-pill">${s}</span>`).join('');
+        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA';
+        const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
+        const swatchDots = colors.slice(0, 6).map((c, i) =>
+          `<span class="swatch-dot ${i === 0 ? 'first' : ''}" style="background:${mapColorToHex(c)};" title="${c}"></span>`
+        ).join('') + (colors.length > 6 ? `<span class="swatch-more">+${colors.length - 6}</span>` : '');
+        const sizeHint = (p.sizes || []).slice(0, 4).join(' · ');
+
         return `
           <article class="p-card" onclick="openDetailModal('${p.code}')">
             <div class="p-media">
               <img src="${img}" alt="${p.name}" loading="lazy" />
               <div class="p-badges">
                 ${p.video ? '<span class="badge badge-vid">▶ VIDEO</span>' : ''}
-                ${p.is_new ? '<span class="badge badge-new">NEW</span>' : ''}
+                ${p.is_new ? '<span class="badge badge-new">MỚI</span>' : ''}
                 ${pct > 0 ? `<span class="badge badge-sale num">-${pct}%</span>` : ''}
               </div>
-              <div class="p-size-bar">${sizePills}</div>
+              <button class="p-quick-fab num ${qty > 0 ? 'in-cart' : ''}" onclick="event.stopPropagation(); openDetailModal('${p.code}')" aria-label="Chọn mua nhanh">
+                ${qty > 0 ? `${qty} • +` : '+'}
+              </button>
             </div>
+            <div class="p-swatches">${swatchDots}</div>
             <div class="p-info">
-              <div class="p-top-meta">
-                <span>${p.code}</span>
-                <span style="color:var(--muted);font-weight:500;">${(p.colors || []).length} màu</span>
-              </div>
               <div class="p-name">${p.name}</div>
               <div class="p-price-row">
-                <div>
-                  <span class="p-price num">${formatVND(p.price)}</span>
-                  ${p.compare_at_price > p.price ? `<span class="p-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
-                </div>
-                <button class="quick-add num ${qty > 0 ? 'in-cart' : ''}" onclick="event.stopPropagation(); openDetailModal('${p.code}')">
-                  ${qty > 0 ? `${qty} • +` : '+'}
-                </button>
+                <span class="p-price num">${formatVND(p.price)}</span>
+                ${p.compare_at_price > p.price ? `<span class="p-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
+              </div>
+              <div class="p-meta-sub num">
+                <span>${p.code}</span>
+                ${sizeHint ? `<span>•</span><span>Size ${sizeHint}</span>` : ''}
               </div>
             </div>
           </article>
