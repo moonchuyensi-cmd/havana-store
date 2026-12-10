@@ -140,32 +140,6 @@
       font-weight: 800;
       letter-spacing: 0.14em;
     }
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 20px;
-    }
-    @media (min-width: 960px) {
-      .desktop-nav { display: flex; }
-    }
-    .desktop-nav button {
-      border: 0;
-      background: transparent;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      cursor: pointer;
-      padding: 6px 0;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-    }
-    .desktop-nav button.active, .desktop-nav button:hover {
-      color: var(--ink);
-      border-bottom-color: var(--mint);
-    }
     .header-actions {
       display: flex;
       align-items: center;
@@ -398,101 +372,11 @@
     /* [BLOCK:FILTER_NAV_CSS_START] */
     .filter-sticky {
       position: sticky;
-      top: 58px;
+      top: 50px;
       z-index: 40;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
-    }
-    .search-collapse {
-      display: none;
-      padding: 10px 0 4px;
-    }
-    .search-collapse.open { display: block; }
-    .search-wrap { position: relative; }
-    .search-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 38px 0 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      font-family: inherit;
-      font-size: 16px;
-      background: var(--bg);
-      color: var(--ink);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--mint-deep); background: #fff; }
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 0;
-      background: #A1A1AA;
-      color: #fff;
-      font-size: 11px;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-    }
-    .search-clear.show { display: flex; }
-    .niche-strip {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .niche-strip::-webkit-scrollbar { display: none; }
-    .niche-tab {
-      border: 0;
-      background: transparent;
-      padding: 12px 12px 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .niche-tab.active {
-      color: var(--ink);
-      border-bottom-color: var(--mint);
-    }
-    .toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .toolbar-row::-webkit-scrollbar { display: none; }
-    .sub-chips { display: flex; gap: 6px; }
-    .sub-chip {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink-soft);
-      border-radius: var(--radius-pill);
-      padding: 5px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .sub-chip.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
     }
     .sort-select {
       border: 1px solid var(--line);
@@ -662,46 +546,6 @@
     /* [BLOCK:PRODUCT_GRID_CSS_END] */
 
     /* [BLOCK:LOOKBOOK_FOOTER_CSS_START] */
-    .vibe-strip {
-      background: var(--bg);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 28px 0;
-    }
-    .vibe-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (min-width: 768px) {
-      .vibe-cards { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    }
-    .vibe-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 16px 14px;
-      cursor: pointer;
-    }
-    .vibe-card:hover { border-color: var(--mint-deep); }
-    .vibe-tag {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--mint-deep);
-    }
-    .vibe-name {
-      margin: 6px 0 4px;
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .vibe-sub {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
     .site-footer {
       background: var(--ink);
       color: #E4E4E7;
@@ -1285,86 +1129,6 @@
     }
     .marquee-dot { color: var(--mint-deep) !important; }
 
-    /* Visual Category Strip (Aligné-style) */
-    .visual-cat-section {
-      padding: 20px 0 8px;
-      background: #FFFFFF;
-    }
-    .visual-cat-strip {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(136px, 1fr));
-      gap: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 6px;
-    }
-    .visual-cat-strip::-webkit-scrollbar { display: none; }
-    .vcat-card {
-      position: relative;
-      height: 112px;
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border: 1.5px solid transparent;
-      transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-    }
-    @media (min-width: 768px) {
-      .vcat-card { height: 132px; }
-    }
-    .vcat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(74, 158, 157, 0.14);
-    }
-    .vcat-card.active {
-      border-color: var(--mint-dark);
-      box-shadow: 0 8px 20px rgba(138, 210, 209, 0.35);
-    }
-    .vcat-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(22,34,34,0.02) 35%, rgba(22,34,34,0.52) 100%);
-      z-index: 1;
-    }
-    .vcat-bg-1 { background: linear-gradient(135deg, #F8E8EE 0%, #E7F5F5 100%); }
-    .vcat-bg-2 { background: linear-gradient(135deg, #E2F4F3 0%, #F7FBFB 100%); }
-    .vcat-bg-3 { background: linear-gradient(135deg, #EEF2F6 0%, #DCEBEB 100%); }
-    .vcat-bg-4 { background: linear-gradient(135deg, #FAF3E8 0%, #F4E6EA 100%); }
-    .vcat-bg-5 { background: linear-gradient(135deg, #F3ECE7 0%, #EBF7F7 100%); }
-    .vcat-bg-6 { background: linear-gradient(135deg, #FFE8EC 0%, #E8F6F6 100%); }
-    .vcat-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.88;
-      transition: transform 0.4s ease;
-    }
-    .vcat-card:hover .vcat-img { transform: scale(1.06); }
-    .vcat-label {
-      position: relative;
-      z-index: 2;
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.35);
-    }
-    .vcat-arrow {
-      position: relative;
-      z-index: 2;
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-
     /* Editorial Section Header + Toolbar */
     .catalog-section {
       padding: 20px 0 52px !important;
@@ -1763,134 +1527,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 2. Flash Sale Strip + Countdown */
-    .flash-section {
-      padding: 22px 0 18px;
-      background: linear-gradient(180deg, #F3FBFB 0%, #FFFFFF 100%);
-      border-bottom: 1px solid var(--line);
-    }
-    .flash-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .flash-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .flash-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--ink);
-      color: var(--mint);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-    .flash-timer {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-    .timer-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 28px;
-      height: 26px;
-      padding: 0 5px;
-      border-radius: 7px;
-      background: var(--mint);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .flash-more-btn {
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .flash-more-btn:hover {
-      border-color: var(--mint-deep);
-      background: var(--mint-soft);
-    }
-    .flash-rail {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 6px;
-    }
-    .flash-rail::-webkit-scrollbar { display: none; }
-    .flash-card {
-      flex: 0 0 156px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-    }
-    @media (min-width: 768px) {
-      .flash-card { flex: 0 0 194px; }
-    }
-    .flash-card .p-media {
-      margin-bottom: 7px !important;
-    }
-
-    /* 3. Quick Price & Size Filter Bar */
-    .quick-filter-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 0 0 10px;
-    }
-    .quick-filter-row::-webkit-scrollbar { display: none; }
-    .qf-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      margin-right: 2px;
-    }
-    .qf-pill {
-      border: 1px solid var(--line);
-      background: #FFFFFF;
-      color: var(--ink-soft);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .qf-pill.active {
-      background: var(--mint);
-      border-color: var(--mint);
-      color: var(--ink);
-      font-weight: 700;
-    }
-
     /* 4. Size Guide & Info Modal Table */
     .size-guide-btn {
       border: 0;
@@ -2039,14 +1675,6 @@
     }
     @media (min-width: 960px) {
       .filter-sticky {
-        display: none !important;
-      }
-      .filter-sticky.search-open-desktop {
-        display: block !important;
-      }
-      .filter-sticky.search-open-desktop .niche-strip,
-      .filter-sticky.search-open-desktop .toolbar-row,
-      .filter-sticky.search-open-desktop .quick-filter-row {
         display: none !important;
       }
     }
@@ -2729,9 +2357,6 @@
         margin: 0 20px;
         position: relative;
         align-items: center;
-      }
-      .mobile-search-btn {
-        display: none !important;
       }
     }
     .header-search-ico {
@@ -3488,9 +3113,6 @@
         order: 2;
         gap: 6px;
       }
-      .mobile-search-btn {
-        display: none !important;
-      }
       .zalo-header-btn {
         display: inline-flex !important;
         padding: 0 9px !important;
@@ -3522,42 +3144,14 @@
         left: 13px;
         font-size: 14px;
       }
-
-      /* 2. Mobile Filter Bar: Natural flow + Pill Category Tabs (Mẫu 1) */
+      /* 2. Mobile Filter Bar: Natural flow */
       .filter-sticky {
         position: static !important;
         border-bottom: 1px solid var(--line);
         scroll-margin-top: 104px;
         background: #FFFFFF !important;
         backdrop-filter: none !important;
-        padding: 8px 0 4px;
-      }
-      .niche-strip {
-        gap: 6px !important;
-        padding: 2px 0 6px;
-      }
-      .niche-tab {
-        padding: 6px 13px !important;
-        border-radius: 999px !important;
-        border: 1px solid var(--line) !important;
-        background: #FFFFFF !important;
-        color: var(--ink-soft) !important;
-        font-size: 11.5px !important;
-        font-weight: 700 !important;
-        text-transform: none !important;
-        letter-spacing: 0.01em !important;
-      }
-      .niche-tab.active {
-        background: var(--mint) !important;
-        border-color: var(--mint) !important;
-        color: var(--ink) !important;
-        font-weight: 800 !important;
-      }
-      .toolbar-row {
-        padding: 4px 0 6px !important;
-      }
-      .quick-filter-row {
-        padding: 0 0 8px !important;
+        padding: 8px 0;
       }
     }
 
@@ -3893,11 +3487,6 @@
     }
     /* [BLOCK:MOBILE_DROPDOWN_CSS_END] */
 
-
-
-
-
-
   </style>
   <script>
     /* [BLOCK:EARLY_HERO_IMG_LOADER_START] */
@@ -4005,7 +3594,6 @@
       </div>
 
       <div class="header-actions">
-        <button class="icon-btn mobile-search-btn" onclick="toggleSearch()" aria-label="Tìm kiếm">🔍 Tìm</button>
         <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="-0.3">Zalo</text></svg><span class="zalo-txt-full">Zalo CSKH</span><span class="zalo-txt-short">CSKH</span></a>
         <button class="icon-btn cart-trigger" onclick="openCartSheet()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-txt-full">Giỏ hàng</span><span class="cart-txt-short">Giỏ</span> <span class="cart-badge-mint num" id="headerCartCount">0</span>
@@ -4263,12 +3851,6 @@
   <!-- [BLOCK:FILTER_NAV_START] -->
   <div class="filter-sticky" id="catalogAnchor">
     <div class="container">
-      <div class="search-collapse" id="searchCollapse">
-        <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="search" placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..." oninput="handleSearch(this.value, 'mobile')" />
-          <button id="searchClear" class="search-clear" onclick="clearSearch('mobile')">✕</button>
-        </div>
-      </div>
 
       <div class="mobile-cat-bar">
         <button type="button" class="mcat-trigger" id="mobileCatTrigger" onclick="toggleMobileCatDropdown()" aria-expanded="false">
@@ -4515,6 +4097,7 @@
     let detailQty = 1;
     let favorites = JSON.parse(localStorage.getItem('havana_favs_v2') || '[]');
     let zoomed = false;
+    let deepLinkHandled = false;
     /* [BLOCK:STATE_END] */
 
     /* [BLOCK:UTILS_START] */
@@ -4719,40 +4302,13 @@
     }
     /* [BLOCK:UNIVERSAL_WEBAPP_JS_END] */
 
-
-
     /* [BLOCK:NAV_JS_START] */
+    function getVisibleNiches() {
+      return NICHES.filter(n => n.id !== 'goc-sale' || countForNiche('goc-sale') > 0);
+    }
     function renderNavs() {
-      const desktop = document.getElementById('desktopNav');
-      if (desktop) {
-        desktop.innerHTML = NICHES.slice(1).map(n => `
-          <button class="${activeNiche === n.id ? 'active' : ''}" onclick="jumpToNiche('${n.id}')">${n.label}</button>
-        `).join('');
-      }
-
-      const tabs = document.getElementById('nicheTabs');
-      if (tabs) {
-        tabs.innerHTML = NICHES.map(n => `
-          <button class="niche-tab ${activeNiche === n.id ? 'active' : ''}" onclick="selectNiche('${n.id}', this)">
-            ${n.label}
-          </button>
-        `).join('');
-      }
-      renderSubChips();
       renderSidebarCats();
       renderMobileDropdown();
-    }
-    function renderSubChips() {
-      const wrap = document.getElementById('subChips');
-      if (!wrap) return;
-      const obj = NICHES.find(n => n.id === activeNiche);
-      if (!obj || !obj.subs.length) {
-        wrap.innerHTML = '';
-        return;
-      }
-      wrap.innerHTML = obj.subs.map(s => `
-        <button class="sub-chip ${activeSub === s.id ? 'active' : ''}" onclick="selectSub('${s.id}')">${s.label}</button>
-      `).join('');
     }
     function toggleMobileCatDropdown() {
       const dd = document.getElementById('mobileCatDropdown');
@@ -4800,9 +4356,10 @@
       closeMobileCatDropdown();
     }
     function renderMobileDropdown() {
+      const visibleNiches = getVisibleNiches();
       const listEl = document.getElementById('mobileCatList');
       if (listEl) {
-        listEl.innerHTML = NICHES.map(n => {
+        listEl.innerHTML = visibleNiches.map(n => {
           const isAct = activeNiche === n.id;
           const cnt = countForNiche(n.id);
           const hasSubs = isAct && n.subs && n.subs.length > 0;
@@ -4864,12 +4421,11 @@
       const el = document.getElementById('sectionTitle');
       if (el) el.textContent = title.toUpperCase();
     }
-    function selectNiche(id, btnEl) {
+    function selectNiche(id) {
       currentPage = 1;
       activeNiche = id;
       activeSub = 'all';
       renderNavs();
-      if (btnEl) btnEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       updateSectionTitle();
       renderProducts();
     }
@@ -4887,42 +4443,25 @@
     function selectSub(id) {
       currentPage = 1;
       activeSub = id;
-      renderSubChips();
       renderSidebarCats();
       updateSectionTitle();
       renderProducts();
       renderMobileDropdown();
     }
-    function toggleSearch() {
-      const box = document.getElementById('searchCollapse');
-      const sticky = document.getElementById('catalogAnchor');
-      const isOpen = box.classList.toggle('open');
-      if (sticky) sticky.classList.toggle('search-open-desktop', isOpen);
-      if (isOpen) {
-        setTimeout(() => document.getElementById('searchInput').focus(), 150);
-      }
-    }
-    function handleSearch(val, source) {
+    function handleSearch(val) {
       currentPage = 1;
       searchQuery = String(val || '').trim().toLowerCase();
-      const mobInp = document.getElementById('searchInput');
       const headInp = document.getElementById('headerSearchInput');
-      if (source !== 'mobile' && mobInp && mobInp.value !== val) mobInp.value = val;
-      if (source !== 'header' && headInp && headInp.value !== val) headInp.value = val;
-      const mobClr = document.getElementById('searchClear');
+      if (headInp && headInp.value !== val) headInp.value = val;
       const headClr = document.getElementById('headerSearchClear');
-      if (mobClr) mobClr.classList.toggle('show', !!searchQuery);
       if (headClr) headClr.classList.toggle('show', !!searchQuery);
       renderProducts();
     }
-    function clearSearch(source) {
-      const mobInp = document.getElementById('searchInput');
+    function clearSearch() {
       const headInp = document.getElementById('headerSearchInput');
-      if (mobInp) mobInp.value = '';
       if (headInp) headInp.value = '';
-      handleSearch('', source);
-      if (source === 'header' && headInp) headInp.focus();
-      else if (mobInp) mobInp.focus();
+      handleSearch('');
+      if (headInp) headInp.focus();
     }
     function handleSort(val) {
       currentPage = 1;
@@ -4951,7 +4490,7 @@
     function renderSidebarCats() {
       const wrap = document.getElementById('sidebarCatList');
       if (!wrap) return;
-      wrap.innerHTML = NICHES.map(n => {
+      wrap.innerHTML = getVisibleNiches().map(n => {
         const isAct = activeNiche === n.id;
         const cnt = countForNiche(n.id);
         const subHtml = (isAct && n.subs && n.subs.length) ? `
@@ -4973,8 +4512,6 @@
       }).join('');
     }
     /* [BLOCK:SIDEBAR_JS_END] */
-
-
 
         /* [BLOCK:PAGINATION_JS_START] */
     const ITEMS_PER_PAGE = 24;
@@ -5033,15 +4570,6 @@
     /* [BLOCK:PAGINATION_JS_END] */
 
         /* [BLOCK:EDITORIAL_JS_START] */
-    const VISUAL_CATS = [
-      { id: 'ao-dai', label: 'Áo Dài', bg: 'vcat-bg-1' },
-      { id: 'ao', label: 'Áo Nữ', bg: 'vcat-bg-2' },
-      { id: 'quan-vay', label: 'Quần & Váy', bg: 'vcat-bg-3' },
-      { id: 'set-dam', label: 'Set & Đầm', bg: 'vcat-bg-4' },
-      { id: 'phu-kien', label: 'Phụ Kiện', bg: 'vcat-bg-5' },
-      { id: 'goc-sale', label: 'Góc Sale', bg: 'vcat-bg-6' }
-    ];
-
     function mapColorToHex(colorName) {
       const c = (colorName || '').toLowerCase();
       if (c.includes('đen') || c.includes('black')) return '#1E1E20';
@@ -5058,23 +4586,6 @@
       if (c.includes('tím') || c.includes('lavender')) return '#C8B8DB';
       if (c.includes('xám') || c.includes('ghi') || c.includes('tiêu')) return '#B8BCC2';
       return '#D7E7E6';
-    }
-
-    function renderVisualCats() {
-      const wrap = document.getElementById('visualCatStrip');
-      if (!wrap) return;
-      const products = catalog.products || [];
-      wrap.innerHTML = VISUAL_CATS.map(vc => {
-        const sample = products.find(p => (vc.id === 'goc-sale' ? p.is_sale : p.niche === vc.id) && p.images && p.images[0]);
-        const imgHtml = sample ? `<img class="vcat-img" src="${sample.images[0]}" alt="${vc.label}" loading="lazy" />` : '';
-        return `
-          <div class="vcat-card ${vc.bg} ${activeNiche === vc.id ? 'active' : ''}" onclick="jumpToNiche('${vc.id}')">
-            ${imgHtml}
-            <span class="vcat-label">${vc.label}</span>
-            <span class="vcat-arrow">›</span>
-          </div>
-        `;
-      }).join('');
     }
 
     function setGridCols(cols) {
@@ -5175,47 +4686,7 @@
     }
     /* [BLOCK:GRID_JS_END] */
 
-        /* [BLOCK:BRANCH_STOCK_JS_START] */
-    function getBranchSummaryText(p) {
-      const branches = Array.isArray(p.branch_stocks) ? p.branch_stocks : [];
-      if (!branches.length) return `Tổng tồn: ${p.stock || 0}`;
-      const availCount = branches.filter(b => (b.qty || 0) > 0).length;
-      return `Còn ${p.stock || 0} sp • ${availCount}/${branches.length} cửa hàng`;
-    }
-    function renderBranchStocksHtml(p) {
-      const branches = Array.isArray(p.branch_stocks) ? p.branch_stocks : [];
-      if (!branches.length) {
-        return `
-          <div class="branch-stock-box">
-            <div class="branch-stock-head">
-              <span>📍 Tồn kho hệ thống</span>
-              <span class="num" style="color:var(--mint-deep);">Tổng: ${p.stock || 0}</span>
-            </div>
-            <div style="font-size:12px;color:var(--muted);">Chạy đồng bộ Sapo để cập nhật tồn chi tiết từng chi nhánh.</div>
-          </div>
-        `;
-      }
-      return `
-        <div class="branch-stock-box">
-          <div class="branch-stock-head">
-            <span>📍 Tồn kho các cửa hàng</span>
-            <span class="num" style="color:var(--mint-deep);">Tổng: ${p.stock || 0}</span>
-          </div>
-          <div class="branch-stock-list">
-            ${branches.map(b => {
-              const q = Number(b.qty) || 0;
-              return `
-                <div class="branch-stock-row">
-                  <span class="branch-name">${b.name}</span>
-                  <span class="branch-qty num ${q > 0 ? 'in' : 'out'}">${q > 0 ? `Còn ${q}` : 'Hết hàng'}</span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-    /* [BLOCK:BRANCH_STOCK_JS_END] */
+        
 
     /* [BLOCK:DETAIL_LIGHTBOX_JS_START] */
     function buildDetailSlides(p) {
@@ -5710,62 +5181,6 @@
       renderMobileDropdown();
     }
 
-    function startFlashCountdown() {
-      function tick() {
-        const now = new Date();
-        const end = new Date(now);
-        end.setHours(23, 59, 59, 999);
-        const diff = Math.max(0, Math.floor((end - now) / 1000));
-        const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-        const s = String(diff % 60).padStart(2, '0');
-        const eh = document.getElementById('fsHour');
-        const em = document.getElementById('fsMin');
-        const es = document.getElementById('fsSec');
-        if (eh) eh.textContent = h;
-        if (em) em.textContent = m;
-        if (es) es.textContent = s;
-      }
-      tick();
-      clearInterval(window._flashTimer);
-      window._flashTimer = setInterval(tick, 1000);
-    }
-
-    function renderFlashSaleStrip() {
-      const sec = document.getElementById('flashSection');
-      const rail = document.getElementById('flashRail');
-      if (!sec || !rail) return;
-      const valid = (catalog.products || []).filter(p => (Number(p.stock) || 0) > 3);
-      let deals = valid.filter(p => p.is_sale && p.compare_at_price > p.price);
-      if (!deals.length) deals = valid.filter(p => p.is_new).slice(0, 8);
-      if (!deals.length) {
-        sec.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      rail.innerHTML = deals.slice(0, 10).map(p => {
-        const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
-        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA';
-        return `
-          <article class="flash-card" onclick="openDetailModal('${p.code}')">
-            <div class="p-media">
-              <img src="${img}" alt="${p.name}" loading="lazy" />
-              <div class="p-badges">
-                ${pct > 0 ? `<span class="badge badge-sale num">-${pct}%</span>` : '<span class="badge badge-new">HOT</span>'}
-              </div>
-            </div>
-            <div class="p-info">
-              <div class="p-name">${p.name}</div>
-              <div class="p-price-row">
-                <span class="p-price num">${formatVND(p.price)}</span>
-                ${p.compare_at_price > p.price ? `<span class="p-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
     function openInfoModal(type, nicheHint) {
       const box = document.getElementById('infoContent');
       if (!box) return;
@@ -5920,11 +5335,19 @@
         console.warn('Using fallback catalog:', e);
       }
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
+      if (activeNiche === 'goc-sale' && countForNiche('goc-sale') === 0) {
+        activeNiche = 'all';
+        activeSub = 'all';
+      }
       renderNavs();
+      updateSectionTitle();
       hydrateHeroFallbacksFromCatalog();
-      renderFlashSaleStrip();
       renderProducts();
       updateCartUI();
+      if (!deepLinkHandled) {
+        deepLinkHandled = true;
+        checkDeepLinkOnLoad();
+      }
     }
 
     (function initApp() {
@@ -5938,7 +5361,6 @@
         }
       });
       initHeroSlider();
-      startFlashCountdown();
       reloadCatalog();
     })();
     /* [BLOCK:INIT_END] */
