@@ -2260,13 +2260,14 @@
     }
     .hero-bg-blur {
       position: absolute;
-      inset: -18px;
-      width: calc(100% + 36px);
-      height: calc(100% + 36px);
+      inset: -10px;
+      width: calc(100% + 20px);
+      height: calc(100% + 20px);
       object-fit: cover;
-      object-position: center;
-      filter: blur(8px) saturate(1.06);
-      opacity: 0.45;
+      object-position: center 32%;
+      filter: blur(2.8px) saturate(1.04) contrast(0.98);
+      opacity: 0.78;
+      transform: scale(1.02);
       pointer-events: none;
       z-index: 0;
     }
@@ -2277,32 +2278,59 @@
       pointer-events: none;
     }
     .hero-slide.s1 .hero-bg-scrim {
-      background: linear-gradient(95deg, rgba(250, 248, 243, 0.86) 0%, rgba(237, 248, 248, 0.68) 54%, rgba(253, 242, 244, 0.48) 100%);
+      background: linear-gradient(
+        95deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(250, 248, 243, 0.42) 44%,
+        rgba(237, 248, 248, 0.18) 72%,
+        rgba(255, 255, 255, 0.28) 100%
+      );
     }
     .hero-slide.s2 .hero-bg-scrim {
-      background: linear-gradient(95deg, rgba(253, 242, 244, 0.88) 0%, rgba(255, 255, 255, 0.70) 54%, rgba(250, 245, 232, 0.52) 100%);
+      background: linear-gradient(
+        95deg,
+        rgba(255, 252, 250, 0.74) 0%,
+        rgba(253, 242, 244, 0.44) 46%,
+        rgba(250, 245, 232, 0.20) 76%,
+        rgba(255, 255, 255, 0.30) 100%
+      );
     }
     .hero-slide.s3 .hero-bg-scrim {
-      background: linear-gradient(95deg, rgba(20, 20, 22, 0.86) 0%, rgba(30, 58, 58, 0.76) 54%, rgba(20, 20, 22, 0.60) 100%);
+      background: linear-gradient(
+        95deg,
+        rgba(18, 24, 24, 0.76) 0%,
+        rgba(24, 42, 42, 0.54) 48%,
+        rgba(18, 24, 24, 0.36) 100%
+      );
     }
     .hero-slide .hero-grid {
       position: relative;
       z-index: 2;
-      padding: 16px 0 34px !important;
+      padding: 18px 0 36px !important;
       gap: 16px !important;
     }
     @media (min-width: 768px) {
       .hero-slide .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr !important;
-        padding: 24px 0 38px !important;
-        gap: 26px !important;
+        grid-template-columns: 1.12fr 0.88fr !important;
+        padding: 26px 0 40px !important;
+        gap: 28px !important;
       }
+    }
+    .hero-slide.s1 .hero-title,
+    .hero-slide.s2 .hero-title {
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+    }
+    .hero-slide.s1 .hero-desc,
+    .hero-slide.s2 .hero-desc {
+      color: #1F2E2E;
+      font-weight: 500;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
     }
     .hero-visual-strip {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px !important;
-      max-width: 390px !important;
+      gap: 12px !important;
+      max-width: 400px !important;
       width: 100%;
       margin-left: auto;
     }
@@ -2318,14 +2346,14 @@
       border-radius: 14px !important;
       overflow: hidden;
       background: #FFFFFF;
-      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
-      box-shadow: 0 10px 24px rgba(22, 34, 34, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.94) !important;
+      box-shadow: 0 12px 28px rgba(22, 34, 34, 0.16);
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .hero-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(22, 34, 34, 0.18);
+      box-shadow: 0 16px 32px rgba(22, 34, 34, 0.22);
     }
     .hero-card img {
       width: 100%;
@@ -2440,7 +2468,7 @@
 
       <!-- Slide 2 -->
       <div class="hero-slide s2">
-        <img class="hero-bg-blur" src="images/banner-2.jpg" data-base="images/banner-2" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/banner-2.jpg" data-base="images/banner-2" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -2469,7 +2497,7 @@
 
       <!-- Slide 3 -->
       <div class="hero-slide s3">
-        <img class="hero-bg-blur" src="images/banner-3.jpg" data-base="images/banner-3" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/banner-3.jpg" data-base="images/banner-3" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -3640,6 +3668,13 @@
 
     function handleHeroBgError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
+      if (!imgEl.dataset.fallbackTried && imgEl.dataset.fallbackBg) {
+        imgEl.dataset.fallbackTried = '1';
+        imgEl.dataset.extIdx = '0';
+        imgEl.dataset.base = imgEl.dataset.fallbackBg;
+        imgEl.src = `${imgEl.dataset.fallbackBg}.${HERO_EXTS[0]}`;
+        return;
+      }
       imgEl.onerror = null;
       imgEl.style.display = 'none';
     }
