@@ -2344,6 +2344,7 @@
         <img
           class="hero-banner-img"
           src="images/banner-1.jpg"
+          data-base="images/banner-1"
           alt="Havana Daily • Bộ Sưu Tập Mới"
           onerror="handleBannerMissing(this, 0)"
         />
@@ -2354,6 +2355,7 @@
         <img
           class="hero-banner-img"
           src="images/banner-2.jpg"
+          data-base="images/banner-2"
           alt="BST Áo Dài Thiết Kế Havana 2026"
           onerror="handleBannerMissing(this, 1)"
         />
@@ -2364,6 +2366,7 @@
         <img
           class="hero-banner-img"
           src="images/banner-3.jpg"
+          data-base="images/banner-3"
           alt="Góc Sale Giá Hời • Freeship từ 299K"
           onerror="handleBannerMissing(this, 2)"
         />
@@ -3530,7 +3533,16 @@
       updateHeroSlider();
     }
 
+    const BANNER_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+
     function handleBannerMissing(imgEl, slideIdx) {
+      const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
+      if (nextIdx < BANNER_EXTS.length) {
+        imgEl.dataset.extIdx = String(nextIdx);
+        const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').replace(/\.[^.]+$/, '');
+        imgEl.src = `${base}.${BANNER_EXTS[nextIdx]}`;
+        return;
+      }
       const slide = imgEl.closest('.hero-slide');
       const slides = getActiveHeroSlides();
       if (slides.length > 1 && slide) {
@@ -3538,7 +3550,7 @@
         syncHeroControls();
       } else {
         imgEl.onerror = null;
-        imgEl.src = 'https://placehold.co/1600x900/FAF8F3/2C6E6D?text=HAVANA+DAILY+%E2%80%A2+UPLOAD+images%2Fbanner-1.jpg';
+        imgEl.src = 'https://placehold.co/1600x900/FAF8F3/2C6E6D?text=HAVANA+DAILY+%E2%80%A2+UPLOAD+images%2Fbanner-1';
       }
     }
 
