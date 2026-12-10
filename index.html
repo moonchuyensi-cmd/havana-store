@@ -3653,6 +3653,247 @@
     }
     /* [BLOCK:MOBILE_UX_COMBO_CSS_END] */
 
+    /* [BLOCK:MOBILE_DROPDOWN_CSS_START] */
+    @media (max-width: 959px) {
+      .filter-sticky {
+        padding: 8px 0 !important;
+        border-bottom: 1px solid var(--line);
+        background: #FFFFFF !important;
+      }
+      .section-head-editorial .view-controls {
+        display: none !important;
+      }
+      .mobile-cat-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+      }
+      .mcat-trigger {
+        flex: 1;
+        min-width: 0;
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(138, 210, 209, 0.75);
+        background: #F4FAFA;
+        color: #162222;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .mcat-trigger.open {
+        background: #17322D;
+        border-color: #17322D;
+        color: #FFFFFF;
+      }
+      .mcat-trigger-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .mcat-trigger-left svg {
+        flex-shrink: 0;
+      }
+      .mcat-trigger-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mcat-filter-badge {
+        background: var(--mint);
+        color: #162222;
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 1px 6px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .mcat-chevron {
+        font-size: 13px;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+      }
+      .mcat-trigger.open .mcat-chevron {
+        transform: rotate(180deg);
+      }
+      .mcat-sort {
+        height: 38px;
+        padding: 0 10px !important;
+        border-radius: 12px !important;
+        border: 1px solid var(--line) !important;
+        background: #FFFFFF !important;
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        color: #162222 !important;
+        flex-shrink: 0;
+      }
+
+      /* Collapsible Dropdown Panel */
+      .mcat-dropdown {
+        display: none;
+        margin-top: 8px;
+        background: #FAF9F5;
+        border: 1px solid #DCEBEB;
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: 0 14px 32px rgba(22, 34, 34, 0.12);
+      }
+      .mcat-dropdown.open {
+        display: block;
+      }
+      .mcat-dd-section {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #EAE7DE;
+      }
+      .mcat-dd-section:last-of-type {
+        padding-bottom: 0;
+        margin-bottom: 12px;
+        border-bottom: 0;
+      }
+      .mcat-dd-title {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #6B7F7F;
+        margin-bottom: 7px;
+      }
+      .mcat-dd-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .mcat-item-wrap {
+        display: flex;
+        flex-direction: column;
+      }
+      .mcat-item-wrap.has-subs-open {
+        grid-column: 1 / -1;
+      }
+      .mcat-dd-btn {
+        width: 100%;
+        border: 1px solid #E4E4E7;
+        background: #FFFFFF;
+        color: #2C3E3D;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .mcat-dd-btn.active {
+        background: #17322D;
+        border-color: #17322D;
+        color: #FFFFFF;
+      }
+      .mcat-dd-count {
+        font-size: 11px;
+        opacity: 0.72;
+        font-weight: 600;
+      }
+      .mcat-dd-subs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 7px;
+        padding: 8px;
+        background: #FFFFFF;
+        border-radius: 10px;
+        border: 1px solid rgba(138, 210, 209, 0.45);
+      }
+      .mcat-sub-pill {
+        border: 1px solid #DCEBEB;
+        background: #F4FAFA;
+        color: #2C3E3D;
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .mcat-sub-pill.active {
+        background: var(--mint);
+        border-color: var(--mint);
+        color: #162222;
+        font-weight: 800;
+      }
+      .mcat-dd-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .mcat-dd-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .mcat-dd-reset {
+        border: 1px solid #DDDAD0;
+        background: #FFFFFF;
+        color: #3D5252;
+        border-radius: 999px;
+        padding: 9px 14px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mcat-dd-apply {
+        flex: 1;
+        border: 0;
+        background: #17322D;
+        color: #FFFFFF;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+    }
+
+    @media (max-width: 767px) {
+      /* Ultra-light borderless Trust Bar on Mobile to eliminate visual clutter */
+      .trust-bar {
+        padding: 6px 0 4px !important;
+        border-bottom: 0 !important;
+      }
+      .trust-item {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 4px 2px !important;
+        gap: 4px !important;
+      }
+      .trust-ico {
+        width: 30px !important;
+        height: 30px !important;
+      }
+      .trust-title {
+        font-size: 10.5px !important;
+        font-weight: 600 !important;
+        color: #2C3E3D !important;
+      }
+    }
+    /* [BLOCK:MOBILE_DROPDOWN_CSS_END] */
+
+
 
 
 
@@ -4024,36 +4265,64 @@
     <div class="container">
       <div class="search-collapse" id="searchCollapse">
         <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="search" placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..." oninput="handleSearch(this.value)" />
-          <button id="searchClear" class="search-clear" onclick="clearSearch()">✕</button>
+          <input id="searchInput" class="search-input" type="search" placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..." oninput="handleSearch(this.value, 'mobile')" />
+          <button id="searchClear" class="search-clear" onclick="clearSearch('mobile')">✕</button>
         </div>
       </div>
-      <div class="niche-strip" id="nicheTabs"></div>
-      <div class="toolbar-row">
-        <div class="sub-chips" id="subChips"></div>
-        <select class="sort-select" id="sortSelect" onchange="handleSort(this.value)">
+
+      <div class="mobile-cat-bar">
+        <button type="button" class="mcat-trigger" id="mobileCatTrigger" onclick="toggleMobileCatDropdown()" aria-expanded="false">
+          <span class="mcat-trigger-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="mcat-trigger-label" id="mobileCatLabel">Danh mục: Tất cả</span>
+            <span class="mcat-filter-badge num" id="mobileFilterBadge" style="display:none;">0</span>
+          </span>
+          <span class="mcat-chevron" aria-hidden="true">▾</span>
+        </button>
+
+        <select class="sort-select mcat-sort" id="sortSelect" onchange="handleSort(this.value)" aria-label="Sắp xếp">
           <option value="default">Mặc định</option>
-          <option value="price-asc">Giá: Thấp → Cao</option>
-          <option value="price-desc">Giá: Cao → Thấp</option>
+          <option value="price-asc">Giá ↑</option>
+          <option value="price-desc">Giá ↓</option>
         </select>
       </div>
-      <div class="quick-filter-row" id="quickFilterRow">
-        <span class="qf-label">Mức giá:</span>
-        <button class="qf-pill active" data-price="all" onclick="setPriceRange('all')">Tất cả</button>
-        <button class="qf-pill num" data-price="under200" onclick="setPriceRange('under200')">Dưới 200k</button>
-        <button class="qf-pill num" data-price="200to400" onclick="setPriceRange('200to400')">200k – 400k</button>
-        <button class="qf-pill num" data-price="over400" onclick="setPriceRange('over400')">Trên 400k</button>
-        <span class="qf-label" style="margin-left:8px;">Size:</span>
-        <button class="qf-pill active" data-size="all" onclick="setSizeFilter('all')">Mọi size</button>
-        <button class="qf-pill" data-size="S" onclick="setSizeFilter('S')">S</button>
-        <button class="qf-pill" data-size="M" onclick="setSizeFilter('M')">M</button>
-        <button class="qf-pill" data-size="L" onclick="setSizeFilter('L')">L</button>
-        <button class="qf-pill" data-size="Freesize" onclick="setSizeFilter('Freesize')">Freesize</button>
-        <button class="qf-pill num" data-size="35" onclick="setSizeFilter('35')">35</button>
-        <button class="qf-pill num" data-size="36" onclick="setSizeFilter('36')">36</button>
-        <button class="qf-pill num" data-size="37" onclick="setSizeFilter('37')">37</button>
-        <button class="qf-pill num" data-size="38" onclick="setSizeFilter('38')">38</button>
-        <button class="qf-pill num" data-size="39" onclick="setSizeFilter('39')">39</button>
+
+      <div class="mcat-dropdown" id="mobileCatDropdown">
+        <div class="mcat-dd-section">
+          <div class="mcat-dd-title">Danh mục sản phẩm</div>
+          <div class="mcat-dd-list" id="mobileCatList"></div>
+        </div>
+
+        <div class="mcat-dd-section">
+          <div class="mcat-dd-title">Khoảng giá</div>
+          <div class="mcat-dd-pills">
+            <button type="button" class="sb-pill active" data-price="all" onclick="setPriceRange('all')">Tất cả</button>
+            <button type="button" class="sb-pill num" data-price="under200" onclick="setPriceRange('under200')">Dưới 200k</button>
+            <button type="button" class="sb-pill num" data-price="200to400" onclick="setPriceRange('200to400')">200k – 400k</button>
+            <button type="button" class="sb-pill num" data-price="over400" onclick="setPriceRange('over400')">Trên 400k</button>
+          </div>
+        </div>
+
+        <div class="mcat-dd-section">
+          <div class="mcat-dd-title">Kích cỡ (Size)</div>
+          <div class="mcat-dd-pills">
+            <button type="button" class="sb-pill active" data-size="all" onclick="setSizeFilter('all')">Mọi size</button>
+            <button type="button" class="sb-pill" data-size="S" onclick="setSizeFilter('S')">S</button>
+            <button type="button" class="sb-pill" data-size="M" onclick="setSizeFilter('M')">M</button>
+            <button type="button" class="sb-pill" data-size="L" onclick="setSizeFilter('L')">L</button>
+            <button type="button" class="sb-pill" data-size="Freesize" onclick="setSizeFilter('Freesize')">FS</button>
+            <button type="button" class="sb-pill num" data-size="35" onclick="setSizeFilter('35')">35</button>
+            <button type="button" class="sb-pill num" data-size="36" onclick="setSizeFilter('36')">36</button>
+            <button type="button" class="sb-pill num" data-size="37" onclick="setSizeFilter('37')">37</button>
+            <button type="button" class="sb-pill num" data-size="38" onclick="setSizeFilter('38')">38</button>
+            <button type="button" class="sb-pill num" data-size="39" onclick="setSizeFilter('39')">39</button>
+          </div>
+        </div>
+
+        <div class="mcat-dd-footer">
+          <button type="button" class="mcat-dd-reset" onclick="resetMobileFilters()">Xóa lọc</button>
+          <button type="button" class="mcat-dd-apply num" id="mobileFilterApplyBtn" onclick="closeMobileCatDropdown()">Xem sản phẩm</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4462,16 +4731,20 @@
       }
 
       const tabs = document.getElementById('nicheTabs');
-      tabs.innerHTML = NICHES.map(n => `
-        <button class="niche-tab ${activeNiche === n.id ? 'active' : ''}" onclick="selectNiche('${n.id}', this)">
-          ${n.label}
-        </button>
-      `).join('');
+      if (tabs) {
+        tabs.innerHTML = NICHES.map(n => `
+          <button class="niche-tab ${activeNiche === n.id ? 'active' : ''}" onclick="selectNiche('${n.id}', this)">
+            ${n.label}
+          </button>
+        `).join('');
+      }
       renderSubChips();
       renderSidebarCats();
+      renderMobileDropdown();
     }
     function renderSubChips() {
       const wrap = document.getElementById('subChips');
+      if (!wrap) return;
       const obj = NICHES.find(n => n.id === activeNiche);
       if (!obj || !obj.subs.length) {
         wrap.innerHTML = '';
@@ -4480,6 +4753,98 @@
       wrap.innerHTML = obj.subs.map(s => `
         <button class="sub-chip ${activeSub === s.id ? 'active' : ''}" onclick="selectSub('${s.id}')">${s.label}</button>
       `).join('');
+    }
+    function toggleMobileCatDropdown() {
+      const dd = document.getElementById('mobileCatDropdown');
+      const btn = document.getElementById('mobileCatTrigger');
+      if (!dd || !btn) return;
+      const isOpen = dd.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    function closeMobileCatDropdown() {
+      const dd = document.getElementById('mobileCatDropdown');
+      const btn = document.getElementById('mobileCatTrigger');
+      if (dd) dd.classList.remove('open');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    function selectMobileNiche(id) {
+      const obj = NICHES.find(n => n.id === id);
+      selectNiche(id);
+      if (!obj || !obj.subs || !obj.subs.length) {
+        closeMobileCatDropdown();
+      }
+    }
+    function selectMobileSub(id) {
+      selectSub(id);
+      closeMobileCatDropdown();
+    }
+    function resetMobileFilters() {
+      activeNiche = 'all';
+      activeSub = 'all';
+      priceRangeFilter = 'all';
+      sizeFilter = 'all';
+      currentPage = 1;
+      document.querySelectorAll('[data-price]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-price') === 'all');
+      });
+      document.querySelectorAll('[data-size]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-size') === 'all');
+      });
+      renderNavs();
+      updateSectionTitle();
+      renderProducts();
+      closeMobileCatDropdown();
+    }
+    function renderMobileDropdown() {
+      const listEl = document.getElementById('mobileCatList');
+      if (listEl) {
+        listEl.innerHTML = NICHES.map(n => {
+          const isAct = activeNiche === n.id;
+          const cnt = countForNiche(n.id);
+          const hasSubs = isAct && n.subs && n.subs.length > 0;
+          const subsHtml = hasSubs ? `
+            <div class="mcat-dd-subs">
+              ${n.subs.map(s => `
+                <button type="button" class="mcat-sub-pill ${activeSub === s.id ? 'active' : ''}" onclick="selectMobileSub('${s.id}')">${s.label}</button>
+              `).join('')}
+            </div>
+          ` : '';
+          return `
+            <div class="mcat-item-wrap ${hasSubs ? 'has-subs-open' : ''}">
+              <button type="button" class="mcat-dd-btn ${isAct ? 'active' : ''}" onclick="selectMobileNiche('${n.id}')">
+                <span>${n.label}</span>
+                <span class="mcat-dd-count num">${cnt}</span>
+              </button>
+              ${subsHtml}
+            </div>
+          `;
+        }).join('');
+      }
+      const lbl = document.getElementById('mobileCatLabel');
+      if (lbl) {
+        const obj = NICHES.find(n => n.id === activeNiche);
+        let text = obj ? obj.label : 'Tất cả';
+        if (obj && activeSub !== 'all' && Array.isArray(obj.subs)) {
+          const sObj = obj.subs.find(s => s.id === activeSub);
+          if (sObj) text = `${obj.label} • ${sObj.label}`;
+        }
+        lbl.textContent = `Danh mục: ${text}`;
+      }
+      const badge = document.getElementById('mobileFilterBadge');
+      if (badge) {
+        const extraFilters = (priceRangeFilter !== 'all' ? 1 : 0) + (sizeFilter !== 'all' ? 1 : 0);
+        badge.style.display = extraFilters > 0 ? 'inline-block' : 'none';
+        badge.textContent = `+${extraFilters}`;
+      }
+      const applyBtn = document.getElementById('mobileFilterApplyBtn');
+      if (applyBtn) {
+        const cnt = getFilteredProducts().length;
+        applyBtn.textContent = `Xem ${cnt} sản phẩm`;
+      }
     }
     function scrollToCatalog() {
       const sticky = document.getElementById('catalogAnchor');
@@ -4526,6 +4891,7 @@
       renderSidebarCats();
       updateSectionTitle();
       renderProducts();
+      renderMobileDropdown();
     }
     function toggleSearch() {
       const box = document.getElementById('searchCollapse');
@@ -4757,6 +5123,8 @@
       const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
       document.getElementById('resultCount').textContent = `${list.length}`;
+      const mApply = document.getElementById('mobileFilterApplyBtn');
+      if (mApply) mApply.textContent = `Xem ${list.length} sản phẩm`;
       const grid = document.getElementById('productGrid');
       if (!list.length) {
         grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">Chưa có sản phẩm phù hợp với bộ lọc này.</div>';
@@ -5329,6 +5697,7 @@
         btn.classList.toggle('active', btn.getAttribute('data-price') === range);
       });
       renderProducts();
+      renderMobileDropdown();
     }
 
     function setSizeFilter(sz) {
@@ -5338,6 +5707,7 @@
         btn.classList.toggle('active', btn.getAttribute('data-size') === sz);
       });
       renderProducts();
+      renderMobileDropdown();
     }
 
     function startFlashCountdown() {
@@ -5560,6 +5930,13 @@
     (function initApp() {
       const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
       if (isAdmin) document.body.classList.add('is-admin');
+      document.addEventListener('click', (e) => {
+        const anchor = document.getElementById('catalogAnchor');
+        const dd = document.getElementById('mobileCatDropdown');
+        if (dd && dd.classList.contains('open') && anchor && !anchor.contains(e.target)) {
+          closeMobileCatDropdown();
+        }
+      });
       initHeroSlider();
       startFlashCountdown();
       reloadCatalog();
