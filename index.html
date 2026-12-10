@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Mali:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Mali:wght@600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* [BLOCK:THEME_START] */
@@ -2802,6 +2802,482 @@
     }
     /* [BLOCK:HEADER_SEARCH_CSS_END] */
 
+    /* [BLOCK:SPLIT_DETAIL_MODAL_CSS_START] */
+    .backdrop.detail-backdrop {
+      background: rgba(18, 28, 26, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 768px) {
+      .backdrop.detail-backdrop {
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+    }
+    .detail-modal-card {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92dvh;
+      background: #FAF9F5;
+      border-radius: 22px 22px 0 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+      overscroll-behavior: contain;
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .detail-modal-card {
+        border-radius: 26px;
+        max-height: 88dvh;
+        display: grid;
+        grid-template-columns: 0.96fr 1.04fr;
+        overflow: hidden;
+      }
+    }
+
+    /* Left Panel: Studio Showcase */
+    .dm-left {
+      position: relative;
+      background: #F3F4F1;
+      padding: 20px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .dm-left {
+        padding: 26px 26px 26px 30px;
+        min-height: 540px;
+      }
+    }
+    .dm-left-head {
+      padding-right: 40px;
+    }
+    .dm-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B7F7F;
+    }
+    .dm-cat-name {
+      margin: 4px 0 2px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #162222;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .dm-sku-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6B7F7F;
+    }
+    .dm-mobile-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.9);
+      color: #162222;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      z-index: 6;
+    }
+    @media (min-width: 768px) {
+      .dm-mobile-close { display: none; }
+    }
+    .dm-media-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto 6px;
+      width: 100%;
+      max-width: 330px;
+    }
+    .dm-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 3.85;
+      max-height: 48dvh;
+      background: #FFFFFF;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(22, 34, 34, 0.12);
+    }
+    @media (min-width: 768px) {
+      .dm-media-box {
+        max-height: 58dvh;
+      }
+    }
+    .dm-media-box img,
+    .dm-media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .dm-zoom-hint {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      color: #162222;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .dm-swatches-col {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 768px) {
+      .dm-swatches-col {
+        position: absolute;
+        right: 16px;
+        bottom: 26px;
+        flex-direction: column;
+        margin-top: 0;
+        gap: 9px;
+      }
+    }
+    .dm-swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(22, 34, 34, 0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dm-swatch-btn:hover {
+      transform: scale(1.1);
+    }
+    .dm-swatch-btn.active {
+      box-shadow: 0 0 0 2.5px #F3F4F1, 0 0 0 4.5px #162222;
+    }
+
+    /* Right Panel: Variant Picker & Actions */
+    .dm-right {
+      background: #FAF9F5;
+      padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    @media (min-width: 768px) {
+      .dm-right {
+        padding: 24px 28px 26px;
+        overflow-y: auto;
+        max-height: 88dvh;
+      }
+    }
+    .dm-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dm-top-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+    .dm-sku-pill {
+      background: #ECEAE3;
+      color: #2C3E3D;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .dm-promo-pill {
+      background: #E8F6F5;
+      color: #1B5E5B;
+      border: 1px solid rgba(138, 210, 209, 0.6);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .dm-promo-pill.sale {
+      background: #FDECEF;
+      color: #BE123C;
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+    .dm-color-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #162222;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .dm-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .dm-icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #E5E3DC;
+      background: #FFFFFF;
+      color: #162222;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .dm-icon-circle:hover {
+      background: #EDF8F8;
+      border-color: var(--mint);
+    }
+    .dm-close-desktop {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .dm-close-desktop { display: inline-flex; }
+    }
+    .dm-title {
+      margin: 2px 0 8px;
+      font-family: 'Playfair Display', 'Be Vietnam Pro', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #162222;
+    }
+    @media (min-width: 768px) {
+      .dm-title { font-size: 25px; }
+    }
+    .dm-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dm-price {
+      font-size: 21px;
+      font-weight: 800;
+      color: #162222;
+    }
+    .dm-compare {
+      font-size: 14px;
+      color: #A1A1AA;
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+    .dm-callout {
+      background: #FFFFFF;
+      border: 1px solid #E6E3DA;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #3D5252;
+      margin-bottom: 16px;
+    }
+    .dm-callout strong {
+      color: #1B5E5B;
+    }
+    .dm-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .dm-section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B7F7F;
+    }
+    .dm-variant-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dm-color-group-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2C3E3D;
+      margin-bottom: 7px;
+    }
+    .dm-color-dot-sm {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(22, 34, 34, 0.2);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dm-variant-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .dm-variant-pill {
+      border: 1px solid #DDDAD0;
+      background: #FFFFFF;
+      color: #162222;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .dm-variant-pill:hover {
+      border-color: #4A9E9D;
+      background: #F4FAFA;
+    }
+    .dm-variant-pill.active {
+      background: #17322D;
+      border-color: #17322D;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(23, 50, 45, 0.22);
+    }
+    .dm-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid #EAE7DE;
+      margin-bottom: 10px;
+    }
+    .dm-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 1px solid #DDDAD0;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .dm-qty-stepper button {
+      border: 0;
+      background: transparent;
+      font-size: 17px;
+      font-weight: 700;
+      color: #162222;
+      width: 24px;
+      height: 26px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dm-qty-stepper span {
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 18px;
+      text-align: center;
+    }
+    .dm-branch-details {
+      margin-bottom: 14px;
+      background: #FFFFFF;
+      border: 1px solid #E6E3DA;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .dm-branch-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: #2C6E6D;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dm-branch-details summary::-webkit-details-marker { display: none; }
+    .dm-branch-details .branch-stock-list {
+      margin-top: 9px;
+    }
+    .dm-btn-add {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: #17322D;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .dm-btn-add:hover {
+      background: #0F2420;
+    }
+    .dm-btn-fav {
+      width: 100%;
+      border: 1px solid #DDDAD0;
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      color: #162222;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.15s ease;
+    }
+    .dm-btn-fav:hover {
+      border-color: var(--mint-deep);
+      background: #F4FAFA;
+    }
+    .dm-btn-fav.saved {
+      border-color: #E11D48;
+      color: #BE123C;
+      background: #FFF1F3;
+    }
+    /* [BLOCK:SPLIT_DETAIL_MODAL_CSS_END] */
+
+
 
   </style>
   <script>
@@ -3286,11 +3762,8 @@
   <!-- [BLOCK:FLOATING_CART_END] -->
 
   <!-- [BLOCK:DETAIL_MODAL_START] -->
-  <div class="backdrop" id="detailBackdrop" onclick="if(event.target===this) closeDetailModal()">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-scroll" id="detailContent"></div>
-    </div>
+  <div class="backdrop detail-backdrop" id="detailBackdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="detail-modal-card" id="detailContent"></div>
   </div>
   <!-- [BLOCK:DETAIL_MODAL_END] -->
 
@@ -3371,6 +3844,8 @@
     let detailSlideIndex = 0;
     let selectedColor = '';
     let selectedSize = '';
+    let detailQty = 1;
+    let favorites = JSON.parse(localStorage.getItem('havana_favs_v2') || '[]');
     let zoomed = false;
     /* [BLOCK:STATE_END] */
 
@@ -3984,11 +4459,20 @@
       if (!slides.length) slides.push({ type: 'image', src: 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA' });
       return slides;
     }
+    function getCategoryDisplayName(p) {
+      const nObj = NICHES.find(n => n.id === p.niche);
+      if (nObj && Array.isArray(nObj.subs) && p.sub_niche) {
+        const sObj = nObj.subs.find(s => s.id === p.sub_niche);
+        if (sObj && sObj.id !== 'all') return sObj.label.replace(/\s*\([^)]*\)/g, '');
+      }
+      return nObj ? nObj.label : 'Bộ sưu tập Havana';
+    }
     function openDetailModal(code) {
       const p = (catalog.products || []).find(x => x.code === code);
       if (!p) return;
       activeDetail = p;
       detailSlideIndex = 0;
+      detailQty = 1;
       selectedColor = (p.colors && p.colors[0]) || 'Mặc định';
       selectedSize = (p.sizes && p.sizes[0]) || 'Freesize';
       renderDetailModal();
@@ -4003,6 +4487,27 @@
       if (!activeDetail) return;
       const slides = buildDetailSlides(activeDetail);
       detailSlideIndex = (detailSlideIndex + delta + slides.length) % slides.length;
+      renderDetailModal();
+    }
+    function selectVariant(color, size) {
+      if (color) selectedColor = color;
+      if (size) selectedSize = size;
+      renderDetailModal();
+    }
+    function stepDetailQty(delta) {
+      detailQty = Math.max(1, Math.min(99, detailQty + delta));
+      renderDetailModal();
+    }
+    function toggleFavorite(code) {
+      const idx = favorites.indexOf(code);
+      if (idx >= 0) {
+        favorites.splice(idx, 1);
+        showToast(`Đã bỏ lưu ${code}`);
+      } else {
+        favorites.push(code);
+        showToast(`♥ Đã lưu ${code} vào Yêu Thích`);
+      }
+      localStorage.setItem('havana_favs_v2', JSON.stringify(favorites));
       renderDetailModal();
     }
     function openLightbox(src) {
@@ -4028,56 +4533,148 @@
         ? `<video src="${cur.src}" poster="${cur.poster}" autoplay muted loop playsinline controls></video>`
         : `<img src="${cur.src}" alt="${p.name}" onclick="openLightbox('${cur.src}')" />`;
 
-      document.getElementById('detailContent').innerHTML = `
-        <div class="carousel-box" id="detailCarouselBox">
-          ${mediaHtml}
-          ${slides.length > 1 ? `
-            <button class="carousel-nav carousel-prev" onclick="stepSlide(-1)">‹</button>
-            <button class="carousel-nav carousel-next" onclick="stepSlide(1)">›</button>
-            <div class="carousel-dots">
-              ${slides.map((_, i) => `<span class="carousel-dot ${i === detailSlideIndex ? 'active' : ''}"></span>`).join('')}
+      const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
+      const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Freesize'];
+      const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
+      const catLabel = getCategoryDisplayName(p);
+      const isFav = favorites.includes(p.code);
+      const branches = Array.isArray(p.branch_stocks) ? p.branch_stocks : [];
+      const availBranches = branches.filter(b => (Number(b.qty) || 0) > 0).length;
+
+      const swatchesHtml = colors.map(c => {
+        const safeC = c.replace(/'/g, "\'");
+        return `<button type="button" class="dm-swatch-btn ${selectedColor === c ? 'active' : ''}" style="background:${mapColorToHex(c)};" title="${c}" onclick="selectVariant('${safeC}', null)"></button>`;
+      }).join('');
+
+      const variantGroupsHtml = colors.map(c => {
+        const safeC = c.replace(/'/g, "\'");
+        const pills = sizes.map(s => {
+          const safeS = String(s).replace(/'/g, "\'");
+          const isAct = (selectedColor === c && selectedSize === s);
+          return `<button type="button" class="dm-variant-pill ${isAct ? 'active' : ''}" onclick="selectVariant('${safeC}', '${safeS}')">${c} - ${s}</button>`;
+        }).join('');
+        return `
+          <div class="dm-color-group">
+            <div class="dm-color-group-title">
+              <span class="dm-color-dot-sm" style="background:${mapColorToHex(c)};"></span>
+              <span>${c}</span>
             </div>
-          ` : ''}
-        </div>
-        <div class="detail-top-bar">
-          <div style="font-size:11px;font-weight:800;color:var(--mint-deep);letter-spacing:.06em;">${p.code} • CHẠM ẢNH ĐỂ PHÓNG TO</div>
-          <button class="share-link-btn" onclick="copyProductDeepLink('${p.code}')">🔗 Copy link</button>
-        </div>
-        <h2 style="margin:4px 0 6px;font-size:18px;line-height:1.3;">${p.name}</h2>
-        <div style="display:flex;align-items:baseline;gap:8px;">
-          <strong class="num" style="font-size:20px;">${formatVND(p.price)}</strong>
-          ${p.compare_at_price > p.price ? `<span class="num" style="text-decoration:line-through;color:var(--muted);font-size:14px;">${formatVND(p.compare_at_price)}</span>` : ''}
-        </div>
-        ${p.fabric ? `<p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Chất liệu: ${p.fabric}</p>` : ''}
+            <div class="dm-variant-grid">${pills}</div>
+          </div>
+        `;
+      }).join('');
 
-        <div class="opt-label">Màu sắc</div>
-        <div class="opt-group">
-          ${(p.colors || ['Mặc định']).map(c => `
-            <button class="opt-pill ${selectedColor === c ? 'active' : ''}" onclick="selectedColor='${c}';renderDetailModal()">${c}</button>
-          `).join('')}
+      const branchDetailsHtml = branches.length ? `
+        <details class="dm-branch-details">
+          <summary>
+            <span>📍 Tồn kho cửa hàng (${availBranches}/${branches.length} chi nhánh có hàng)</span>
+            <span class="num">Tổng: ${p.stock || 0} ▾</span>
+          </summary>
+          <div class="branch-stock-list">
+            ${branches.map(b => {
+              const q = Number(b.qty) || 0;
+              return `
+                <div class="branch-stock-row">
+                  <span class="branch-name">${b.name}</span>
+                  <span class="branch-qty num ${q > 0 ? 'in' : 'out'}">${q > 0 ? `Còn ${q}` : 'Hết hàng'}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </details>
+      ` : '';
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="dm-left">
+          <button type="button" class="dm-mobile-close" onclick="closeDetailModal()" aria-label="Đóng">✕</button>
+          <div class="dm-left-head">
+            <div class="dm-eyebrow">HAVANA COLLECTION</div>
+            <div class="dm-cat-name">${catLabel}</div>
+            <div class="dm-sku-sub num">${p.code}</div>
+          </div>
+
+          <div class="dm-media-wrap">
+            <div class="dm-media-box" id="detailCarouselBox">
+              ${mediaHtml}
+              <span class="dm-zoom-hint">🔍 Chạm ảnh để phóng to</span>
+              ${slides.length > 1 ? `
+                <button type="button" class="carousel-nav carousel-prev" onclick="stepSlide(-1)">‹</button>
+                <button type="button" class="carousel-nav carousel-next" onclick="stepSlide(1)">›</button>
+                <div class="carousel-dots">
+                  ${slides.map((_, i) => `<span class="carousel-dot ${i === detailSlideIndex ? 'active' : ''}"></span>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="dm-swatches-col" aria-label="Chọn nhanh màu sắc">
+            ${swatchesHtml}
+          </div>
         </div>
 
-        <div class="opt-label-row">
-          <div class="opt-label">Kích cỡ</div>
-          <button type="button" class="size-guide-btn" onclick="openInfoModal('size', '${p.niche}')">📏 Bảng hướng dẫn chọn size</button>
-        </div>
-        <div class="opt-group">
-          ${(p.sizes || ['Freesize']).map(s => `
-            <button class="opt-pill ${selectedSize === s ? 'active' : ''}" onclick="selectedSize='${s}';renderDetailModal()">${s}</button>
-          `).join('')}
-        </div>
+        <div class="dm-right">
+          <div class="dm-top-row">
+            <div class="dm-top-badges">
+              <span class="dm-sku-pill num">${p.code}</span>
+              ${pct > 0
+                ? `<span class="dm-promo-pill sale num">Giảm -${pct}%</span>`
+                : `<span class="dm-promo-pill">✦ Freeship từ 299K</span>`}
+              <span class="dm-color-tag">MÀU: ${selectedColor}</span>
+            </div>
+            <div class="dm-top-actions">
+              <button type="button" class="dm-icon-circle" onclick="copyProductDeepLink('${p.code}')" title="Copy link sản phẩm" aria-label="Copy link">🔗</button>
+              <button type="button" class="dm-icon-circle dm-close-desktop" onclick="closeDetailModal()" aria-label="Đóng">✕</button>
+            </div>
+          </div>
 
-        ${renderBranchStocksHtml(p)}
+          <h2 class="dm-title">${p.name}</h2>
 
-        <button class="btn-primary" onclick="addToCart()">Thêm vào giỏ • ${formatVND(p.price)}</button>
+          <div class="dm-price-row">
+            <strong class="dm-price num">${formatVND(p.price)}</strong>
+            ${p.compare_at_price > p.price ? `<span class="dm-compare num">${formatVND(p.compare_at_price)}</span>` : ''}
+          </div>
+
+          <div class="dm-callout">
+            <strong>✨ Ưu đãi Havana:</strong> Miễn phí ship đơn từ 299K • Đổi size trong 7 ngày • Kiểm hàng trước khi nhận.
+            ${p.fabric ? `<div style="margin-top:4px;color:#526666;">Chất liệu: ${p.fabric}</div>` : ''}
+          </div>
+
+          <div class="dm-section-head">
+            <span class="dm-section-label">Phân loại màu / size</span>
+            <button type="button" class="size-guide-btn" onclick="openInfoModal('size', '${p.niche}')">📏 Bảng chọn size</button>
+          </div>
+
+          <div class="dm-variant-groups">
+            ${variantGroupsHtml}
+          </div>
+
+          <div class="dm-qty-row">
+            <span class="dm-section-label">Số lượng</span>
+            <div class="dm-qty-stepper">
+              <button type="button" onclick="stepDetailQty(-1)" aria-label="Giảm số lượng">−</button>
+              <span class="num">${detailQty}</span>
+              <button type="button" onclick="stepDetailQty(1)" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+
+          ${branchDetailsHtml}
+
+          <button type="button" class="dm-btn-add num" onclick="addToCart()">
+            Thêm vào giỏ (${selectedColor} - ${selectedSize}) • ${formatVND(p.price * detailQty)}
+          </button>
+          <button type="button" class="dm-btn-fav ${isFav ? 'saved' : ''}" onclick="toggleFavorite('${p.code}')">
+            ${isFav ? '♥ Đã Lưu Yêu Thích' : '♡ Lưu Yêu Thích'}
+          </button>
+        </div>
       `;
       bindDetailSwipe();
     }
     function addToCart() {
       if (!activeDetail) return;
+      const qtyToAdd = Math.max(1, Number(detailQty) || 1);
       const key = `${activeDetail.code}|${selectedColor}|${selectedSize}`;
       const found = cart.find(x => x.key === key);
-      if (found) found.qty += 1;
+      if (found) found.qty += qtyToAdd;
       else cart.push({
         key,
         code: activeDetail.code,
@@ -4085,14 +4682,13 @@
         color: selectedColor,
         size: selectedSize,
         price: activeDetail.price,
-        qty: 1
+        qty: qtyToAdd
       });
       saveCart();
       updateCartUI();
-      checkDeepLinkOnLoad();
       renderProducts();
       closeDetailModal();
-      showToast(`Đã thêm ${activeDetail.code} vào giỏ`);
+      showToast(`Đã thêm ${qtyToAdd}x ${activeDetail.code} (${selectedColor} - ${selectedSize}) vào giỏ`);
     }
     /* [BLOCK:DETAIL_LIGHTBOX_JS_END] */
 
