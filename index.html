@@ -2247,6 +2247,38 @@
     }
     /* [BLOCK:COMPACT_SIDEBAR_CSS_END] */
 
+  
+    /* [BLOCK:HERO_FULLBLEED_CSS_START] */
+    .hero-slider.hero-banner-mode {
+      background: #FAF8F3;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-slide.banner-slide {
+      min-width: 100%;
+      background: #FAF8F3;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    @media (max-width: 767px) {
+      .hero-banner-img {
+        max-height: none;
+        object-fit: cover;
+      }
+    }
+    /* [BLOCK:HERO_FULLBLEED_CSS_END] */
+
   </style>
 </head>
 <body>
@@ -2305,91 +2337,41 @@
   <!-- [BLOCK:HEADER_END] -->
 
   <!-- [BLOCK:HERO_START] -->
-  <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
+  <section class="hero-slider hero-banner-mode" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
-      <!-- Slide 1 -->
-      <div class="hero-slide s1">
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-eyebrow">✦ BỘ SƯU TẬP MỚI • PHONG CÁCH 18–24T</span>
-            <h1 class="hero-title">TƯƠI TRẺ.<br/>CHUẨN GU NÀNG HAVANA.</h1>
-            <p class="hero-desc">
-              Thời trang nữ trẻ trung & Áo dài thiết kế nhẹ nhàng, tôn dáng. Tự tin xuống phố, đi học, đi cà phê hay chụp ảnh cuối tuần.
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="jumpToNiche('hang-moi')">Khám phá hàng mới</button>
-              <button class="btn-editorial mint" onclick="jumpToNiche('ao-dai')">BST Áo Dài 2026</button>
-            </div>
-          </div>
-          <div class="hero-visual-strip">
-            <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="images/hero-1.jpg" alt="BST Áo Dài Havana" />
-              <span class="hero-card-label">Áo Dài ↗</span>
-            </div>
-            <div class="hero-card" onclick="jumpToNiche('ao')">
-              <img src="images/hero-2.jpg" alt="Áo Nữ Havana" />
-              <span class="hero-card-label">Áo Mặc Hằng Ngày ↗</span>
-            </div>
-          </div>
-        </div>
+      <!-- Slide 1: Banner Havana Daily 16:9 -->
+      <div class="hero-slide banner-slide" data-niche="hang-moi" onclick="jumpToNiche('hang-moi')">
+        <img
+          class="hero-banner-img"
+          src="images/banner-1.jpg"
+          alt="Havana Daily • Bộ Sưu Tập Mới"
+          onerror="handleBannerMissing(this, 0)"
+        />
       </div>
 
-      <!-- Slide 2 -->
-      <div class="hero-slide s2">
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-eyebrow">✦ DÒNG ÁO DÀI ĐẶC TRƯNG • 2026</span>
-            <h2 class="hero-title">LỤA TENCEL &<br/>ORGANZA HOA NHÍ.</h2>
-            <p class="hero-desc">
-              Phom dáng trẻ trung, mềm rũ thoáng mát, tôn dáng chuẩn chỉnh cho các buổi chụp ảnh kỷ yếu, dạo phố và lễ Tết.
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="jumpToNiche('ao-dai')">Xem BST Áo Dài</button>
-              <button class="btn-editorial mint" onclick="jumpToNiche('set-dam')">Set Bộ & Đầm</button>
-            </div>
-          </div>
-          <div class="hero-visual-strip">
-            <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="images/hero-3.jpg" alt="Áo Dài Organza" />
-              <span class="hero-card-label">Áo Dài Organza ↗</span>
-            </div>
-            <div class="hero-card" onclick="jumpToNiche('set-dam')">
-              <img src="images/hero-4.jpg" alt="Đầm & Set Bộ Havana" />
-              <span class="hero-card-label">Đầm & Set Bộ ↗</span>
-            </div>
-          </div>
-        </div>
+      <!-- Slide 2: Sẵn sàng gắn banner Áo Dài (tự ẩn nếu chưa tải ảnh lên) -->
+      <div class="hero-slide banner-slide" data-niche="ao-dai" onclick="jumpToNiche('ao-dai')">
+        <img
+          class="hero-banner-img"
+          src="images/banner-2.jpg"
+          alt="BST Áo Dài Thiết Kế Havana 2026"
+          onerror="handleBannerMissing(this, 1)"
+        />
       </div>
 
-      <!-- Slide 3 -->
-      <div class="hero-slide s3">
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-eyebrow">✦ ƯU ĐÃI MỖI NGÀY • GIÁ HỜI</span>
-            <h2 class="hero-title">SĂN DEAL GIÁ HỜI.<br/>MIỄN SHIP TỪ 299K.</h2>
-            <p class="hero-desc">
-              Áo thun, chân váy xếp ly và giày dép nữ ưu đãi trực tiếp theo tồn kho thật tại hệ thống cửa hàng Havana Đà Nẵng.
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="jumpToNiche('goc-sale')">Vào Góc Sale Ngay</button>
-            </div>
-          </div>
-          <div class="hero-visual-strip">
-            <div class="hero-card" onclick="jumpToNiche('goc-sale')">
-              <img src="images/hero-5.jpg" alt="Ưu Đãi Giảm Giá" />
-              <span class="hero-card-label">Giảm Sâu ↗</span>
-            </div>
-            <div class="hero-card" onclick="jumpToNiche('phu-kien')">
-              <img src="images/hero-6.jpg" alt="Giày Dép & Phụ Kiện" />
-              <span class="hero-card-label">Phụ Kiện ↗</span>
-            </div>
-          </div>
-        </div>
+      <!-- Slide 3: Sẵn sàng gắn banner Ưu Đãi / Góc Sale (tự ẩn nếu chưa tải ảnh lên) -->
+      <div class="hero-slide banner-slide" data-niche="goc-sale" onclick="jumpToNiche('goc-sale')">
+        <img
+          class="hero-banner-img"
+          src="images/banner-3.jpg"
+          alt="Góc Sale Giá Hời • Freeship từ 299K"
+          onerror="handleBannerMissing(this, 2)"
+        />
       </div>
     </div>
 
-    <button class="hero-nav-btn hero-prev" onclick="moveHeroSlide(-1)" aria-label="Slide trước">‹</button>
-    <button class="hero-nav-btn hero-next" onclick="moveHeroSlide(1)" aria-label="Slide tiếp">›</button>
+    <button class="hero-nav-btn hero-prev" id="heroPrevBtn" onclick="moveHeroSlide(-1)" aria-label="Slide trước">‹</button>
+    <button class="hero-nav-btn hero-next" id="heroNextBtn" onclick="moveHeroSlide(1)" aria-label="Slide tiếp">›</button>
     <div class="hero-dots" id="heroDots">
       <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Slide 1"></button>
       <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Slide 2"></button>
@@ -3517,36 +3499,89 @@
     let heroIndex = 0;
     let heroTimer = null;
     let heroTouchStartX = 0;
-    const HERO_TOTAL = 3;
+
+    function getActiveHeroSlides() {
+      const track = document.getElementById('heroTrack');
+      if (!track) return [];
+      return Array.from(track.querySelectorAll('.hero-slide'));
+    }
+
+    function syncHeroControls() {
+      const slides = getActiveHeroSlides();
+      const total = slides.length;
+      const dotsWrap = document.getElementById('heroDots');
+      const prevBtn = document.getElementById('heroPrevBtn');
+      const nextBtn = document.getElementById('heroNextBtn');
+
+      if (heroIndex >= total) heroIndex = 0;
+
+      if (dotsWrap) {
+        if (total <= 1) {
+          dotsWrap.style.display = 'none';
+        } else {
+          dotsWrap.style.display = 'flex';
+          dotsWrap.innerHTML = slides.map((_, idx) =>
+            `<button class="hero-dot ${idx === heroIndex ? 'active' : ''}" onclick="goHeroSlide(${idx})" aria-label="Slide ${idx + 1}"></button>`
+          ).join('');
+        }
+      }
+      if (prevBtn) prevBtn.style.display = total <= 1 ? 'none' : '';
+      if (nextBtn) nextBtn.style.display = total <= 1 ? 'none' : '';
+      updateHeroSlider();
+    }
+
+    function handleBannerMissing(imgEl, slideIdx) {
+      const slide = imgEl.closest('.hero-slide');
+      const slides = getActiveHeroSlides();
+      if (slides.length > 1 && slide) {
+        slide.remove();
+        syncHeroControls();
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = 'https://placehold.co/1600x900/FAF8F3/2C6E6D?text=HAVANA+DAILY+%E2%80%A2+UPLOAD+images%2Fbanner-1.jpg';
+      }
+    }
 
     function updateHeroSlider() {
       const track = document.getElementById('heroTrack');
-      if (!track) return;
+      const total = getActiveHeroSlides().length;
+      if (!track || !total) return;
+      heroIndex = (heroIndex + total) % total;
       track.style.transform = `translateX(-${heroIndex * 100}%)`;
       const dots = document.querySelectorAll('#heroDots .hero-dot');
       dots.forEach((d, idx) => d.classList.toggle('active', idx === heroIndex));
     }
+
     function goHeroSlide(idx) {
-      heroIndex = (idx + HERO_TOTAL) % HERO_TOTAL;
+      const total = getActiveHeroSlides().length;
+      if (total <= 1) return;
+      heroIndex = (idx + total) % total;
       updateHeroSlider();
       startHeroSlider();
     }
+
     function moveHeroSlide(delta) {
       goHeroSlide(heroIndex + delta);
     }
+
     function pauseHeroSlider() {
       if (heroTimer) {
         clearInterval(heroTimer);
         heroTimer = null;
       }
     }
+
     function startHeroSlider() {
       pauseHeroSlider();
+      if (getActiveHeroSlides().length <= 1) return;
       heroTimer = setInterval(() => {
-        heroIndex = (heroIndex + 1) % HERO_TOTAL;
+        const total = getActiveHeroSlides().length;
+        if (total <= 1) return;
+        heroIndex = (heroIndex + 1) % total;
         updateHeroSlider();
       }, 4500);
     }
+
     function initHeroSlider() {
       const slider = document.getElementById('top');
       if (!slider) return;
@@ -3559,6 +3594,7 @@
         if (Math.abs(dx) > 40) moveHeroSlide(dx < 0 ? 1 : -1);
         else startHeroSlider();
       }, { passive: true });
+      syncHeroControls();
       startHeroSlider();
     }
     /* [BLOCK:HERO_SLIDER_JS_END] */
