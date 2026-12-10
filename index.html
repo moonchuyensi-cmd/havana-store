@@ -2284,23 +2284,25 @@
     }
     @media (min-width: 768px) {
       .hero-slide {
-        min-height: 360px;
+        min-height: 370px;
       }
     }
     @media (min-width: 1100px) {
       .hero-slide {
-        min-height: 410px;
+        min-height: 415px;
       }
     }
+
+    /* Ảnh nền banner mờ — tối ưu khung hiển thị, không cắt đầu mẫu & không đè chữ trái */
     .hero-bg-blur {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
-      filter: blur(2.2px) saturate(1.04);
-      opacity: 0.78;
+      object-position: center 22%;
+      filter: blur(2.4px) saturate(1.03);
+      opacity: 0.72;
       pointer-events: none;
       z-index: 0;
     }
@@ -2312,14 +2314,24 @@
         max-width: 1440px;
         height: 100%;
         transform: translateX(-50%);
+        object-fit: contain;
+        object-position: right center;
+        filter: blur(2.2px) saturate(1.04);
+        opacity: 0.78;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 58%, #000 94%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, #000 58%, #000 94%, transparent 100%);
+      }
+      .hero-slide.s1 .hero-bg-blur {
         object-fit: cover;
-        object-position: center center;
-        filter: blur(2px) saturate(1.04);
-        opacity: 0.80;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        object-position: 74% 16%;
+      }
+      .hero-slide.s3 .hero-bg-blur {
+        object-fit: contain;
+        object-position: 92% center;
       }
     }
+
+    /* Cách 1: Lớp phủ kem đặc 100% ở nửa trái, chuyển mượt sang trong suốt ở nửa phải */
     .hero-bg-scrim {
       position: absolute;
       inset: 0;
@@ -2330,34 +2342,50 @@
     .hero-slide.s2 .hero-bg-scrim,
     .hero-slide.s3 .hero-bg-scrim {
       background: linear-gradient(
-        95deg,
-        rgba(250, 248, 243, 0.82) 0%,
-        rgba(250, 248, 243, 0.50) 42%,
-        rgba(250, 248, 243, 0.14) 72%,
-        rgba(250, 248, 243, 0.24) 100%
+        180deg,
+        #FAF8F3 0%,
+        rgba(250, 248, 243, 0.96) 44%,
+        rgba(250, 248, 243, 0.38) 72%,
+        rgba(250, 248, 243, 0.16) 100%
       );
     }
+    @media (min-width: 768px) {
+      .hero-slide.s1 .hero-bg-scrim,
+      .hero-slide.s2 .hero-bg-scrim,
+      .hero-slide.s3 .hero-bg-scrim {
+        background: linear-gradient(
+          90deg,
+          #FAF8F3 0%,
+          #FAF8F3 42%,
+          rgba(250, 248, 243, 0.88) 50%,
+          rgba(250, 248, 243, 0.22) 64%,
+          rgba(250, 248, 243, 0.04) 84%,
+          rgba(250, 248, 243, 0.14) 100%
+        );
+      }
+    }
+
     .hero-slide .hero-grid {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 20px 0 38px !important;
+      padding: 20px 0 42px !important;
       gap: 16px !important;
     }
     @media (min-width: 768px) {
       .hero-slide .hero-grid {
-        grid-template-columns: 1.08fr 0.92fr !important;
-        padding: 32px 0 46px !important;
-        gap: 28px !important;
+        grid-template-columns: 1.02fr 0.98fr !important;
+        padding: 28px 0 48px !important;
+        gap: 32px !important;
       }
     }
     .hero-slide .hero-title {
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
+      text-shadow: none;
     }
     .hero-slide .hero-desc {
-      color: #1F2E2E;
+      color: #2A3C3C;
       font-weight: 500;
-      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
+      text-shadow: none;
     }
     .hero-visual-strip {
       display: grid;
@@ -2393,7 +2421,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
       display: block;
     }
     .hero-dots {
@@ -2414,9 +2442,9 @@
     /* Kiểu 1: Polaroid nghiêng nhẹ + băng keo xanh mint (Áo Dài & Phụ Kiện) */
     .hero-visual-strip.style-polaroid {
       position: relative;
-      gap: 18px !important;
-      max-width: 450px !important;
-      padding: 16px 8px 18px;
+      gap: 20px !important;
+      max-width: 460px !important;
+      padding: 14px 10px 20px;
       align-items: center;
     }
     .hero-visual-strip.style-polaroid::before,
@@ -2431,11 +2459,11 @@
     }
     .hero-visual-strip.style-polaroid::before {
       top: 0;
-      left: -14px;
+      left: -10px;
     }
     .hero-visual-strip.style-polaroid::after {
-      bottom: 2px;
-      right: -10px;
+      bottom: 4px;
+      right: -8px;
       font-size: 16px;
     }
     .hero-visual-strip.style-polaroid .hero-card {
@@ -2443,7 +2471,7 @@
       background: #FFFFFF !important;
       border-radius: 6px !important;
       border: 1px solid rgba(22, 34, 34, 0.08) !important;
-      padding: 9px 9px 38px !important;
+      padding: 9px 9px 36px !important;
       overflow: visible !important;
       box-shadow: 0 14px 28px rgba(22, 34, 34, 0.14), 0 2px 6px rgba(22, 34, 34, 0.06);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -2453,23 +2481,23 @@
       position: absolute;
       top: -11px;
       left: 50%;
-      width: 64px;
-      height: 20px;
-      background: rgba(138, 210, 209, 0.65);
+      width: 62px;
+      height: 19px;
+      background: rgba(138, 210, 209, 0.72);
       border-radius: 2px;
       box-shadow: 0 1px 3px rgba(22, 34, 34, 0.08);
-      transform: translateX(-50%) rotate(-2.5deg);
+      transform: translateX(-50%) rotate(-2deg);
       pointer-events: none;
       z-index: 3;
     }
     .hero-visual-strip.style-polaroid .hero-card:first-child {
-      transform: rotate(-3.2deg) translateY(-6px);
+      transform: rotate(-2.6deg) translateY(-5px);
     }
     .hero-visual-strip.style-polaroid .hero-card:last-child {
-      transform: rotate(3.4deg) translateY(10px);
+      transform: rotate(2.8deg) translateY(8px);
     }
     .hero-visual-strip.style-polaroid .hero-card:last-child::before {
-      transform: translateX(-50%) rotate(2.5deg);
+      transform: translateX(-50%) rotate(2deg);
     }
     .hero-visual-strip.style-polaroid .hero-card:hover {
       transform: rotate(0deg) translateY(-4px) scale(1.03);
@@ -2477,11 +2505,11 @@
       box-shadow: 0 20px 38px rgba(22, 34, 34, 0.2);
     }
     .hero-visual-strip.style-polaroid .hero-card img {
-      aspect-ratio: 4 / 4.6;
+      aspect-ratio: 4 / 4.45;
       width: 100%;
       height: auto;
       object-fit: cover;
-      object-position: center 20%;
+      object-position: center 18%;
       border-radius: 3px;
     }
     .hero-visual-strip.style-polaroid .hero-card-label {
@@ -2535,17 +2563,10 @@
 
     /* Kiểu 4: Sticker tách nền viền trắng không khung (Áo Kiểu) — Chuẩn tỷ lệ mẫu tham chiếu */
     .hero-slide.s2 .hero-bg-blur {
-      opacity: 0.24 !important;
-      filter: blur(4px) saturate(0.95) brightness(1.04) !important;
-    }
-    .hero-slide.s2 .hero-bg-scrim {
-      background: linear-gradient(
-        95deg,
-        rgba(250, 248, 243, 0.94) 0%,
-        rgba(250, 248, 243, 0.78) 46%,
-        rgba(250, 248, 243, 0.42) 76%,
-        rgba(250, 248, 243, 0.56) 100%
-      ) !important;
+      opacity: 0.30 !important;
+      filter: blur(3.5px) saturate(0.96) brightness(1.03) !important;
+      object-fit: cover !important;
+      object-position: 82% 20% !important;
     }
     @media (min-width: 768px) {
       .hero-slide.s2 {
@@ -2555,7 +2576,7 @@
         grid-template-columns: 0.98fr 1.02fr !important;
         padding: 0 !important;
         align-items: stretch;
-        min-height: 360px;
+        min-height: 370px;
       }
       .hero-slide.s2 .hero-grid > div:first-child {
         display: flex;
@@ -2566,7 +2587,7 @@
     }
     @media (min-width: 1100px) {
       .hero-slide.s2 .hero-grid {
-        min-height: 410px;
+        min-height: 415px;
       }
     }
     .hero-visual-strip.style-sticker {
@@ -2598,7 +2619,7 @@
     }
     .hero-visual-strip.style-sticker .hero-card {
       aspect-ratio: auto !important;
-      height: 350px;
+      height: 355px;
       background: transparent !important;
       border: 0 !important;
       border-radius: 0 !important;
@@ -2611,7 +2632,7 @@
     }
     @media (min-width: 1100px) {
       .hero-visual-strip.style-sticker .hero-card {
-        height: 400px;
+        height: 405px;
       }
     }
     .hero-visual-strip.style-sticker .hero-card:hover {
@@ -2651,13 +2672,13 @@
       transform: none;
     }
     .hero-visual-strip.style-sticker .hero-card:first-child .hero-card-label {
-      left: -18px;
+      left: -14px;
       right: auto;
       bottom: 26%;
     }
     .hero-visual-strip.style-sticker .hero-card:last-child .hero-card-label {
       left: auto;
-      right: -10px;
+      right: -8px;
       bottom: 38%;
     }
     @media (max-width: 767px) {
