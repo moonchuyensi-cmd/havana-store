@@ -2260,14 +2260,27 @@
       display: flex;
       align-items: center;
     }
-    .hero-slide.s1 {
-      background: #FAF8F3;
-    }
-    .hero-slide.s2 {
-      background: #FDF7F5;
-    }
+    .hero-slide.s1,
+    .hero-slide.s2,
     .hero-slide.s3 {
-      background: #182323;
+      background: #FAF8F3 !important;
+      color: var(--ink) !important;
+    }
+    .hero-slide.s3 .hero-eyebrow {
+      background: #FFFFFF !important;
+      color: var(--mint-deep) !important;
+      border-color: var(--mint) !important;
+    }
+    .hero-slide.s3 .hero-desc {
+      color: #1F2E2E !important;
+    }
+    .hero-slide.s3 .btn-editorial {
+      background: var(--ink) !important;
+      color: #FFFFFF !important;
+    }
+    .hero-slide.s3 .btn-editorial.mint {
+      background: var(--mint) !important;
+      color: var(--ink) !important;
     }
     @media (min-width: 768px) {
       .hero-slide {
@@ -2285,9 +2298,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      filter: blur(2.4px) saturate(1.04) contrast(0.98);
-      opacity: 0.72;
+      object-position: center center;
+      filter: blur(2.2px) saturate(1.04);
+      opacity: 0.78;
       pointer-events: none;
       z-index: 0;
     }
@@ -2296,15 +2309,15 @@
         left: 50%;
         top: 0;
         width: 100%;
-        max-width: 1240px;
+        max-width: 1440px;
         height: 100%;
         transform: translateX(-50%);
-        object-fit: contain;
+        object-fit: cover;
         object-position: center center;
-        filter: blur(2.2px) saturate(1.04) contrast(0.98);
-        opacity: 0.76;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+        filter: blur(2px) saturate(1.04);
+        opacity: 0.80;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
       }
     }
     .hero-bg-scrim {
@@ -2313,30 +2326,15 @@
       z-index: 1;
       pointer-events: none;
     }
-    .hero-slide.s1 .hero-bg-scrim {
-      background: linear-gradient(
-        95deg,
-        rgba(250, 248, 243, 0.76) 0%,
-        rgba(250, 248, 243, 0.44) 44%,
-        rgba(250, 248, 243, 0.16) 72%,
-        rgba(250, 248, 243, 0.30) 100%
-      );
-    }
-    .hero-slide.s2 .hero-bg-scrim {
-      background: linear-gradient(
-        95deg,
-        rgba(253, 247, 245, 0.78) 0%,
-        rgba(253, 242, 244, 0.46) 46%,
-        rgba(250, 245, 232, 0.18) 76%,
-        rgba(253, 247, 245, 0.32) 100%
-      );
-    }
+    .hero-slide.s1 .hero-bg-scrim,
+    .hero-slide.s2 .hero-bg-scrim,
     .hero-slide.s3 .hero-bg-scrim {
       background: linear-gradient(
         95deg,
-        rgba(18, 24, 24, 0.78) 0%,
-        rgba(24, 42, 42, 0.56) 48%,
-        rgba(18, 24, 24, 0.38) 100%
+        rgba(250, 248, 243, 0.82) 0%,
+        rgba(250, 248, 243, 0.50) 42%,
+        rgba(250, 248, 243, 0.14) 72%,
+        rgba(250, 248, 243, 0.24) 100%
       );
     }
     .hero-slide .hero-grid {
@@ -2353,12 +2351,10 @@
         gap: 28px !important;
       }
     }
-    .hero-slide.s1 .hero-title,
-    .hero-slide.s2 .hero-title {
-      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+    .hero-slide .hero-title {
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.92);
     }
-    .hero-slide.s1 .hero-desc,
-    .hero-slide.s2 .hero-desc {
+    .hero-slide .hero-desc {
       color: #1F2E2E;
       font-weight: 500;
       text-shadow: 0 1px 10px rgba(255, 255, 255, 0.92);
