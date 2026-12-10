@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Mali:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* [BLOCK:THEME_START] */
@@ -2410,6 +2410,213 @@
       width: 24px !important;
       background: var(--mint) !important;
     }
+    /* [BLOCK:HERO_POLAROID_STICKER_CSS_START] */
+    /* Kiểu 1: Polaroid nghiêng nhẹ + băng keo xanh mint (Áo Dài & Phụ Kiện) */
+    .hero-visual-strip.style-polaroid {
+      position: relative;
+      gap: 18px !important;
+      max-width: 450px !important;
+      padding: 16px 8px 18px;
+      align-items: center;
+    }
+    .hero-visual-strip.style-polaroid::before,
+    .hero-visual-strip.style-polaroid::after {
+      content: "✦";
+      position: absolute;
+      color: var(--mint);
+      font-size: 20px;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(138, 210, 209, 0.4);
+    }
+    .hero-visual-strip.style-polaroid::before {
+      top: 0;
+      left: -14px;
+    }
+    .hero-visual-strip.style-polaroid::after {
+      bottom: 2px;
+      right: -10px;
+      font-size: 16px;
+    }
+    .hero-visual-strip.style-polaroid .hero-card {
+      aspect-ratio: auto !important;
+      background: #FFFFFF !important;
+      border-radius: 6px !important;
+      border: 1px solid rgba(22, 34, 34, 0.08) !important;
+      padding: 9px 9px 38px !important;
+      overflow: visible !important;
+      box-shadow: 0 14px 28px rgba(22, 34, 34, 0.14), 0 2px 6px rgba(22, 34, 34, 0.06);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .hero-visual-strip.style-polaroid .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 64px;
+      height: 20px;
+      background: rgba(138, 210, 209, 0.65);
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(22, 34, 34, 0.08);
+      transform: translateX(-50%) rotate(-2.5deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .hero-visual-strip.style-polaroid .hero-card:first-child {
+      transform: rotate(-3.2deg) translateY(-6px);
+    }
+    .hero-visual-strip.style-polaroid .hero-card:last-child {
+      transform: rotate(3.4deg) translateY(10px);
+    }
+    .hero-visual-strip.style-polaroid .hero-card:last-child::before {
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+    .hero-visual-strip.style-polaroid .hero-card:hover {
+      transform: rotate(0deg) translateY(-4px) scale(1.03);
+      z-index: 5;
+      box-shadow: 0 20px 38px rgba(22, 34, 34, 0.2);
+    }
+    .hero-visual-strip.style-polaroid .hero-card img {
+      aspect-ratio: 4 / 4.6;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 3px;
+    }
+    .hero-visual-strip.style-polaroid .hero-card-label {
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      bottom: 8px;
+      text-align: center;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      padding: 0 4px !important;
+      border-radius: 0 !important;
+      font-family: 'Mali', 'Be Vietnam Pro', cursive;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      text-transform: none !important;
+      letter-spacing: 0.01em !important;
+      color: var(--ink) !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 767px) {
+      .hero-visual-strip.style-polaroid {
+        gap: 12px !important;
+        padding: 14px 4px 16px;
+      }
+      .hero-visual-strip.style-polaroid::before,
+      .hero-visual-strip.style-polaroid::after {
+        display: none;
+      }
+      .hero-visual-strip.style-polaroid .hero-card {
+        padding: 7px 7px 32px !important;
+      }
+      .hero-visual-strip.style-polaroid .hero-card:first-child {
+        transform: rotate(-2deg) translateY(-2px);
+      }
+      .hero-visual-strip.style-polaroid .hero-card:last-child {
+        transform: rotate(2deg) translateY(6px);
+      }
+      .hero-visual-strip.style-polaroid .hero-card::before {
+        width: 48px;
+        height: 16px;
+        top: -9px;
+      }
+      .hero-visual-strip.style-polaroid .hero-card-label {
+        font-size: 11px !important;
+        bottom: 7px;
+      }
+    }
+
+    /* Kiểu 4: Sticker tách nền viền trắng không khung (Áo Kiểu) */
+    .hero-visual-strip.style-sticker {
+      position: relative;
+      gap: 10px !important;
+      max-width: 470px !important;
+      align-items: flex-end;
+      padding: 8px 4px 4px;
+    }
+    .hero-visual-strip.style-sticker::before,
+    .hero-visual-strip.style-sticker::after {
+      content: "✦";
+      position: absolute;
+      color: var(--mint);
+      font-size: 20px;
+      pointer-events: none;
+    }
+    .hero-visual-strip.style-sticker::before {
+      top: 14px;
+      left: -8px;
+    }
+    .hero-visual-strip.style-sticker::after {
+      top: 24px;
+      right: -6px;
+      font-size: 16px;
+    }
+    .hero-visual-strip.style-sticker .hero-card {
+      aspect-ratio: 3 / 3.9 !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-visual-strip.style-sticker .hero-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: none !important;
+      z-index: 4;
+    }
+    .hero-visual-strip.style-sticker .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      border-radius: 14px;
+      filter:
+        drop-shadow(3px 0 0 #FFFFFF)
+        drop-shadow(-3px 0 0 #FFFFFF)
+        drop-shadow(0 3px 0 #FFFFFF)
+        drop-shadow(0 -3px 0 #FFFFFF)
+        drop-shadow(0 12px 20px rgba(22, 34, 34, 0.16));
+    }
+    .hero-visual-strip.style-sticker .hero-card-label {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: var(--ink) !important;
+      border: 1.5px solid var(--mint);
+      box-shadow: 0 6px 16px rgba(44, 110, 109, 0.18);
+      padding: 5px 12px !important;
+      border-radius: 999px !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: none !important;
+      letter-spacing: 0.01em !important;
+      white-space: nowrap;
+      z-index: 3;
+    }
+    @media (max-width: 767px) {
+      .hero-visual-strip.style-sticker::before,
+      .hero-visual-strip.style-sticker::after {
+        display: none;
+      }
+      .hero-visual-strip.style-sticker .hero-card-label {
+        font-size: 10px !important;
+        padding: 4px 9px !important;
+      }
+    }
+    /* [BLOCK:HERO_POLAROID_STICKER_CSS_END] */
     /* [BLOCK:HERO_FULLBLEED_CSS_END] */
 
   </style>
@@ -2496,7 +2703,7 @@
               <button class="btn-editorial mint" onclick="jumpToNiche('ao-dai')">Áo Dài Cách Tân</button>
             </div>
           </div>
-          <div class="hero-visual-strip">
+          <div class="hero-visual-strip style-polaroid">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
               <img
                 id="heroCardAoDai1"
@@ -2549,12 +2756,13 @@
               <button class="btn-editorial mint" onclick="jumpToNiche('ao')">Tất Cả Dòng Áo</button>
             </div>
           </div>
-          <div class="hero-visual-strip">
+          <div class="hero-visual-strip style-sticker">
             <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-kieu')">
               <img
                 id="heroCardAoKieu1"
-                src="images/ao-kieu-1.jpg"
+                src="images/ao-kieu-1.png"
                 data-base="images/ao-kieu-1"
+                data-exts="png,webp,jpg,jpeg"
                 data-fallback-niche="ao"
                 data-fallback-idx="0"
                 data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+KIEU+NU+TINH"
@@ -2566,8 +2774,9 @@
             <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-thun')">
               <img
                 id="heroCardAoKieu2"
-                src="images/ao-kieu-2.jpg"
+                src="images/ao-kieu-2.png"
                 data-base="images/ao-kieu-2"
+                data-exts="png,webp,jpg,jpeg"
                 data-fallback-niche="ao"
                 data-fallback-idx="1"
                 data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=AO+THUN+%26+LEN"
@@ -2604,7 +2813,7 @@
               <button class="btn-editorial mint" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">Túi Xách Xinh</button>
             </div>
           </div>
-          <div class="hero-visual-strip">
+          <div class="hero-visual-strip style-polaroid">
             <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">
               <img
                 id="heroCardPhuKien1"
@@ -3775,11 +3984,12 @@
     const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
 
     function tryNextImageExt(imgEl) {
+      const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
       const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
-      if (nextIdx < HERO_EXTS.length) {
+      if (nextIdx < exts.length) {
         imgEl.dataset.extIdx = String(nextIdx);
         const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').replace(/\.[^.]+$/, '');
-        imgEl.src = `${base}.${HERO_EXTS[nextIdx]}`;
+        imgEl.src = `${base}.${exts[nextIdx]}`;
         return true;
       }
       return false;
