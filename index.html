@@ -2054,6 +2054,7 @@
     /* 2-Column Storefront Layout: Left Category Sidebar + Main Product Grid */
     .catalog-section {
       padding: 16px 0 44px !important;
+      scroll-margin-top: 56px;
     }
     .shop-layout {
       display: grid;
@@ -2903,7 +2904,7 @@
           type="search"
           placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..."
           oninput="handleSearch(this.value, 'header')"
-          onkeydown="if(event.key==='Enter'){ const a=document.getElementById('catalogAnchor'); if(a) a.scrollIntoView({behavior:'smooth',block:'start'}); }"
+          onkeydown="if(event.key==='Enter'){ scrollToCatalog(); }"
         />
         <button id="headerSearchClear" class="header-search-clear" type="button" onclick="clearSearch('header')" aria-label="Xóa tìm kiếm">✕</button>
       </div>
@@ -3183,7 +3184,7 @@
   <!-- [BLOCK:FILTER_NAV_END] -->
 
   <!-- [BLOCK:PRODUCT_GRID_START] -->
-  <main class="catalog-section">
+  <main class="catalog-section" id="catalogMain">
     <div class="container">
       <div class="shop-layout">
         <aside class="cat-sidebar" id="catSidebar">
@@ -3637,30 +3638,50 @@
         <button class="sub-chip ${activeSub === s.id ? 'active' : ''}" onclick="selectSub('${s.id}')">${s.label}</button>
       `).join('');
     }
+    function scrollToCatalog() {
+      const sticky = document.getElementById('catalogAnchor');
+      const main = document.getElementById('catalogMain');
+      const isStickyVisible = sticky && window.getComputedStyle(sticky).display !== 'none';
+      const target = isStickyVisible ? sticky : (main || sticky);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function updateSectionTitle() {
+      const obj = NICHES.find(n => n.id === activeNiche);
+      let title = obj ? obj.label : 'Tất cả sản phẩm';
+      if (activeNiche === 'all') title = 'Tất cả sản phẩm';
+      if (obj && activeSub !== 'all' && Array.isArray(obj.subs)) {
+        const subObj = obj.subs.find(s => s.id === activeSub);
+        if (subObj) title = `${obj.label} • ${subObj.label}`;
+      }
+      const el = document.getElementById('sectionTitle');
+      if (el) el.textContent = title.toUpperCase();
+    }
     function selectNiche(id, btnEl) {
       currentPage = 1;
       activeNiche = id;
       activeSub = 'all';
       renderNavs();
       if (btnEl) btnEl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-      const obj = NICHES.find(n => n.id === id);
-      document.getElementById('sectionTitle').textContent = (obj ? obj.label : 'Tất cả').toUpperCase();
+      updateSectionTitle();
       renderProducts();
     }
     function jumpToNiche(id) {
+      if (searchQuery) clearSearch();
       selectNiche(id);
-      document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToCatalog();
     }
     function jumpToNicheSub(nicheId, subId) {
+      if (searchQuery) clearSearch();
       selectNiche(nicheId);
       if (subId) selectSub(subId);
-      document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToCatalog();
     }
     function selectSub(id) {
       currentPage = 1;
       activeSub = id;
       renderSubChips();
       renderSidebarCats();
+      updateSectionTitle();
       renderProducts();
     }
     function toggleSearch() {
@@ -3755,8 +3776,7 @@
       const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
       currentPage = Math.min(Math.max(1, page), totalPages);
       renderProducts();
-      const anchor = document.getElementById('catalogAnchor');
-      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollToCatalog();
     }
 
     function renderPagination(totalItems) {
