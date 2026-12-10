@@ -2696,6 +2696,54 @@
     /* [BLOCK:HERO_FULLBLEED_CSS_END] */
 
   </style>
+  <script>
+    /* [BLOCK:EARLY_HERO_IMG_LOADER_START] */
+    const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+
+    function tryNextImageExt(imgEl) {
+      const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
+      const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
+      if (nextIdx < exts.length) {
+        imgEl.dataset.extIdx = String(nextIdx);
+        const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').replace(/\.[^.]+$/, '');
+        imgEl.src = `${base}.${exts[nextIdx]}`;
+        return true;
+      }
+      return false;
+    }
+
+    function handleHeroBgError(imgEl) {
+      if (tryNextImageExt(imgEl)) return;
+      if (!imgEl.dataset.fallbackTried && imgEl.dataset.fallbackBg) {
+        imgEl.dataset.fallbackTried = '1';
+        imgEl.dataset.extIdx = '0';
+        imgEl.dataset.base = imgEl.dataset.fallbackBg;
+        imgEl.src = `${imgEl.dataset.fallbackBg}.${HERO_EXTS[0]}`;
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.style.display = 'none';
+    }
+
+    function handleHeroCardError(imgEl) {
+      if (tryNextImageExt(imgEl)) return;
+      if (!imgEl.dataset.localTried && imgEl.dataset.fallbackLocal) {
+        imgEl.dataset.localTried = '1';
+        imgEl.dataset.extIdx = '0';
+        imgEl.dataset.base = imgEl.dataset.fallbackLocal;
+        imgEl.src = `${imgEl.dataset.fallbackLocal}.${HERO_EXTS[0]}`;
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.dataset.fallbackDone = '1';
+      imgEl.dataset.needsCatalogFallback = '1';
+      const sapoImg = (imgEl.dataset.fallbackNiche && typeof pickCatalogSampleImage === 'function')
+        ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
+        : '';
+      imgEl.src = sapoImg || imgEl.dataset.fallback || 'https://placehold.co/800x840/EBF7F7/162222?text=HAVANA';
+    }
+    /* [BLOCK:EARLY_HERO_IMG_LOADER_END] */
+  </script>
 </head>
 <body>
 
@@ -4057,33 +4105,6 @@
     let heroIndex = 0;
     let heroTimer = null;
     let heroTouchStartX = 0;
-    const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
-
-    function tryNextImageExt(imgEl) {
-      const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
-      const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
-      if (nextIdx < exts.length) {
-        imgEl.dataset.extIdx = String(nextIdx);
-        const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').replace(/\.[^.]+$/, '');
-        imgEl.src = `${base}.${exts[nextIdx]}`;
-        return true;
-      }
-      return false;
-    }
-
-    function handleHeroBgError(imgEl) {
-      if (tryNextImageExt(imgEl)) return;
-      if (!imgEl.dataset.fallbackTried && imgEl.dataset.fallbackBg) {
-        imgEl.dataset.fallbackTried = '1';
-        imgEl.dataset.extIdx = '0';
-        imgEl.dataset.base = imgEl.dataset.fallbackBg;
-        imgEl.src = `${imgEl.dataset.fallbackBg}.${HERO_EXTS[0]}`;
-        return;
-      }
-      imgEl.onerror = null;
-      imgEl.style.display = 'none';
-    }
-
     function pickCatalogSampleImage(niche, sub, idx) {
       const prods = (catalog && catalog.products) || [];
       let list = prods.filter(p => (Number(p.stock) || 0) > 3 && p.images && p.images[0] && p.niche === niche);
@@ -4095,21 +4116,17 @@
       return chosen ? chosen.images[0] : '';
     }
 
-    function handleHeroCardError(imgEl) {
-      if (tryNextImageExt(imgEl)) return;
-      if (!imgEl.dataset.localTried && imgEl.dataset.fallbackLocal) {
-        imgEl.dataset.localTried = '1';
-        imgEl.dataset.extIdx = '0';
-        imgEl.dataset.base = imgEl.dataset.fallbackLocal;
-        imgEl.src = `${imgEl.dataset.fallbackLocal}.${HERO_EXTS[0]}`;
-        return;
-      }
-      imgEl.onerror = null;
-      imgEl.dataset.needsCatalogFallback = '1';
-      const sapoImg = imgEl.dataset.fallbackNiche
-        ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
-        : '';
-      imgEl.src = sapoImg || imgEl.dataset.fallback || 'https://placehold.co/800x840/EBF7F7/162222?text=HAVANA';
+    function sweepFailedHeroImages() {
+      document.querySelectorAll('.hero-bg-blur').forEach(imgEl => {
+        if (imgEl.complete && imgEl.naturalWidth === 0 && imgEl.style.display !== 'none') {
+          handleHeroBgError(imgEl);
+        }
+      });
+      document.querySelectorAll('.hero-card img').forEach(imgEl => {
+        if (imgEl.complete && imgEl.naturalWidth === 0 && !imgEl.dataset.fallbackDone) {
+          handleHeroCardError(imgEl);
+        }
+      });
     }
 
     function hydrateHeroFallbacksFromCatalog() {
@@ -4140,6 +4157,7 @@
       const total = getActiveHeroSlides().length;
       if (total <= 1) return;
       heroIndex = (idx + total) % total;
+      sweepFailedHeroImages();
       updateHeroSlider();
       startHeroSlider();
     }
