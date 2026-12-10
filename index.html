@@ -2716,6 +2716,92 @@
     /* [BLOCK:HERO_POLAROID_STICKER_CSS_END] */
     /* [BLOCK:HERO_FULLBLEED_CSS_END] */
 
+    /* [BLOCK:HEADER_SEARCH_CSS_START] */
+    .header-search-box {
+      display: none;
+    }
+    @media (min-width: 960px) {
+      .header-search-box {
+        display: flex;
+        flex: 1;
+        max-width: 480px;
+        margin: 0 20px;
+        position: relative;
+        align-items: center;
+      }
+      .mobile-search-btn {
+        display: none !important;
+      }
+    }
+    .header-search-ico {
+      position: absolute;
+      left: 13px;
+      font-size: 13px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .header-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 34px 0 34px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(138, 210, 209, 0.55);
+      background: #F7FBFB;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .header-search-input::placeholder {
+      color: var(--muted);
+    }
+    .header-search-input:focus {
+      border-color: var(--mint-deep);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(138, 210, 209, 0.22);
+    }
+    .header-search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .header-search-clear {
+      position: absolute;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 0;
+      background: #A1A1AA;
+      color: #FFFFFF;
+      font-size: 10px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .header-search-clear.show {
+      display: inline-flex;
+    }
+    .zalo-header-btn {
+      display: none !important;
+      text-decoration: none;
+      border-color: rgba(138, 210, 209, 0.7) !important;
+      color: var(--mint-dark) !important;
+      background: #F7FBFB !important;
+    }
+    .zalo-header-btn:hover {
+      background: var(--mint-soft) !important;
+      border-color: var(--mint-deep) !important;
+    }
+    @media (min-width: 640px) {
+      .zalo-header-btn {
+        display: inline-flex !important;
+      }
+    }
+    /* [BLOCK:HEADER_SEARCH_CSS_END] */
+
+
   </style>
   <script>
     /* [BLOCK:EARLY_HERO_IMG_LOADER_START] */
@@ -2793,7 +2879,7 @@
   <!-- [BLOCK:HEADER_START] -->
   <header class="site-header">
     <div class="container header-inner">
-            <a class="brand-logo-wrap" href="#top" onclick="selectNiche('all'); return false;">
+      <a class="brand-logo-wrap" href="#top" onclick="selectNiche('all'); return false;">
         <span class="brand-logo-badge">
           <img src="images/logo-havana.jpg" alt="HAVANA" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
           <span style="display:none;width:100%;height:100%;"><svg viewBox="0 0 100 100" width="38" height="38" xmlns="http://www.w3.org/2000/svg" aria-label="Havana Logo">
@@ -2809,12 +2895,24 @@
         <span class="brand-text">HAVANA</span>
       </a>
 
-      <nav class="desktop-nav" id="desktopNav"></nav>
+      <div class="header-search-box" role="search">
+        <span class="header-search-ico" aria-hidden="true">🔍</span>
+        <input
+          id="headerSearchInput"
+          class="header-search-input"
+          type="search"
+          placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..."
+          oninput="handleSearch(this.value, 'header')"
+          onkeydown="if(event.key==='Enter'){ const a=document.getElementById('catalogAnchor'); if(a) a.scrollIntoView({behavior:'smooth',block:'start'}); }"
+        />
+        <button id="headerSearchClear" class="header-search-clear" type="button" onclick="clearSearch('header')" aria-label="Xóa tìm kiếm">✕</button>
+      </div>
 
       <div class="header-actions">
-        <button class="icon-btn" onclick="toggleSearch()" aria-label="Tìm kiếm">🔍 Tìm</button>
+        <button class="icon-btn mobile-search-btn" onclick="toggleSearch()" aria-label="Tìm kiếm">🔍 Tìm</button>
+        <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener">💬 Zalo CSKH</a>
         <button class="icon-btn cart-trigger" onclick="openCartSheet()">
-          Giỏ <span class="cart-badge-mint num" id="headerCartCount">0</span>
+          🛍️ Giỏ hàng <span class="cart-badge-mint num" id="headerCartCount">0</span>
         </button>
       </div>
     </div>
@@ -3513,9 +3611,11 @@
     /* [BLOCK:NAV_JS_START] */
     function renderNavs() {
       const desktop = document.getElementById('desktopNav');
-      desktop.innerHTML = NICHES.slice(1).map(n => `
-        <button class="${activeNiche === n.id ? 'active' : ''}" onclick="jumpToNiche('${n.id}')">${n.label}</button>
-      `).join('');
+      if (desktop) {
+        desktop.innerHTML = NICHES.slice(1).map(n => `
+          <button class="${activeNiche === n.id ? 'active' : ''}" onclick="jumpToNiche('${n.id}')">${n.label}</button>
+        `).join('');
+      }
 
       const tabs = document.getElementById('nicheTabs');
       tabs.innerHTML = NICHES.map(n => `
@@ -3572,17 +3672,27 @@
         setTimeout(() => document.getElementById('searchInput').focus(), 150);
       }
     }
-    function handleSearch(val) {
+    function handleSearch(val, source) {
       currentPage = 1;
-      searchQuery = val.trim().toLowerCase();
-      document.getElementById('searchClear').classList.toggle('show', !!searchQuery);
+      searchQuery = String(val || '').trim().toLowerCase();
+      const mobInp = document.getElementById('searchInput');
+      const headInp = document.getElementById('headerSearchInput');
+      if (source !== 'mobile' && mobInp && mobInp.value !== val) mobInp.value = val;
+      if (source !== 'header' && headInp && headInp.value !== val) headInp.value = val;
+      const mobClr = document.getElementById('searchClear');
+      const headClr = document.getElementById('headerSearchClear');
+      if (mobClr) mobClr.classList.toggle('show', !!searchQuery);
+      if (headClr) headClr.classList.toggle('show', !!searchQuery);
       renderProducts();
     }
-    function clearSearch() {
-      const inp = document.getElementById('searchInput');
-      inp.value = '';
-      handleSearch('');
-      inp.focus();
+    function clearSearch(source) {
+      const mobInp = document.getElementById('searchInput');
+      const headInp = document.getElementById('headerSearchInput');
+      if (mobInp) mobInp.value = '';
+      if (headInp) headInp.value = '';
+      handleSearch('', source);
+      if (source === 'header' && headInp) headInp.focus();
+      else if (mobInp) mobInp.focus();
     }
     function handleSort(val) {
       currentPage = 1;
