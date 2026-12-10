@@ -3458,6 +3458,202 @@
     }
     /* [BLOCK:INFO_TABBED_MODAL_CSS_END] */
 
+    /* [BLOCK:MOBILE_UX_COMBO_CSS_START] */
+    /* Crisp SVG icon styling for Trust Bar on all screens */
+    .trust-ico {
+      background: rgba(138, 210, 209, 0.25) !important;
+      color: #17322D !important;
+      box-shadow: none !important;
+      border-radius: 50% !important;
+    }
+    .trust-title-short,
+    .zalo-txt-short,
+    .cart-txt-short {
+      display: none;
+    }
+
+    @media (max-width: 959px) {
+      /* 1. Compact 2-row Mobile Header with Always-Visible Search Bar (Mẫu 2) */
+      .header-inner {
+        height: auto !important;
+        flex-wrap: wrap;
+        padding: 8px 0 9px;
+        gap: 8px;
+      }
+      .brand-logo-wrap {
+        order: 1;
+        gap: 7px;
+      }
+      .header-actions {
+        order: 2;
+        gap: 6px;
+      }
+      .mobile-search-btn {
+        display: none !important;
+      }
+      .zalo-header-btn {
+        display: inline-flex !important;
+        padding: 0 9px !important;
+        height: 32px !important;
+        font-size: 11.5px !important;
+      }
+      .zalo-txt-full,
+      .cart-txt-full {
+        display: none;
+      }
+      .zalo-txt-short,
+      .cart-txt-short {
+        display: inline;
+      }
+      .header-search-box {
+        display: flex !important;
+        order: 3;
+        flex: 1 0 100%;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+      .header-search-input {
+        height: 38px;
+        font-size: 16px !important; /* Prevents iOS auto-zoom */
+        padding: 0 34px 0 36px;
+        background: #F4FAFA;
+      }
+      .header-search-ico {
+        left: 13px;
+        font-size: 14px;
+      }
+
+      /* 2. Mobile Filter Bar: Natural flow + Pill Category Tabs (Mẫu 1) */
+      .filter-sticky {
+        position: static !important;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 104px;
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+        padding: 8px 0 4px;
+      }
+      .niche-strip {
+        gap: 6px !important;
+        padding: 2px 0 6px;
+      }
+      .niche-tab {
+        padding: 6px 13px !important;
+        border-radius: 999px !important;
+        border: 1px solid var(--line) !important;
+        background: #FFFFFF !important;
+        color: var(--ink-soft) !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        text-transform: none !important;
+        letter-spacing: 0.01em !important;
+      }
+      .niche-tab.active {
+        background: var(--mint) !important;
+        border-color: var(--mint) !important;
+        color: var(--ink) !important;
+        font-weight: 800 !important;
+      }
+      .toolbar-row {
+        padding: 4px 0 6px !important;
+      }
+      .quick-filter-row {
+        padding: 0 0 8px !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      /* 3. Compact Centered Hero on Mobile (Mẫu 1) */
+      .hero-slide .hero-grid {
+        padding: 14px 0 32px !important;
+        gap: 10px !important;
+        text-align: center;
+      }
+      .hero-desc {
+        margin: 0 auto 10px !important;
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+        max-width: 340px;
+      }
+      .hero-cta-row {
+        justify-content: center;
+        gap: 7px;
+      }
+      .hero-visual-strip.style-polaroid {
+        gap: 10px !important;
+        padding: 10px 4px 10px !important;
+        max-width: 340px !important;
+        margin: 0 auto !important;
+      }
+      .hero-visual-strip.style-polaroid .hero-card {
+        padding: 6px 6px 26px !important;
+      }
+      .hero-visual-strip.style-polaroid .hero-card img {
+        aspect-ratio: 4 / 4.15;
+      }
+      .hero-visual-strip.style-polaroid .hero-card-label {
+        font-size: 10.5px !important;
+        bottom: 6px;
+      }
+
+      /* 4. Single-Row 4-Column Trust Bar on Mobile — 100% Readable, Zero Ellipsis (Mẫu 1) */
+      .trust-bar {
+        padding: 8px 0 !important;
+        background: #FFFFFF;
+      }
+      .trust-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+      .trust-item {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 4px !important;
+        gap: 5px !important;
+        background: #FFFFFF !important;
+        border: 1px solid rgba(138, 210, 209, 0.45) !important;
+        border-radius: 11px !important;
+        box-shadow: 0 2px 8px rgba(22, 34, 34, 0.04);
+      }
+      .trust-ico {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .trust-txt {
+        width: 100%;
+      }
+      .trust-title-full,
+      .trust-sub {
+        display: none !important;
+      }
+      .trust-title-short {
+        display: block !important;
+      }
+      .trust-title {
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+
+      /* Compact Catalog Section on Mobile */
+      .catalog-section {
+        padding: 12px 0 40px !important;
+      }
+      .section-head-editorial {
+        margin-bottom: 10px !important;
+        padding-bottom: 8px !important;
+      }
+      .section-title {
+        font-size: 15px !important;
+      }
+    }
+    /* [BLOCK:MOBILE_UX_COMBO_CSS_END] */
+
+
 
 
 
@@ -3569,9 +3765,9 @@
 
       <div class="header-actions">
         <button class="icon-btn mobile-search-btn" onclick="toggleSearch()" aria-label="Tìm kiếm">🔍 Tìm</button>
-        <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="-0.3">Zalo</text></svg><span>Zalo CSKH</span></a>
+        <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="-0.3">Zalo</text></svg><span class="zalo-txt-full">Zalo CSKH</span><span class="zalo-txt-short">CSKH</span></a>
         <button class="icon-btn cart-trigger" onclick="openCartSheet()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Giỏ hàng</span> <span class="cart-badge-mint num" id="headerCartCount">0</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-txt-full">Giỏ hàng</span><span class="cart-txt-short">Giỏ</span> <span class="cart-badge-mint num" id="headerCartCount">0</span>
         </button>
       </div>
     </div>
@@ -3612,6 +3808,8 @@
                 src="images/ao-dai-1.jpg"
                 data-base="images/ao-dai-1"
                 data-fallback-local="images/hero-1"
+                data-fallback-niche="ao-dai"
+                data-fallback-idx="0"
                 data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE"
                 alt="Áo Dài Thiết Kế Havana"
                 onerror="handleHeroCardError(this)"
@@ -3624,6 +3822,8 @@
                 src="images/ao-dai-2.jpg"
                 data-base="images/ao-dai-2"
                 data-fallback-local="images/hero-2"
+                data-fallback-niche="ao-dai"
+                data-fallback-idx="1"
                 data-fallback="https://placehold.co/800x840/E6F6F6/162222?text=AO+DAI+CACH+TAN"
                 alt="Áo Dài Cách Tân Havana"
                 onerror="handleHeroCardError(this)"
@@ -3761,30 +3961,50 @@
     <div class="container">
       <div class="trust-grid">
         <div class="trust-item" onclick="openInfoModal('policy')">
-          <span class="trust-ico">🔄</span>
+          <span class="trust-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </span>
           <div class="trust-txt">
-            <div class="trust-title">Đổi size trong 7 ngày</div>
+            <div class="trust-title">
+              <span class="trust-title-full">Đổi size trong 7 ngày</span>
+              <span class="trust-title-short">Đổi size 7 ngày</span>
+            </div>
             <div class="trust-sub">Xem chính sách đổi trả ›</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
-          <span class="trust-ico">🚚</span>
+          <span class="trust-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          </span>
           <div class="trust-txt">
-            <div class="trust-title">Freeship đơn từ 299K</div>
+            <div class="trust-title">
+              <span class="trust-title-full">Freeship đơn từ 299K</span>
+              <span class="trust-title-short">Freeship 299K</span>
+            </div>
             <div class="trust-sub">Kiểm hàng trước khi nhận</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('size')">
-          <span class="trust-ico">📏</span>
+          <span class="trust-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+          </span>
           <div class="trust-txt">
-            <div class="trust-title">Hướng dẫn chọn Size</div>
+            <div class="trust-title">
+              <span class="trust-title-full">Hướng dẫn chọn Size</span>
+              <span class="trust-title-short">Bảng Size</span>
+            </div>
             <div class="trust-sub">Áo dài, Quần áo & Giày</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('stores')">
-          <span class="trust-ico">📍</span>
+          <span class="trust-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
           <div class="trust-txt">
-            <div class="trust-title">Hệ thống Havana Đà Nẵng</div>
+            <div class="trust-title">
+              <span class="trust-title-full">Hệ thống Havana Đà Nẵng</span>
+              <span class="trust-title-short">Cửa hàng ĐN</span>
+            </div>
             <div class="trust-sub">Xem địa chỉ & giờ mở cửa ›</div>
           </div>
         </div>
