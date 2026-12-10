@@ -2476,87 +2476,166 @@
   <!-- [BLOCK:HERO_START] -->
   <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
-      <!-- Slide 1 -->
-      <div class="hero-slide s1">
-        <img class="hero-bg-blur" src="images/banner-1.jpg" data-base="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+      <!-- Slide 1: ÁO DÀI (Thư mục images/ao-dai/) -->
+      <div class="hero-slide s1" data-slide-niche="ao-dai">
+        <img
+          class="hero-bg-blur"
+          src="images/ao-dai/banner.jpg"
+          data-base="images/ao-dai/banner"
+          data-fallback-bg="images/banner-1"
+          alt=""
+          aria-hidden="true"
+          onerror="handleHeroBgError(this)"
+        />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">✦ BỘ SƯU TẬP MỚI • PHONG CÁCH 18–24T</span>
-            <h1 class="hero-title">TƯƠI TRẺ.<br/>CHUẨN GU NÀNG HAVANA.</h1>
+            <span class="hero-eyebrow">✦ BỘ SƯU TẬP ÁO DÀI • 2026</span>
+            <h1 class="hero-title">ÁO DÀI THIẾT KẾ.<br/>DỊU DÀNG CHUẨN GU HAVANA.</h1>
             <p class="hero-desc">
-              Thời trang nữ trẻ trung & Áo dài thiết kế nhẹ nhàng, tôn dáng. Tự tin xuống phố, đi học, đi cà phê hay chụp ảnh cuối tuần.
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="jumpToNiche('hang-moi')">Khám phá hàng mới</button>
-              <button class="btn-editorial mint" onclick="jumpToNiche('ao-dai')">BST Áo Dài 2026</button>
-            </div>
-          </div>
-          <div class="hero-visual-strip">
-            <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="images/hero-1.jpg" data-base="images/hero-1" data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=BST+AO+DAI+2026" alt="BST Áo Dài Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Áo Dài ↗</span>
-            </div>
-            <div class="hero-card" onclick="jumpToNiche('ao')">
-              <img src="images/hero-2.jpg" data-base="images/hero-2" data-fallback="https://placehold.co/800x840/E6F6F6/162222?text=AO+MAC+HANG+NGAY" alt="Áo Nữ Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Áo Mặc Hằng Ngày ↗</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="hero-slide s2">
-        <img class="hero-bg-blur" src="images/banner-2.jpg" data-base="images/banner-2" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
-        <div class="hero-bg-scrim"></div>
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-eyebrow">✦ DÒNG ÁO DÀI ĐẶC TRƯNG • 2026</span>
-            <h2 class="hero-title">LỤA TENCEL &<br/>ORGANZA HOA NHÍ.</h2>
-            <p class="hero-desc">
-              Phom dáng trẻ trung, mềm rũ thoáng mát, tôn dáng chuẩn chỉnh cho các buổi chụp ảnh kỷ yếu, dạo phố và lễ Tết.
+              Lụa Tencel & Organza mềm rũ thoáng mát, phom dáng trẻ trung tôn dáng cho các buổi chụp ảnh kỷ yếu, dạo phố và lễ Tết.
             </p>
             <div class="hero-cta-row">
               <button class="btn-editorial" onclick="jumpToNiche('ao-dai')">Xem BST Áo Dài</button>
-              <button class="btn-editorial mint" onclick="jumpToNiche('set-dam')">Set Bộ & Đầm</button>
+              <button class="btn-editorial mint" onclick="jumpToNicheSub('ao-dai', 'quan-ao-dai')">Quần Áo Dài</button>
             </div>
           </div>
           <div class="hero-visual-strip">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img src="images/hero-3.jpg" data-base="images/hero-3" data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+DAI+ORGANZA" alt="Áo Dài Organza" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Áo Dài Organza ↗</span>
+              <img
+                id="heroCardAoDai1"
+                src="images/ao-dai/1.jpg"
+                data-base="images/ao-dai/1"
+                data-fallback-local="images/hero-1"
+                data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE"
+                alt="Áo Dài Thiết Kế Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Áo Dài Thiết Kế ↗</span>
             </div>
-            <div class="hero-card" onclick="jumpToNiche('set-dam')">
-              <img src="images/hero-4.jpg" data-base="images/hero-4" data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=DAO+PHO+%26+KY+YEU" alt="Dạo Phố & Kỷ Yếu Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Dạo Phố & Kỷ Yếu ↗</span>
+            <div class="hero-card" onclick="jumpToNicheSub('ao-dai', 'quan-ao-dai')">
+              <img
+                id="heroCardAoDai2"
+                src="images/ao-dai/2.jpg"
+                data-base="images/ao-dai/2"
+                data-fallback-local="images/hero-2"
+                data-fallback="https://placehold.co/800x840/E6F6F6/162222?text=AO+DAI+DAO+PHO"
+                alt="Áo Dài Dạo Phố Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Áo Dài Dạo Phố ↗</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Slide 3 -->
-      <div class="hero-slide s3">
-        <img class="hero-bg-blur" src="images/banner-3.jpg" data-base="images/banner-3" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+      <!-- Slide 2: ÁO KIỂU (Thư mục images/ao-kieu/) -->
+      <div class="hero-slide s2" data-slide-niche="ao">
+        <img
+          class="hero-bg-blur"
+          src="images/ao-kieu/banner.jpg"
+          data-base="images/ao-kieu/banner"
+          data-fallback-bg="images/banner-1"
+          alt=""
+          aria-hidden="true"
+          onerror="handleHeroBgError(this)"
+        />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
-            <span class="hero-eyebrow">✦ ƯU ĐÃI MỖI NGÀY • GIÁ HỜI</span>
-            <h2 class="hero-title">SĂN DEAL GIÁ HỜI.<br/>MIỄN SHIP TỪ 299K.</h2>
+            <span class="hero-eyebrow">✦ ÁO KIỂU & MẶC HẰNG NGÀY • 18–24T</span>
+            <h2 class="hero-title">ÁO KIỂU XINH.<br/>PHỐI ĐỒ CHUẨN GU NÀNG.</h2>
             <p class="hero-desc">
-              Áo thun, chân váy xếp ly và giày dép nữ ưu đãi trực tiếp theo tồn kho thật tại hệ thống cửa hàng Havana Đà Nẵng.
+              Áo kiểu cổ vuông, phối ren tay bồng cùng áo thun & cardigan trẻ trung — dễ phối chân váy, quần jean đi học hay cà phê.
             </p>
             <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="jumpToNiche('goc-sale')">Vào Góc Sale Ngay</button>
+              <button class="btn-editorial" onclick="jumpToNicheSub('ao', 'ao-kieu')">Xem Áo Kiểu Ngay</button>
+              <button class="btn-editorial mint" onclick="jumpToNiche('ao')">Tất Cả Dòng Áo</button>
             </div>
           </div>
           <div class="hero-visual-strip">
-            <div class="hero-card" onclick="jumpToNiche('goc-sale')">
-              <img src="images/hero-5.jpg" data-base="images/hero-5" data-fallback="https://placehold.co/800x840/E6F6F6/162222?text=GIAM+SAU" alt="Ưu Đãi Giảm Giá" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Giảm Sâu ↗</span>
+            <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-kieu')">
+              <img
+                id="heroCardAoKieu1"
+                src="images/ao-kieu/1.jpg"
+                data-base="images/ao-kieu/1"
+                data-fallback-niche="ao"
+                data-fallback-idx="0"
+                data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+KIEU+NU+TINH"
+                alt="Áo Kiểu Nữ Tính Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Áo Kiểu Nữ Tính ↗</span>
             </div>
-            <div class="hero-card" onclick="jumpToNiche('phu-kien')">
-              <img src="images/hero-6.jpg" data-base="images/hero-6" data-fallback="https://placehold.co/800x840/F9E6E8/162222?text=PHU+KIEN" alt="Giày Dép & Phụ Kiện" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Phụ Kiện ↗</span>
+            <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-thun')">
+              <img
+                id="heroCardAoKieu2"
+                src="images/ao-kieu/2.jpg"
+                data-base="images/ao-kieu/2"
+                data-fallback-niche="ao"
+                data-fallback-idx="1"
+                data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=AO+THUN+%26+LEN"
+                alt="Áo Thun & Len Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Áo Thun & Len ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: PHỤ KIỆN (Thư mục images/phu-kien/) -->
+      <div class="hero-slide s3" data-slide-niche="phu-kien">
+        <img
+          class="hero-bg-blur"
+          src="images/phu-kien/banner.jpg"
+          data-base="images/phu-kien/banner"
+          data-fallback-bg="images/banner-3"
+          alt=""
+          aria-hidden="true"
+          onerror="handleHeroBgError(this)"
+        />
+        <div class="hero-bg-scrim"></div>
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">✦ PHỤ KIỆN HOÀN THIỆN OUTFIT • HAVANA</span>
+            <h2 class="hero-title">TÚI XÁCH & GIÀY DÉP.<br/>ĐIỂM NHẤN PHONG CÁCH.</h2>
+            <p class="hero-desc">
+              Giày búp bê Mary Jane, dép sục da lộn và túi xách đeo vai siêu xinh, sẵn hàng đủ size 35–39 tại hệ thống Havana Đà Nẵng.
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-editorial" onclick="jumpToNiche('phu-kien')">Khám Phá Phụ Kiện</button>
+              <button class="btn-editorial mint" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">Túi Xách Xinh</button>
+            </div>
+          </div>
+          <div class="hero-visual-strip">
+            <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">
+              <img
+                id="heroCardPhuKien1"
+                src="images/phu-kien/1.jpg"
+                data-base="images/phu-kien/1"
+                data-fallback-niche="phu-kien"
+                data-fallback-sub="tui-xach"
+                data-fallback-idx="0"
+                data-fallback="https://placehold.co/800x840/E6F6F6/162222?text=TUI+XACH+HAVANA"
+                alt="Túi Xách Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Túi Xách Xinh ↗</span>
+            </div>
+            <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">
+              <img
+                id="heroCardPhuKien2"
+                src="images/phu-kien/2.jpg"
+                data-base="images/phu-kien/2"
+                data-fallback-niche="phu-kien"
+                data-fallback-sub="giay-dep"
+                data-fallback-idx="0"
+                data-fallback="https://placehold.co/800x840/F9E6E8/162222?text=GIAY+DEP+NU"
+                alt="Giày Dép Nữ Havana"
+                onerror="handleHeroCardError(this)"
+              />
+              <span class="hero-card-label">Giày Dép Nữ ↗</span>
             </div>
           </div>
         </div>
@@ -2566,9 +2645,9 @@
     <button class="hero-nav-btn hero-prev" id="heroPrevBtn" onclick="moveHeroSlide(-1)" aria-label="Slide trước">‹</button>
     <button class="hero-nav-btn hero-next" id="heroNextBtn" onclick="moveHeroSlide(1)" aria-label="Slide tiếp">›</button>
     <div class="hero-dots" id="heroDots">
-      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Trang 1"></button>
-      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Trang 2"></button>
-      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Trang 3"></button>
+      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Áo Dài" title="Áo Dài"></button>
+      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Áo Kiểu" title="Áo Kiểu"></button>
+      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Phụ Kiện" title="Phụ Kiện"></button>
     </div>
   </section>
   <!-- [BLOCK:HERO_END] -->
@@ -3120,6 +3199,11 @@
     }
     function jumpToNiche(id) {
       selectNiche(id);
+      document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function jumpToNicheSub(nicheId, subId) {
+      selectNiche(nicheId);
+      if (subId) selectSub(subId);
       document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function selectSub(id) {
@@ -3718,10 +3802,40 @@
       imgEl.style.display = 'none';
     }
 
+    function pickCatalogSampleImage(niche, sub, idx) {
+      const prods = (catalog && catalog.products) || [];
+      let list = prods.filter(p => (Number(p.stock) || 0) > 3 && p.images && p.images[0] && p.niche === niche);
+      if (sub) {
+        const subList = list.filter(p => p.sub_niche === sub);
+        if (subList.length) list = subList;
+      }
+      const chosen = list[idx || 0] || list[0];
+      return chosen ? chosen.images[0] : '';
+    }
+
     function handleHeroCardError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
+      if (!imgEl.dataset.localTried && imgEl.dataset.fallbackLocal) {
+        imgEl.dataset.localTried = '1';
+        imgEl.dataset.extIdx = '0';
+        imgEl.dataset.base = imgEl.dataset.fallbackLocal;
+        imgEl.src = `${imgEl.dataset.fallbackLocal}.${HERO_EXTS[0]}`;
+        return;
+      }
       imgEl.onerror = null;
-      imgEl.src = imgEl.dataset.fallback || 'https://placehold.co/800x840/EBF7F7/162222?text=HAVANA';
+      imgEl.dataset.needsCatalogFallback = '1';
+      const sapoImg = imgEl.dataset.fallbackNiche
+        ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
+        : '';
+      imgEl.src = sapoImg || imgEl.dataset.fallback || 'https://placehold.co/800x840/EBF7F7/162222?text=HAVANA';
+    }
+
+    function hydrateHeroFallbacksFromCatalog() {
+      document.querySelectorAll('.hero-card img[data-needs-catalog-fallback="1"]').forEach(imgEl => {
+        if (!imgEl.dataset.fallbackNiche) return;
+        const sapoImg = pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0));
+        if (sapoImg) imgEl.src = sapoImg;
+      });
     }
 
     function getActiveHeroSlides() {
@@ -3956,6 +4070,7 @@
       }
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
       renderNavs();
+      hydrateHeroFallbacksFromCatalog();
       renderFlashSaleStrip();
       renderProducts();
       updateCartUI();
