@@ -3296,6 +3296,169 @@
     }
     /* [BLOCK:SPLIT_DETAIL_MODAL_CSS_END] */
 
+    /* [BLOCK:INFO_TABBED_MODAL_CSS_START] */
+    .backdrop.info-backdrop {
+      background: rgba(18, 28, 26, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 768px) {
+      .backdrop.info-backdrop {
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+    }
+    .info-modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      background: #FAF9F5;
+      border-radius: 24px 24px 0 0;
+      padding: 22px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.30);
+      overscroll-behavior: contain;
+      position: relative;
+    }
+    @media (min-width: 768px) {
+      .info-modal-card {
+        border-radius: 24px;
+        padding: 26px 28px 26px;
+        max-height: 86dvh;
+      }
+    }
+    .im-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .im-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #162222;
+      letter-spacing: -0.02em;
+    }
+    .im-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #6B7F7F;
+      line-height: 1.45;
+    }
+    .im-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #E5E3DC;
+      background: #FFFFFF;
+      color: #162222;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+    .im-close:hover {
+      background: #EDF8F8;
+      border-color: var(--mint);
+    }
+    .im-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #EFECE4;
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .im-tab {
+      border: 0;
+      background: transparent;
+      color: #3D5252;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .im-tab:hover:not(.active) {
+      color: #162222;
+    }
+    .im-tab.active {
+      background: #17322D;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(23, 50, 45, 0.2);
+    }
+    .im-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .im-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .im-ico-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(138, 210, 209, 0.35);
+      color: #17322D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .im-row-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .im-row-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #162222;
+      margin-bottom: 2px;
+    }
+    .im-row-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #526666;
+    }
+    .im-btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: #17322D;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .im-btn-primary:hover {
+      background: #0F2420;
+    }
+    /* [BLOCK:INFO_TABBED_MODAL_CSS_END] */
+
+
 
 
   </style>
@@ -3796,11 +3959,8 @@
   <!-- [BLOCK:CART_DRAWER_END] -->
 
     <!-- [BLOCK:INFO_MODAL_START] -->
-  <div class="backdrop" id="infoBackdrop" onclick="if(event.target===this) closeInfoModal()">
-    <div class="sheet">
-      <div class="sheet-handle"></div>
-      <div class="sheet-scroll" id="infoContent"></div>
-    </div>
+  <div class="backdrop info-backdrop" id="infoBackdrop" onclick="if(event.target===this) closeInfoModal()">
+    <div class="info-modal-card" id="infoContent"></div>
   </div>
   <!-- [BLOCK:INFO_MODAL_END] -->
 
@@ -5019,25 +5179,80 @@
     function openInfoModal(type, nicheHint) {
       const box = document.getElementById('infoContent');
       if (!box) return;
-      if (type === 'policy') {
-        box.innerHTML = `
-          <h2 style="margin:4px 0 8px;font-size:18px;">Chính Sách Đổi Trả & Giao Hàng</h2>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.</p>
-          <ul class="policy-list">
-            <li><strong>Đổi size / đổi mẫu trong 7 ngày:</strong> Hỗ trợ đổi trực tiếp tại cửa hàng Đà Nẵng hoặc gửi chuyển phát nhanh (sản phẩm còn nguyên tem mác, chưa qua giặt ủi).</li>
-            <li><strong>Miễn phí vận chuyển (Freeship):</strong> Áp dụng cho mọi đơn hàng từ <strong>299.000đ</strong> trên toàn quốc.</li>
-            <li><strong>Kiểm tra hàng trước khi thanh toán:</strong> Khách được kiểm tra đúng mẫu, đúng màu, đúng size trước khi nhận.</li>
-            <li><strong>Hỗ trợ nhanh qua Zalo:</strong> 0563 229 549 (08:30 – 21:30 hằng ngày).</li>
-          </ul>
-          <button class="btn-primary" onclick="closeInfoModal()">Đã hiểu</button>
+      const activeTab = (type === 'size' || type === 'stores') ? type : 'policy';
+
+      const headerMeta = {
+        policy: {
+          title: 'Chính Sách Đổi Trả & Giao Hàng',
+          sub: 'Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.'
+        },
+        size: {
+          title: 'Hướng Dẫn Chọn Size Chuẩn Havana',
+          sub: 'Thông số tham khảo cho nữ 18–24 tuổi (phân vân giữa 2 size hãy chọn nhỉnh hơn 1 size).'
+        },
+        stores: {
+          title: 'Hệ Thống Cửa Hàng Havana',
+          sub: 'Giờ mở cửa: 08:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ Nhật).'
+        }
+      }[activeTab];
+
+      const tabsHtml = `
+        <div class="im-tabs" role="tablist">
+          <button type="button" class="im-tab ${activeTab === 'policy' ? 'active' : ''}" onclick="openInfoModal('policy')">Chính sách</button>
+          <button type="button" class="im-tab ${activeTab === 'size' ? 'active' : ''}" onclick="openInfoModal('size', '${nicheHint || ''}')">Bảng size</button>
+          <button type="button" class="im-tab ${activeTab === 'stores' ? 'active' : ''}" onclick="openInfoModal('stores')">Cửa hàng</button>
+        </div>
+      `;
+
+      let bodyHtml = '';
+      let footerBtn = `<button type="button" class="im-btn-primary" onclick="closeInfoModal()">Đã hiểu</button>`;
+
+      if (activeTab === 'policy') {
+        bodyHtml = `
+          <div class="im-rows">
+            <div class="im-row">
+              <span class="im-ico-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <div class="im-row-body">
+                <div class="im-row-title">Đổi size trong 7 ngày</div>
+                <div class="im-row-desc">Hỗ trợ đổi trực tiếp tại cửa hàng Đà Nẵng hoặc gửi chuyển phát nhanh (sản phẩm còn nguyên tem mác, chưa qua giặt ủi).</div>
+              </div>
+            </div>
+            <div class="im-row">
+              <span class="im-ico-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+              </span>
+              <div class="im-row-body">
+                <div class="im-row-title">Freeship đơn từ 299K</div>
+                <div class="im-row-desc">Miễn phí vận chuyển (Freeship) áp dụng cho mọi đơn hàng từ 299.000đ trên toàn quốc.</div>
+              </div>
+            </div>
+            <div class="im-row">
+              <span class="im-ico-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </span>
+              <div class="im-row-body">
+                <div class="im-row-title">Kiểm hàng trước khi nhận</div>
+                <div class="im-row-desc">Khách được kiểm tra đúng mẫu, đúng màu, đúng size trước khi thanh toán.</div>
+              </div>
+            </div>
+            <div class="im-row">
+              <span class="im-ico-box" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div class="im-row-body">
+                <div class="im-row-title num">Zalo CSKH: 0563 229 549</div>
+                <div class="im-row-desc">Hỗ trợ nhanh qua Zalo (08:30 – 21:30 hằng ngày), tư vấn chọn size chu đáo và tận tâm.</div>
+              </div>
+            </div>
+          </div>
         `;
-      } else if (type === 'size') {
+      } else if (activeTab === 'size') {
         const isShoes = nicheHint === 'phu-kien';
-        box.innerHTML = `
-          <h2 style="margin:4px 0 8px;font-size:18px;">Hướng Dẫn Chọn Size Chuẩn Havana</h2>
-          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">Thông số tham khảo cho nữ 18–24 tuổi (nếu phân vân giữa 2 size, hãy chọn nhỉnh hơn 1 size hoặc nhắn Zalo để shop tư vấn).</p>
+        bodyHtml = `
           ${!isShoes ? `
-            <div class="opt-label">Áo Dài • Áo • Đầm • Set Bộ</div>
+            <div class="opt-label" style="margin-top:0;">Áo Dài • Áo • Đầm • Set Bộ</div>
             <table class="info-table num">
               <thead><tr><th>Size</th><th>Chiều cao</th><th>Cân nặng</th><th>Vòng eo</th></tr></thead>
               <tbody>
@@ -5049,22 +5264,19 @@
             </table>
           ` : ''}
           <div class="opt-label">Bảng Quy Đổi Size Giày Dép Nữ</div>
-          <table class="info-table num">
+          <table class="info-table num" style="margin-bottom:18px;">
             <thead><tr><th>Size VN</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th></tr></thead>
             <tbody>
               <tr><td><strong>Dài chân (cm)</strong></td><td>22.5</td><td>23.0</td><td>23.5</td><td>24.0</td><td>24.5</td></tr>
             </tbody>
           </table>
-          <button class="btn-primary" onclick="closeInfoModal()">Đóng bảng size</button>
         `;
       } else {
         const locs = Array.isArray(catalog.locations) && catalog.locations.length
           ? catalog.locations
           : [{ name: 'Kho Tổng & Cửa hàng Havana (93–95 Hồ Phi Tích, Hòa Xuân, Đà Nẵng)' }];
-        box.innerHTML = `
-          <h2 style="margin:4px 0 8px;font-size:18px;">Hệ Thống Cửa Hàng Havana</h2>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Giờ mở cửa: <strong>08:30 – 21:30</strong> (Thứ 2 – Chủ Nhật)</p>
-          <div class="branch-stock-list">
+        bodyHtml = `
+          <div class="branch-stock-list" style="margin-bottom:14px;">
             ${locs.map(l => `
               <div class="branch-stock-row">
                 <span class="branch-name">📍 ${l.name}</span>
@@ -5072,13 +5284,27 @@
               </div>
             `).join('')}
           </div>
-          <div style="margin-top:12px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;">
-            Địa chỉ trung tâm: <strong>93–95 Hồ Phi Tích, Hòa Xuân, Cẩm Lệ, Đà Nẵng</strong><br/>
-            Hotline / Zalo tư vấn: <strong>0563 229 549</strong>
+          <div class="dm-callout" style="margin-bottom:18px;">
+            <strong>Địa chỉ trung tâm:</strong> 93–95 Hồ Phi Tích, Hòa Xuân, Cẩm Lệ, Đà Nẵng<br/>
+            <strong>Hotline / Zalo tư vấn:</strong> <span class="num">0563 229 549</span>
           </div>
-          <button class="btn-primary" onclick="window.open('https://zalo.me/0563229549','_blank')">Nhắn Zalo Tư Vấn Ngay</button>
         `;
+        footerBtn = `<button type="button" class="im-btn-primary" onclick="window.open('https://zalo.me/0563229549','_blank')">Nhắn Zalo Tư Vấn Ngay</button>`;
       }
+
+      box.innerHTML = `
+        <div class="im-header">
+          <div>
+            <h2 class="im-title">${headerMeta.title}</h2>
+            <p class="im-sub">${headerMeta.sub}</p>
+          </div>
+          <button type="button" class="im-close" onclick="closeInfoModal()" aria-label="Đóng">✕</button>
+        </div>
+        ${tabsHtml}
+        ${bodyHtml}
+        ${footerBtn}
+      `;
+
       document.getElementById('infoBackdrop').classList.add('open');
       document.body.classList.add('modal-open');
     }
