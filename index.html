@@ -4599,6 +4599,80 @@
     }
     /* [BLOCK:EDITORIAL_JS_END] */
 
+    /* [BLOCK:LOCAL_PRODUCT_IMG_JS_START] */
+    const PRODUCT_IMG_EXTS = ['jpg', 'webp', 'png'];
+
+    function slugifyColorVN(color) {
+      if (!color) return '';
+      const s = String(color)
+        .trim()
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      if (!s || s === 'mac-dinh' || s === 'default') return '';
+      return s;
+    }
+
+    function buildProductImgCandidates(p, color, isCard) {
+      const code = String((p && p.code) || '').trim().toUpperCase();
+      const slug = slugifyColorVN(color);
+      const list = [];
+      const pushUnique = (u) => {
+        if (u && !list.includes(u)) list.push(u);
+      };
+
+      if (code) {
+        if (isCard) {
+          PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}.${ext}`));
+          if (slug) {
+            PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}_${slug}.${ext}`));
+          }
+        } else {
+          if (slug) {
+            PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}_${slug}.${ext}`));
+          }
+          PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}.${ext}`));
+        }
+      }
+
+      if (p && Array.isArray(p.images) && p.images[0]) {
+        pushUnique(p.images[0]);
+      }
+      pushUnique('https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA');
+      return list;
+    }
+
+    function handleProductImgError(imgEl) {
+      const raw = imgEl.getAttribute('data-fallbacks') || '';
+      if (!raw) {
+        imgEl.onerror = null;
+        return;
+      }
+      const parts = raw.split('|').filter(Boolean);
+      if (!parts.length) {
+        imgEl.onerror = null;
+        return;
+      }
+      const nextSrc = parts.shift();
+      imgEl.setAttribute('data-fallbacks', parts.join('|'));
+      imgEl.src = nextSrc;
+    }
+
+    function renderSmartImgTag(candidates, alt, extraAttrs) {
+      const list = Array.isArray(candidates) && candidates.length
+        ? candidates
+        : ['https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA'];
+      const first = list[0];
+      const rest = list.slice(1).join('|').replace(/"/g, '&quot;');
+      const safeAlt = String(alt || 'HAVANA').replace(/"/g, '&quot;');
+      return `<img src="${first}" data-fallbacks="${rest}" onerror="handleProductImgError(this)" alt="${safeAlt}" ${extraAttrs || ''} />`;
+    }
+    /* [BLOCK:LOCAL_PRODUCT_IMG_JS_END] */
+
     /* [BLOCK:GRID_JS_START] */
     function getFilteredProducts() {
       let list = (catalog.products || []).filter(p => {
@@ -4647,8 +4721,8 @@
       grid.innerHTML = pageItems.map(p => {
         const qty = getCartQtyForCode(p.code);
         const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
-        const img = (p.images && p.images[0]) || 'https://placehold.co/600x800/F6F7F7/71717A?text=HAVANA';
         const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
+        const cardImgHtml = renderSmartImgTag(buildProductImgCandidates(p, colors[0], true), p.name, 'loading="lazy"');
         const swatchDots = colors.slice(0, 6).map((c, i) =>
           `<span class="swatch-dot ${i === 0 ? 'first' : ''}" style="background:${mapColorToHex(c)};" title="${c}"></span>`
         ).join('') + (colors.length > 6 ? `<span class="swatch-more">+${colors.length - 6}</span>` : '');
@@ -4657,7 +4731,7 @@
         return `
           <article class="p-card" onclick="openDetailModal('${p.code}')">
             <div class="p-media">
-              <img src="${img}" alt="${p.name}" loading="lazy" />
+              ${cardImgHtml}
               <div class="p-badges">
                 ${p.video ? '<span class="badge badge-vid">▶ VIDEO</span>' : ''}
                 ${p.is_new ? '<span class="badge badge-new">MỚI</span>' : ''}
@@ -4689,12 +4763,13 @@
         
 
     /* [BLOCK:DETAIL_LIGHTBOX_JS_START] */
-    function buildDetailSlides(p) {
+    function buildDetailSlides(p, color) {
       const slides = [];
       if (p.video) slides.push({ type: 'video', src: p.video, poster: (p.images && p.images[0]) || '' });
-      (p.images || []).forEach(src => slides.push({ type: 'image', src }));
+      const primaryCandidates = buildProductImgCandidates(p, color, false);
+      slides.push({ type: 'image', candidates: primaryCandidates, src: primaryCandidates[0] });
+      (p.images || []).slice(1).forEach(src => slides.push({ type: 'image', src }));
       if (p.size_chart) slides.push({ type: 'image', src: p.size_chart });
-      if (!slides.length) slides.push({ type: 'image', src: 'https://placehold.co/600x800/F4F4F5/71717A?text=HAVANA' });
       return slides;
     }
     function getCategoryDisplayName(p) {
@@ -4723,12 +4798,15 @@
     }
     function stepSlide(delta) {
       if (!activeDetail) return;
-      const slides = buildDetailSlides(activeDetail);
+      const slides = buildDetailSlides(activeDetail, selectedColor);
       detailSlideIndex = (detailSlideIndex + delta + slides.length) % slides.length;
       renderDetailModal();
     }
     function selectVariant(color, size) {
-      if (color) selectedColor = color;
+      if (color && color !== selectedColor) {
+        selectedColor = color;
+        detailSlideIndex = 0;
+      }
       if (size) selectedSize = size;
       renderDetailModal();
     }
@@ -4765,11 +4843,13 @@
     }
     function renderDetailModal() {
       const p = activeDetail;
-      const slides = buildDetailSlides(p);
+      const slides = buildDetailSlides(p, selectedColor);
       const cur = slides[detailSlideIndex] || slides[0];
       const mediaHtml = cur.type === 'video'
         ? `<video src="${cur.src}" poster="${cur.poster}" autoplay muted loop playsinline controls></video>`
-        : `<img src="${cur.src}" alt="${p.name}" onclick="openLightbox('${cur.src}')" />`;
+        : (cur.candidates
+            ? renderSmartImgTag(cur.candidates, p.name, 'onclick="openLightbox(this.currentSrc || this.src)"')
+            : `<img src="${cur.src}" alt="${p.name}" onclick="openLightbox(this.currentSrc || this.src)" />`);
 
       const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
       const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['Freesize'];
