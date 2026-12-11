@@ -256,7 +256,7 @@
       outline: none;
       transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
-    .header-search-input::placeholder { color: var(--muted); }
+    .header-search-input::placeholder { color: rgba(107, 127, 127, 0.52); }
     .header-search-input:focus {
       border-color: var(--mint-deep);
       background: var(--surface);
@@ -2040,47 +2040,115 @@
        8. RESPONSIVE MOBILE (<= 959px & <= 767px)
        ========================================================================= */
     @media (max-width: 959px) {
-      .header-inner {
-        flex-wrap: wrap;
-        padding: 8px 0 9px;
-        gap: 8px;
+      .marquee-bar {
+        padding: 4px 0;
+        font-size: 9.5px;
       }
-      .brand-logo-wrap { order: 1; gap: 7px; }
-      .brand-logo-badge { width: 32px; height: 32px; }
-      .brand-text { font-size: 16px; }
-      .header-actions { order: 2; gap: 6px; }
-      .icon-btn { height: 32px; padding: 0 9px; }
+      .header-inner {
+        min-height: 46px;
+        flex-wrap: nowrap;
+        padding: 6px 0;
+        gap: 6px;
+      }
+      .brand-logo-wrap { gap: 6px; }
+      .brand-logo-badge { width: 28px; height: 28px; border-radius: 8px; }
+      .brand-text { font-size: 15px; letter-spacing: 0.13em; }
+      .header-actions { gap: 5px; }
+      .icon-btn { height: 30px; min-width: 30px; padding: 0 8px; font-size: 11px; gap: 4px; }
       .zalo-txt-full, .cart-txt-full { display: none; }
       .zalo-txt-short, .cart-txt-short { display: inline; }
-      .header-search-box {
-        display: flex;
-        order: 3;
-        flex: 1 0 100%;
-        max-width: 100%;
-        margin: 0;
-      }
-      .header-search-input {
-        height: 38px;
-        font-size: 16px; /* Prevents iOS auto-zoom */
-      }
+      /* An thanh search rieng trong header tren mobile -> gop chung 1 hang voi bo loc */
+      .header-search-box { display: none; }
       .section-head-editorial .view-controls { display: none; }
 
-      .mobile-cat-bar { display: flex; align-items: center; gap: 8px; width: 100%; }
+      .filter-sticky {
+        padding: 6px 0;
+      }
+      .mobile-cat-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+      }
+      .mobile-search-wrap {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 84px;
+        display: flex;
+        align-items: center;
+        transition: flex-grow 0.2s ease;
+      }
+      .mobile-search-ico {
+        position: absolute;
+        left: 10px;
+        color: rgba(107, 127, 127, 0.55);
+        pointer-events: none;
+      }
+      .mobile-search-input {
+        width: 100%;
+        height: 34px;
+        padding: 0 26px 0 30px;
+        border-radius: var(--r-pill);
+        border: 1px solid rgba(226, 236, 236, 0.85);
+        background: rgba(246, 248, 248, 0.55);
+        font-size: 16px; /* Prevents iOS auto-zoom */
+        color: var(--ink);
+        outline: none;
+        transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .mobile-search-input::placeholder {
+        color: rgba(107, 127, 127, 0.42);
+        font-size: 12.5px;
+      }
+      .mobile-search-input:focus {
+        background: var(--surface);
+        border-color: var(--mint-deep);
+        box-shadow: 0 0 0 2px rgba(138, 210, 209, 0.22);
+      }
+      .mobile-search-input::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      .mobile-search-clear {
+        position: absolute;
+        right: 6px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(107, 127, 127, 0.65);
+        color: #FFFFFF;
+        cursor: pointer;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-search-clear.show { display: inline-flex; }
+
+      /* Khi dang go tim kiem tren mobile -> thu gon nut sap xep de o nhap rong rai hon */
+      .mobile-cat-bar:has(.mobile-search-input:focus) .mcat-sort {
+        display: none;
+      }
+      .mobile-cat-bar:has(.mobile-search-input:focus) .mobile-search-wrap {
+        flex: 1.8 1 0;
+      }
+
       .mcat-trigger {
-        flex: 1;
+        flex: 0 1 auto;
+        max-width: 44%;
         min-width: 0;
-        height: 38px;
-        padding: 0 12px;
-        border-radius: var(--r-sm);
+        height: 34px;
+        padding: 0 9px;
+        border-radius: var(--r-pill);
         border: 1px solid var(--mint);
         background: var(--mint-soft);
         color: var(--ink);
-        font-size: var(--text-sm);
+        font-size: 12px;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 5px;
         cursor: pointer;
       }
       .mcat-trigger.open {
@@ -2088,25 +2156,27 @@
         border-color: var(--mint-dark);
         color: #FFFFFF;
       }
-      .mcat-trigger-left { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+      .mcat-trigger-left { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
       .mcat-trigger-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .mcat-filter-badge {
         background: var(--mint);
         color: var(--ink);
-        font-size: var(--text-2xs);
+        font-size: 10px;
         font-weight: 800;
-        padding: 1px 6px;
+        padding: 1px 5px;
         border-radius: var(--r-pill);
       }
       .mcat-chevron { transition: transform 0.2s ease; }
       .mcat-trigger.open .mcat-chevron { transform: rotate(180deg); }
       .mcat-sort {
-        height: 38px;
-        padding: 0 8px;
-        border-radius: var(--r-sm);
+        height: 34px;
+        padding: 0 6px;
+        border-radius: var(--r-pill);
         font-size: 16px; /* Prevents iOS auto-zoom */
-        font-weight: 700;
-        max-width: 118px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        background: rgba(255, 255, 255, 0.9);
+        max-width: 96px;
         flex-shrink: 0;
       }
 
@@ -2197,8 +2267,10 @@
     }
 
     @media (max-width: 767px) {
-      .hero-grid { padding: 16px 0 34px; gap: 12px; text-align: center; }
-      .hero-desc { margin: 0 auto 12px; max-width: 340px; }
+      .hero-grid { padding: 12px 0 30px; gap: 10px; text-align: center; }
+      .hero-title { font-size: 20px; margin: 7px 0 5px; }
+      .hero-desc { margin: 0 auto 10px; max-width: 330px; font-size: 12px; }
+      .btn-editorial { padding: 8px 14px; font-size: 11px; }
       .hero-cta-row { justify-content: center; }
       .hero-visual-strip.style-polaroid { gap: 10px; padding: 10px 4px; max-width: 340px; margin: 0 auto; }
       .hero-visual-strip.style-polaroid .hero-card { padding: 6px 6px 28px; }
@@ -2258,13 +2330,11 @@
       imgEl.onerror = null;
       imgEl.style.display = 'none';
     }
+    const HERO_SVG_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440"><rect width="400" height="440" fill="#ECF7F7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#3B8E8D" font-family="sans-serif" font-size="22" font-weight="700" letter-spacing="4">HAVANA</text></svg>');
     function handleHeroCardError(imgEl) {
-      if (tryNextImageExt(imgEl)) return;
       if (!imgEl.dataset.localTried && imgEl.dataset.fallbackLocal) {
         imgEl.dataset.localTried = '1';
-        imgEl.dataset.extIdx = '0';
-        imgEl.dataset.base = imgEl.dataset.fallbackLocal;
-        imgEl.src = `${imgEl.dataset.fallbackLocal}.${HERO_EXTS[0]}`;
+        imgEl.src = `${imgEl.dataset.fallbackLocal}.jpg`;
         return;
       }
       imgEl.onerror = null;
@@ -2273,7 +2343,7 @@
       const sapoImg = (imgEl.dataset.fallbackNiche && typeof pickCatalogSampleImage === 'function')
         ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
         : '';
-      imgEl.src = sapoImg || imgEl.dataset.fallback || 'https://placehold.co/800x840/ECF7F7/162222?text=HAVANA';
+      imgEl.src = sapoImg || HERO_SVG_FALLBACK;
     }
   </script>
 </head>
@@ -2318,7 +2388,7 @@
           id="headerSearchInput"
           class="header-search-input"
           type="search"
-          placeholder="Tìm mã (AD, ATH, QJ, PK...) hoặc tên sản phẩm..."
+          placeholder="Tìm kiếm sản phẩm..."
           oninput="handleSearch(this.value)"
           onkeydown="if(event.key==='Enter'){ scrollToCatalog(); }"
         />
@@ -2486,21 +2556,39 @@
   <div class="filter-sticky" id="catalogAnchor">
     <div class="container">
       <div class="mobile-cat-bar">
+        <div class="mobile-search-wrap" role="search">
+          <span class="ui-ico mobile-search-ico" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input
+            id="mobileSearchInput"
+            class="mobile-search-input"
+            type="search"
+            placeholder="Tìm..."
+            aria-label="Tìm kiếm sản phẩm"
+            oninput="handleSearch(this.value)"
+            onkeydown="if(event.key==='Enter'){ this.blur(); scrollToCatalog(); }"
+          />
+          <button id="mobileSearchClear" class="mobile-search-clear" type="button" onclick="clearSearch()" aria-label="Xóa tìm kiếm">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
         <button type="button" class="mcat-trigger" id="mobileCatTrigger" onclick="toggleMobileCatDropdown()" aria-expanded="false">
           <span class="mcat-trigger-left">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span class="mcat-trigger-label" id="mobileCatLabel">Danh mục: Tất cả</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="mcat-trigger-label" id="mobileCatLabel">Tất cả</span>
             <span class="mcat-filter-badge num" id="mobileFilterBadge" style="display:none;">0</span>
           </span>
           <span class="ui-ico mcat-chevron" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </span>
         </button>
 
         <select class="sort-select mcat-sort" id="sortSelect" onchange="handleSort(this.value)" aria-label="Sắp xếp">
           <option value="default">Mặc định</option>
-          <option value="price-asc">Giá tăng</option>
-          <option value="price-desc">Giá giảm</option>
+          <option value="price-asc">Giá ↑</option>
+          <option value="price-desc">Giá ↓</option>
         </select>
       </div>
 
@@ -2975,7 +3063,7 @@
           const sObj = obj.subs.find(s => s.id === activeSub);
           if (sObj) text = `${obj.label} • ${sObj.label}`;
         }
-        lbl.textContent = `Danh mục: ${text}`;
+        lbl.textContent = text;
       }
       const badge = document.getElementById('mobileFilterBadge');
       if (badge) {
@@ -3041,17 +3129,22 @@
       currentPage = 1;
       searchQuery = String(val || '').trim().toLowerCase();
       const headInp = document.getElementById('headerSearchInput');
+      const mobInp = document.getElementById('mobileSearchInput');
       if (headInp && headInp.value !== val) headInp.value = val;
+      if (mobInp && mobInp.value !== val) mobInp.value = val;
       const headClr = document.getElementById('headerSearchClear');
+      const mobClr = document.getElementById('mobileSearchClear');
       if (headClr) headClr.classList.toggle('show', !!searchQuery);
+      if (mobClr) mobClr.classList.toggle('show', !!searchQuery);
       updateSectionTitle();
       renderProducts();
     }
     function clearSearch() {
       const headInp = document.getElementById('headerSearchInput');
+      const mobInp = document.getElementById('mobileSearchInput');
       if (headInp) headInp.value = '';
+      if (mobInp) mobInp.value = '';
       handleSearch('');
-      if (headInp) headInp.focus();
     }
     function handleSort(val) {
       currentPage = 1; sortMode = val;
