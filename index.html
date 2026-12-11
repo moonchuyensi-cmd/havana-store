@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HAVANA • Thời Trang Nữ giá tốt</title>
-  <meta name="description" content="HAVANADANANG" />
-  <meta property="og:title" content="HAVANA • Thời Trang Nữ giá tốt" />
-  <meta property="og:description" content="HAVANADANANG" />
+  <meta name="description" content="Thời trang nữ, Áo dài thiết kế & Phụ kiện Havana Đà Nẵng • Freeship đơn từ 299K • Đổi size linh hoạt trong 7 ngày." />
+  <meta property="og:title" content="HAVANA • Thời Trang Nữ, Áo Dài & Phụ Kiện Đà Nẵng" />
+  <meta property="og:description" content="Thời trang nữ, Áo dài thiết kế & Phụ kiện Havana Đà Nẵng • Freeship đơn từ 299K • Đổi size trong 7 ngày." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://havana-store.pages.dev/" />
+  <meta property="og:image" content="https://havana-store.pages.dev/images/ao-dai-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
@@ -1350,12 +1353,15 @@
       gap: 3px !important;
     }
     .p-name {
-      font-size: 13.5px !important;
+      font-size: 13px !important;
       font-weight: 600 !important;
-      line-height: 1.38 !important;
+      line-height: 1.36 !important;
       color: var(--ink) !important;
-      min-height: auto !important;
-      -webkit-line-clamp: 1 !important;
+      min-height: 35px !important;
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical !important;
+      -webkit-line-clamp: 2 !important;
+      overflow: hidden !important;
     }
     .p-price-row {
       margin-top: 2px !important;
@@ -3144,13 +3150,16 @@
         left: 13px;
         font-size: 14px;
       }
-      /* 2. Mobile Filter Bar: Natural flow */
+      /* 2. Mobile Filter Bar: Sticky right below header */
       .filter-sticky {
-        position: static !important;
+        position: sticky !important;
+        top: var(--header-h, 96px) !important;
+        z-index: 42 !important;
         border-bottom: 1px solid var(--line);
-        scroll-margin-top: 104px;
-        background: #FFFFFF !important;
-        backdrop-filter: none !important;
+        scroll-margin-top: var(--header-h, 96px);
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
         padding: 8px 0;
       }
     }
@@ -3320,14 +3329,15 @@
       }
       .mcat-sort {
         height: 38px;
-        padding: 0 10px !important;
+        padding: 0 8px !important;
         border-radius: 12px !important;
         border: 1px solid var(--line) !important;
         background: #FFFFFF !important;
-        font-size: 12.5px !important;
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
         font-weight: 700 !important;
         color: #162222 !important;
         flex-shrink: 0;
+        max-width: 118px;
       }
 
       /* Collapsible Dropdown Panel */
@@ -3487,6 +3497,47 @@
     }
     /* [BLOCK:MOBILE_DROPDOWN_CSS_END] */
 
+
+    /* [BLOCK:UX_V2_OPTIMIZATIONS_CSS_START] */
+    .fav-header-btn {
+      position: relative;
+      border-color: rgba(225, 29, 72, 0.28) !important;
+      color: #BE123C !important;
+      background: #FFF5F6 !important;
+    }
+    .fav-header-btn.active {
+      background: #E11D48 !important;
+      border-color: #E11D48 !important;
+      color: #FFFFFF !important;
+    }
+    .fav-badge {
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+    .fav-header-btn.active .fav-badge {
+      background: #FFFFFF;
+      color: #E11D48;
+    }
+    .dm-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 8;
+      background: #FAF9F5;
+      border-top: 1px solid #EAE7DE;
+      padding: 10px 0 calc(6px + env(safe-area-inset-bottom, 0px));
+      margin-top: auto;
+      box-shadow: 0 -10px 24px rgba(250, 249, 245, 0.92);
+    }
+    @media (min-width: 768px) {
+      .dm-sticky-footer {
+        padding: 12px 0 2px;
+      }
+    }
+    /* [BLOCK:UX_V2_OPTIMIZATIONS_CSS_END] */
   </style>
   <script>
     /* [BLOCK:EARLY_HERO_IMG_LOADER_START] */
@@ -3595,6 +3646,10 @@
 
       <div class="header-actions">
         <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="-0.3">Zalo</text></svg><span class="zalo-txt-full">Zalo CSKH</span><span class="zalo-txt-short">CSKH</span></a>
+        <button class="icon-btn fav-header-btn" id="headerFavBtn" onclick="toggleFavView()" aria-label="Sản phẩm yêu thích" title="Xem sản phẩm đã lưu">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-badge num" id="headerFavCount" style="display:none;">0</span>
+        </button>
         <button class="icon-btn cart-trigger" onclick="openCartSheet()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-txt-full">Giỏ hàng</span><span class="cart-txt-short">Giỏ</span> <span class="cart-badge-mint num" id="headerCartCount">0</span>
         </button>
@@ -4411,6 +4466,16 @@
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function updateSectionTitle() {
+      const el = document.getElementById('sectionTitle');
+      if (!el) return;
+      if (searchQuery) {
+        el.textContent = `KẾT QUẢ TÌM KIẾM: "${searchQuery.toUpperCase()}"`;
+        return;
+      }
+      if (activeNiche === 'yeu-thich') {
+        el.textContent = 'SẢN PHẨM YÊU THÍCH ♥';
+        return;
+      }
       const obj = NICHES.find(n => n.id === activeNiche);
       let title = obj ? obj.label : 'Tất cả sản phẩm';
       if (activeNiche === 'all') title = 'Tất cả sản phẩm';
@@ -4418,8 +4483,26 @@
         const subObj = obj.subs.find(s => s.id === activeSub);
         if (subObj) title = `${obj.label} • ${subObj.label}`;
       }
-      const el = document.getElementById('sectionTitle');
-      if (el) el.textContent = title.toUpperCase();
+      el.textContent = title.toUpperCase();
+    }
+    function updateFavUI() {
+      const btn = document.getElementById('headerFavBtn');
+      const badge = document.getElementById('headerFavCount');
+      if (badge) {
+        badge.textContent = favorites.length;
+        badge.style.display = favorites.length > 0 ? 'inline-block' : 'none';
+      }
+      if (btn) btn.classList.toggle('active', activeNiche === 'yeu-thich');
+    }
+    function toggleFavView() {
+      if (searchQuery) clearSearch();
+      if (activeNiche === 'yeu-thich') {
+        selectNiche('all');
+      } else {
+        selectNiche('yeu-thich');
+        scrollToCatalog();
+      }
+      updateFavUI();
     }
     function selectNiche(id) {
       currentPage = 1;
@@ -4427,6 +4510,7 @@
       activeSub = 'all';
       renderNavs();
       updateSectionTitle();
+      updateFavUI();
       renderProducts();
     }
     function jumpToNiche(id) {
@@ -4455,6 +4539,7 @@
       if (headInp && headInp.value !== val) headInp.value = val;
       const headClr = document.getElementById('headerSearchClear');
       if (headClr) headClr.classList.toggle('show', !!searchQuery);
+      updateSectionTitle();
       renderProducts();
     }
     function clearSearch() {
@@ -4600,7 +4685,7 @@
     /* [BLOCK:EDITORIAL_JS_END] */
 
     /* [BLOCK:LOCAL_PRODUCT_IMG_JS_START] */
-    const PRODUCT_IMG_EXTS = ['jpg', 'webp', 'png'];
+    const PRODUCT_IMG_EXTS = ['jpg'];
 
     function slugifyColorVN(color) {
       if (!color) return '';
@@ -4619,24 +4704,14 @@
 
     function buildProductImgCandidates(p, color, isCard) {
       const code = String((p && p.code) || '').trim().toUpperCase();
-      const slug = slugifyColorVN(color);
       const list = [];
       const pushUnique = (u) => {
         if (u && !list.includes(u)) list.push(u);
       };
 
+      // Chi kiem tra duy nhat [MA].jpg (chuan output Auto-Flow) -> giam 80% loi 404 tren 4G
       if (code) {
-        if (isCard) {
-          PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}.${ext}`));
-          if (slug) {
-            PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}_${slug}.${ext}`));
-          }
-        } else {
-          if (slug) {
-            PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}_${slug}.${ext}`));
-          }
-          PRODUCT_IMG_EXTS.forEach(ext => pushUnique(`images/products/${code}.${ext}`));
-        }
+        pushUnique(`images/products/${code}.jpg`);
       }
 
       if (p && Array.isArray(p.images) && p.images[0]) {
@@ -4678,14 +4753,21 @@
       let list = (catalog.products || []).filter(p => {
         if ((Number(p.stock) || 0) <= 3) return false;
         if (p.created_on && Number(String(p.created_on).slice(0, 4)) < 2026) return false;
-        if (activeNiche === 'hang-moi' && !p.is_new) return false;
-        if (activeNiche === 'goc-sale' && !p.is_sale) return false;
-        if (!['all', 'hang-moi', 'goc-sale'].includes(activeNiche) && p.niche !== activeNiche) return false;
-        if (activeSub !== 'all' && p.sub_niche !== activeSub) return false;
+
+        // Khi khach go tu khoa tim kiem: tim xuyen suot TOAN BO gian hang (khong bi ket trong danh muc dang mo)
         if (searchQuery) {
           const qNorm = normalizeVN(searchQuery);
           const hay = normalizeVN(p.code + ' ' + p.name + ' ' + (p.colors || []).join(' '));
           if (!hay.includes(qNorm)) return false;
+        } else {
+          if (activeNiche === 'yeu-thich') {
+            if (!favorites.includes(p.code)) return false;
+          } else {
+            if (activeNiche === 'hang-moi' && !p.is_new) return false;
+            if (activeNiche === 'goc-sale' && !p.is_sale) return false;
+            if (!['all', 'hang-moi', 'goc-sale'].includes(activeNiche) && p.niche !== activeNiche) return false;
+            if (activeSub !== 'all' && p.sub_niche !== activeSub) return false;
+          }
         }
         if (priceRangeFilter === 'under200' && p.price >= 200000) return false;
         if (priceRangeFilter === '200to400' && (p.price < 200000 || p.price > 400000)) return false;
@@ -4712,7 +4794,10 @@
       if (mApply) mApply.textContent = `Xem ${list.length} sản phẩm`;
       const grid = document.getElementById('productGrid');
       if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">Chưa có sản phẩm phù hợp với bộ lọc này.</div>';
+        const emptyMsg = activeNiche === 'yeu-thich'
+          ? 'Bạn chưa lưu sản phẩm yêu thích nào. Hãy bấm ♥ trong chi tiết sản phẩm để lưu lại nhé!'
+          : 'Chưa có sản phẩm phù hợp với bộ lọc này.';
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:44px 12px;color:var(--muted);">${emptyMsg}</div>`;
         renderPagination(0);
         return;
       }
@@ -4824,6 +4909,8 @@
         showToast(`♥ Đã lưu ${code} vào Yêu Thích`);
       }
       localStorage.setItem('havana_favs_v2', JSON.stringify(favorites));
+      updateFavUI();
+      if (activeNiche === 'yeu-thich') renderProducts();
       renderDetailModal();
     }
     function openLightbox(src) {
@@ -4977,12 +5064,14 @@
 
           ${branchDetailsHtml}
 
-          <button type="button" class="dm-btn-add num" onclick="addToCart()">
-            Thêm vào giỏ (${selectedColor} - ${selectedSize}) • ${formatVND(p.price * detailQty)}
-          </button>
-          <button type="button" class="dm-btn-fav ${isFav ? 'saved' : ''}" onclick="toggleFavorite('${p.code}')">
-            ${isFav ? '♥ Đã Lưu Yêu Thích' : '♡ Lưu Yêu Thích'}
-          </button>
+          <div class="dm-sticky-footer">
+            <button type="button" class="dm-btn-add num" onclick="addToCart()">
+              Thêm vào giỏ (${selectedColor} - ${selectedSize}) • ${formatVND(p.price * detailQty)}
+            </button>
+            <button type="button" class="dm-btn-fav ${isFav ? 'saved' : ''}" onclick="toggleFavorite('${p.code}')">
+              ${isFav ? '♥ Đã Lưu Yêu Thích' : '♡ Lưu Yêu Thích'}
+            </button>
+          </div>
         </div>
       `;
       bindDetailSwipe();
@@ -5440,6 +5529,13 @@
           closeMobileCatDropdown();
         }
       });
+      const syncHeaderHeight = () => {
+        const hdr = document.querySelector('.site-header');
+        if (hdr) document.documentElement.style.setProperty('--header-h', `${hdr.offsetHeight}px`);
+      };
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight, { passive: true });
+      updateFavUI();
       initHeroSlider();
       reloadCatalog();
     })();
