@@ -13,6 +13,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://bizweb.dktcdn.net" crossorigin />
+  <link rel="dns-prefetch" href="https://bizweb.dktcdn.net" />
+  <link rel="preload" as="image" href="images/ao-dai-1.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/ao-dai-2.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
 
   <style>
@@ -986,22 +990,38 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
+      content-visibility: auto;
+      contain-intrinsic-size: 180px 330px;
     }
     .p-media {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: var(--bg);
+      background: linear-gradient(110deg, #F1F6F6 25%, #E7F2F2 38%, #F1F6F6 55%);
+      background-size: 220% 100%;
+      animation: imgShimmer 1.35s linear infinite;
       border-radius: var(--r-md);
       overflow: hidden;
       margin-bottom: 8px;
+    }
+    .p-media.is-loaded {
+      background: var(--bg);
+      animation: none;
+    }
+    @keyframes imgShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -20% 0; }
     }
     .p-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transition: opacity 0.24s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .p-media img.loaded {
+      opacity: 1;
     }
     .p-card:hover .p-media img { transform: scale(1.04); }
     .p-badges {
@@ -2262,7 +2282,7 @@
   <!-- ADMIN BAR -->
   <div class="admin-bar">
     <span>HAVANA ADMIN • <strong id="adminStats">0 sản phẩm</strong></span>
-    <button class="admin-btn" onclick="reloadCatalog()">Đồng bộ lại</button>
+    <button class="admin-btn" onclick="reloadCatalog(true)">Đồng bộ lại</button>
   </div>
 
   <!-- ANNOUNCEMENT MARQUEE -->
@@ -2329,7 +2349,7 @@
   <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
       <div class="hero-slide s1" data-slide-niche="ao-dai">
-        <img class="hero-bg-blur" src="images/ao-dai-banner.jpg" data-base="images/ao-dai-banner" data-fallback-bg="images/banner" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/ao-dai-banner.jpg" data-base="images/ao-dai-banner" data-fallback-bg="images/banner" alt="" aria-hidden="true" decoding="async" fetchpriority="high" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -2343,11 +2363,11 @@
           </div>
           <div class="hero-visual-strip style-polaroid">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img id="heroCardAoDai1" src="images/ao-dai-1.jpg" data-base="images/ao-dai-1" data-fallback-local="images/hero-1" data-fallback-niche="ao-dai" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE" alt="Áo Dài Thiết Kế Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoDai1" src="images/ao-dai-1.jpg" decoding="async" fetchpriority="high" data-base="images/ao-dai-1" data-fallback-local="images/hero-1" data-fallback-niche="ao-dai" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE" alt="Áo Dài Thiết Kế Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Dài Thiết Kế <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img id="heroCardAoDai2" src="images/ao-dai-2.jpg" data-base="images/ao-dai-2" data-fallback-local="images/hero-2" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoDai2" src="images/ao-dai-2.jpg" decoding="async" fetchpriority="high" data-base="images/ao-dai-2" data-fallback-local="images/hero-2" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Dài Cách Tân <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
           </div>
@@ -2355,7 +2375,7 @@
       </div>
 
       <div class="hero-slide s2" data-slide-niche="ao">
-        <img class="hero-bg-blur" src="images/ao-kieu-banner.jpg" data-base="images/ao-kieu-banner" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/ao-kieu-banner.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-banner" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -2368,11 +2388,11 @@
           </div>
           <div class="hero-visual-strip style-sticker">
             <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-kieu')">
-              <img id="heroCardAoKieu1" src="images/ao-kieu-1.png" data-base="images/ao-kieu-1" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+KIEU+NU+TINH" alt="Áo Kiểu Nữ Tính Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoKieu1" src="images/ao-kieu-1.png" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-1" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+KIEU+NU+TINH" alt="Áo Kiểu Nữ Tính Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Kiểu Nữ Tính <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
             <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-thun')">
-              <img id="heroCardAoKieu2" src="images/ao-kieu-2.png" data-base="images/ao-kieu-2" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=AO+THUN+%26+LEN" alt="Áo Thun & Len Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoKieu2" src="images/ao-kieu-2.png" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-2" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=AO+THUN+%26+LEN" alt="Áo Thun & Len Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Thun & Len <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
           </div>
@@ -2380,7 +2400,7 @@
       </div>
 
       <div class="hero-slide s3" data-slide-niche="phu-kien">
-        <img class="hero-bg-blur" src="images/phu-kien-banner.jpg" data-base="images/phu-kien-banner" data-fallback-bg="images/banner-3" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/phu-kien-banner.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-fallback-bg="images/banner-3" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -2393,11 +2413,11 @@
           </div>
           <div class="hero-visual-strip style-polaroid">
             <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">
-              <img id="heroCardPhuKien1" src="images/phu-kien-1.jpg" data-base="images/phu-kien-1" data-fallback-niche="phu-kien" data-fallback-sub="tui-xach" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=TUI+XACH+HAVANA" alt="Túi Xách Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardPhuKien1" src="images/phu-kien-1.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-1" data-fallback-niche="phu-kien" data-fallback-sub="tui-xach" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=TUI+XACH+HAVANA" alt="Túi Xách Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Túi Xách Xinh <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
             <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">
-              <img id="heroCardPhuKien2" src="images/phu-kien-2.jpg" data-base="images/phu-kien-2" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9E6E8/162222?text=GIAY+DEP+NU" alt="Giày Dép Nữ Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardPhuKien2" src="images/phu-kien-2.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-2" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9E6E8/162222?text=GIAY+DEP+NU" alt="Giày Dép Nữ Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Giày Dép Nữ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
           </div>
@@ -3154,12 +3174,31 @@
       imgEl.setAttribute('data-fallbacks', parts.join('|'));
       imgEl.src = nextSrc;
     }
+    function markImgLoaded(imgEl) {
+      imgEl.classList.add('loaded');
+      const wrap = imgEl.closest('.p-media');
+      if (wrap) wrap.classList.add('is-loaded');
+    }
+    const _warmedUrls = new Set();
+    function warmUrl(url) {
+      if (!url || _warmedUrls.has(url)) return;
+      _warmedUrls.add(url);
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = url;
+    }
+    function warmDetailImages(code) {
+      const p = (catalog.products || []).find(x => x.code === code);
+      if (!p) return;
+      const imgs = Array.isArray(p.images) ? p.images : [];
+      if (imgs[1]) warmUrl(imgs[1]);
+    }
     function renderSmartImgTag(candidates, alt, extraAttrs) {
       const list = Array.isArray(candidates) && candidates.length ? candidates : ['https://placehold.co/600x800/F6F8F8/6B7F7F?text=HAVANA'];
       const first = list[0];
       const rest = list.slice(1).join('|').replace(/"/g, '&quot;');
       const safeAlt = String(alt || 'HAVANA').replace(/"/g, '&quot;');
-      return `<img src="${first}" data-fallbacks="${rest}" onerror="handleProductImgError(this)" alt="${safeAlt}" ${extraAttrs || ''} />`;
+      return `<img src="${first}" data-fallbacks="${rest}" width="600" height="800" decoding="async" onload="markImgLoaded(this)" onerror="handleProductImgError(this)" alt="${safeAlt}" ${extraAttrs || ''} />`;
     }
 
     function getFilteredProducts() {
@@ -3212,18 +3251,20 @@
       }
       const start = (currentPage - 1) * ITEMS_PER_PAGE;
       const pageItems = list.slice(start, start + ITEMS_PER_PAGE);
-      grid.innerHTML = pageItems.map(p => {
+      grid.innerHTML = pageItems.map((p, idx) => {
         const qty = getCartQtyForCode(p.code);
         const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
         const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
-        const cardImgHtml = renderSmartImgTag(buildProductImgCandidates(p), p.name, 'loading="lazy"');
+        const isPriority = (currentPage === 1 && idx < 4);
+        const loadAttr = isPriority ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
+        const cardImgHtml = renderSmartImgTag(buildProductImgCandidates(p), p.name, loadAttr);
         const swatchDots = colors.slice(0, 6).map((c, i) =>
           `<span class="swatch-dot ${i === 0 ? 'first' : ''}" style="background:${mapColorToHex(c)};" title="${c}"></span>`
         ).join('') + (colors.length > 6 ? `<span class="swatch-more">+${colors.length - 6}</span>` : '');
         const sizeHint = (p.sizes || []).slice(0, 4).join(' · ');
 
         return `
-          <article class="p-card" onclick="openDetailModal('${p.code}')">
+          <article class="p-card" onclick="openDetailModal('${p.code}')" onpointerenter="warmDetailImages('${p.code}')" ontouchstart="warmDetailImages('${p.code}')">
             <div class="p-media">
               ${cardImgHtml}
               <div class="p-badges">
@@ -3250,6 +3291,9 @@
           </article>
         `;
       }).join('');
+      grid.querySelectorAll('.p-media img').forEach(im => {
+        if (im.complete && im.naturalWidth > 0) markImgLoaded(im);
+      });
       renderPagination(list.length);
     }
 
@@ -3771,18 +3815,47 @@
       }
     }
 
-    async function reloadCatalog() {
-      try {
-        const res = await fetch(`data/catalog.json?v=${Date.now()}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.products)) catalog = data;
-        }
-      } catch (e) { console.warn('Using fallback catalog:', e); }
+    function applyCatalogToUI() {
       document.getElementById('adminStats').textContent = `${(catalog.products || []).length} sản phẩm`;
       if (activeNiche === 'goc-sale' && countForNiche('goc-sale') === 0) { activeNiche = 'all'; activeSub = 'all'; }
       renderNavs(); updateSectionTitle(); hydrateHeroFallbacksFromCatalog(); renderProducts(); updateCartUI();
       if (!deepLinkHandled) { deepLinkHandled = true; checkDeepLinkOnLoad(); }
+    }
+
+    async function reloadCatalog(forceRefresh) {
+      // 1. Hien thi ngay tu bo nho dem localStorage (t = 0ms) de trinh duyet tai anh ngay lap tuc
+      let cachedStamp = '';
+      if (!forceRefresh) {
+        try {
+          const raw = localStorage.getItem('havana_catalog_cache_v1');
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (cached && Array.isArray(cached.products) && cached.products.length) {
+              catalog = cached;
+              cachedStamp = `${cached.updated_at || ''}|${cached.products.length}`;
+              applyCatalogToUI();
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. Cap nhat ngam catalog.json moi nhat o nen (Stale-While-Revalidate)
+      try {
+        const res = await fetch(`data/catalog.json?v=${Math.floor(Date.now() / 60000)}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.products)) {
+            const newStamp = `${data.updated_at || ''}|${data.products.length}`;
+            try { localStorage.setItem('havana_catalog_cache_v1', JSON.stringify(data)); } catch (e) {}
+            if (newStamp !== cachedStamp || !cachedStamp) {
+              catalog = data;
+              applyCatalogToUI();
+            }
+          }
+        }
+      } catch (e) {
+        if (!cachedStamp) applyCatalogToUI();
+      }
     }
 
     (function initApp() {
