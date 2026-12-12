@@ -3548,6 +3548,52 @@
       img.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
     }
 
+    function getActiveVariantStock(p, color, size) {
+      const cNorm = normalizeVN(color);
+      const sNorm = normalizeVN(size);
+      const fallbackBranches = Array.isArray(p.branch_stocks) ? p.branch_stocks : [];
+      const fallbackTotal = Number(p.stock) || fallbackBranches.reduce((s, b) => s + (Number(b.qty) || 0), 0);
+
+      // 1. Ho tro dang mang p.variants: [{ color, size, stock, branch_stocks: [{id, name, qty}] }]
+      if (Array.isArray(p.variants) && p.variants.length) {
+        const match = p.variants.find(v => {
+          const vc = normalizeVN(v.color || v.opt1 || 'mac dinh');
+          const vs = normalizeVN(v.size || v.opt2 || 'freesize');
+          return vc === cNorm && vs === sNorm;
+        }) || p.variants.find(v => normalizeVN(v.color || v.opt1) === cNorm);
+
+        if (match && Array.isArray(match.branch_stocks)) {
+          const total = match.stock != null
+            ? Number(match.stock)
+            : match.branch_stocks.reduce((s, b) => s + (Number(b.qty) || 0), 0);
+          return { branches: match.branch_stocks, total, isVariant: true };
+        }
+      }
+
+      // 2. Ho tro dang object map p.variant_stocks["Mau|Size"] hoac p.variant_stocks["Mau - Size"]
+      if (p.variant_stocks && typeof p.variant_stocks === 'object') {
+        const keys = [
+          `${color}|${size}`,
+          `${color} - ${size}`,
+          `${cNorm}|${sNorm}`,
+          color,
+          cNorm
+        ];
+        for (const k of keys) {
+          const entry = p.variant_stocks[k];
+          if (entry) {
+            const br = Array.isArray(entry) ? entry : (Array.isArray(entry.branch_stocks) ? entry.branch_stocks : []);
+            const total = (!Array.isArray(entry) && entry.stock != null)
+              ? Number(entry.stock)
+              : br.reduce((s, b) => s + (Number(b.qty) || 0), 0);
+            if (br.length) return { branches: br, total, isVariant: true };
+          }
+        }
+      }
+
+      return { branches: fallbackBranches, total: fallbackTotal, isVariant: false };
+    }
+
     function renderDetailModal() {
       const p = activeDetail;
       const slides = buildDetailSlides(p, selectedColor);
@@ -3563,7 +3609,12 @@
       const pct = (p.compare_at_price > p.price) ? Math.round((1 - p.price / p.compare_at_price) * 100) : 0;
       const catLabel = getCategoryDisplayName(p);
       const isFav = favorites.includes(p.code);
-      const branches = Array.isArray(p.branch_stocks) ? p.branch_stocks : [];
+      const vInfo = getActiveVariantStock(p, selectedColor, selectedSize);
+      const branches = vInfo.branches;
+      const activeStockTotal = vInfo.total;
+      const stockLabel = vInfo.isVariant
+        ? `Tồn kho (${selectedColor} - ${selectedSize})`
+        : `Tồn kho cửa hàng`;
       const availBranches = branches.filter(b => (Number(b.qty) || 0) > 0).length;
 
       const swatchesHtml = colors.map(c => {
@@ -3584,8 +3635,8 @@
       const branchDetailsHtml = branches.length ? `
         <details class="dm-branch-details">
           <summary>
-            <span style="display:inline-flex;align-items:center;gap:6px;">${UI_ICONS.pin}<span>Tồn kho cửa hàng (${availBranches}/${branches.length} chi nhánh có hàng)</span></span>
-            <span class="num" style="display:inline-flex;align-items:center;gap:4px;">Tổng: ${p.stock || 0} ${UI_ICONS.chevDown}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">${UI_ICONS.pin}<span>${stockLabel} (${availBranches}/${branches.length} CN có hàng)</span></span>
+            <span class="num" style="display:inline-flex;align-items:center;gap:4px;">Tổng: ${activeStockTotal} ${UI_ICONS.chevDown}</span>
           </summary>
           <div class="branch-stock-list">
             ${branches.map(b => {
