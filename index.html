@@ -723,8 +723,16 @@
     }
     .trust-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
+    }
+    .trust-item.voucher-highlight {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+    }
+    .trust-item.voucher-highlight .trust-ico {
+      background: var(--mint-dark);
+      color: var(--mint);
     }
     .trust-item {
       display: flex;
@@ -1958,12 +1966,124 @@
     .im-close:hover { background: var(--mint-soft); border-color: var(--mint-deep); }
     .im-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       background: var(--cream-deep);
       padding: 4px;
       border-radius: var(--r-pill);
       margin-bottom: 18px;
+    }
+    .voucher-ticket {
+      border: 1.5px dashed var(--mint-deep);
+      background: var(--surface);
+      border-radius: var(--r-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .voucher-code-badge {
+      display: inline-block;
+      background: var(--mint-dark);
+      color: var(--mint);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: var(--r-xs);
+      margin-bottom: 6px;
+    }
+    .voucher-apply-btn {
+      border: 0;
+      background: var(--mint-dark);
+      color: #FFFFFF;
+      border-radius: var(--r-pill);
+      padding: 8px 14px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .voucher-apply-btn:hover { background: var(--mint-dark-hover); }
+    .cart-voucher-box {
+      background: var(--surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .cart-voucher-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .cart-voucher-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-xs);
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+    .cart-voucher-input:focus { border-color: var(--mint-deep); }
+    .cart-voucher-btn {
+      border: 0;
+      background: var(--mint-dark);
+      color: #FFFFFF;
+      border-radius: var(--r-xs);
+      padding: 9px 13px;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-voucher-quick {
+      margin-top: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-xs);
+      color: var(--ink-soft);
+    }
+    .cart-voucher-chip {
+      border: 1px dashed var(--mint-deep);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border-radius: var(--r-xs);
+      padding: 3px 8px;
+      font-size: var(--text-2xs);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .cart-voucher-msg {
+      margin-top: 6px;
+      font-size: var(--text-2xs);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .cart-voucher-msg.ok { color: var(--success); }
+    .cart-voucher-msg.err { color: var(--danger); }
+    .cart-summary-rows {
+      padding: 8px 0 10px;
+      border-bottom: 1px solid var(--line-warm);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: var(--text-sm);
+    }
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .im-tab {
       border: 0;
@@ -2515,6 +2635,15 @@
   <section class="trust-bar">
     <div class="container">
       <div class="trust-grid">
+        <div class="trust-item voucher-highlight" onclick="openInfoModal('voucher')">
+          <span class="trust-ico" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+          </span>
+          <div class="trust-txt">
+            <div class="trust-title"><span class="trust-title-full">Voucher giảm 10%</span><span class="trust-title-short">Voucher 10%</span></div>
+            <div class="trust-sub">Mã HAVANA10 đặt web</div>
+          </div>
+        </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
           <span class="trust-ico" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
@@ -2713,7 +2842,7 @@
       <div>
         <div class="footer-h">CHÍNH SÁCH & HỖ TRỢ</div>
         <ul class="footer-list">
-          <li>Miễn phí vận chuyển đơn từ 299.000đ</li>
+          <li>Freeship đơn từ 299.000đ (dưới 299K phí ship 16.000đ)</li>
           <li>Kiểm tra hàng trước khi thanh toán</li>
           <li>Hỗ trợ đổi size trong vòng 7 ngày</li>
           <li>Đặt hàng nhanh, chốt đơn trực tiếp qua Zalo</li>
@@ -2836,6 +2965,107 @@
     let priceRangeFilter = 'all';
     let sizeFilter = 'all';
     let cart = JSON.parse(localStorage.getItem('havana_cart_v2') || '[]');
+    let appliedVoucherCode = localStorage.getItem('havana_voucher_v1') || '';
+    const SHIPPING_FEE_UNDER_299K = 16000;
+    const VOUCHERS = {
+      HAVANA10: {
+        code: 'HAVANA10',
+        percent: 10,
+        title: 'Giảm 10% khi đặt hàng qua Website',
+        desc: 'Không áp dụng cho Phụ Kiện và sản phẩm đang giảm giá.'
+      }
+    };
+
+    function isCartItemEligibleForVoucher(item) {
+      const prod = (catalog.products || []).find(p => p.code === item.code);
+      const niche = prod ? prod.niche : (item.niche || '');
+      const isSale = prod
+        ? (Boolean(prod.is_sale) || (Number(prod.compare_at_price) > Number(prod.price)))
+        : Boolean(item.is_sale);
+      if (niche === 'phu-kien' || String(item.code || '').toUpperCase().startsWith('PK')) return false;
+      if (isSale) return false;
+      return true;
+    }
+
+    function computeCartTotals() {
+      const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const threshold = (catalog.store && catalog.store.freeship_threshold) || 299000;
+      let voucherDiscount = 0;
+      let voucherStatus = 'none'; // none | ok | partial | ineligible | invalid
+      let voucherMsg = '';
+      const code = String(appliedVoucherCode || '').trim().toUpperCase();
+
+      if (code) {
+        const v = VOUCHERS[code];
+        if (!v) {
+          voucherStatus = 'invalid';
+          voucherMsg = `Mã "${code}" không tồn tại.`;
+        } else {
+          let eligibleSubtotal = 0;
+          let eligibleQty = 0;
+          let ineligibleQty = 0;
+          cart.forEach(it => {
+            if (isCartItemEligibleForVoucher(it)) {
+              eligibleSubtotal += it.price * it.qty;
+              eligibleQty += it.qty;
+            } else {
+              ineligibleQty += it.qty;
+            }
+          });
+          if (eligibleSubtotal <= 0) {
+            voucherStatus = 'ineligible';
+            voucherMsg = `Mã ${v.code} không áp dụng cho Phụ Kiện và hàng đang giảm giá.`;
+          } else {
+            voucherDiscount = Math.round(eligibleSubtotal * (v.percent / 100));
+            if (ineligibleQty > 0) {
+              voucherStatus = 'partial';
+              voucherMsg = `Đã giảm 10% (-${formatVND(voucherDiscount)}) cho ${eligibleQty} món nguyên giá (không áp dụng cho phụ kiện/hàng giảm giá).`;
+            } else {
+              voucherStatus = 'ok';
+              voucherMsg = `Đã áp dụng mã ${v.code}: Giảm 10% (-${formatVND(voucherDiscount)}).`;
+            }
+          }
+        }
+      }
+
+      const afterDiscount = Math.max(0, subtotal - voucherDiscount);
+      const shipFee = (cart.length > 0 && afterDiscount < threshold) ? SHIPPING_FEE_UNDER_299K : 0;
+      const grandTotal = afterDiscount + shipFee;
+      return { subtotal, voucherDiscount, voucherStatus, voucherMsg, afterDiscount, shipFee, grandTotal, threshold, code };
+    }
+
+    function applyVoucherCode(codeInput, fromModal) {
+      const clean = String(codeInput || '').trim().toUpperCase();
+      appliedVoucherCode = clean;
+      if (clean) localStorage.setItem('havana_voucher_v1', clean);
+      else localStorage.removeItem('havana_voucher_v1');
+
+      if (fromModal) {
+        copyTextSync(clean);
+        const t = computeCartTotals();
+        if (!cart.length) {
+          showToast(`Đã lưu mã ${clean}! Thêm hàng nguyên giá vào giỏ để giảm 10%.`);
+        } else if (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') {
+          showToast(`Đã áp dụng mã ${clean} (-${formatVND(t.voucherDiscount)})!`);
+        } else {
+          showToast(`Mã ${clean} không áp dụng cho Phụ Kiện / hàng giảm giá.`);
+        }
+        closeInfoModal();
+        if (cart.length) openCartSheet();
+        return;
+      }
+
+      updateCartUI();
+      renderCartSheet();
+    }
+
+    function removeVoucherCode() {
+      appliedVoucherCode = '';
+      localStorage.removeItem('havana_voucher_v1');
+      updateCartUI();
+      renderCartSheet();
+      showToast('Đã gỡ mã giảm giá');
+    }
     let customerDraft = JSON.parse(localStorage.getItem('havana_customer_v2') || '{"name":"","phone":"","address":"","note":""}');
     let favorites = JSON.parse(localStorage.getItem('havana_favs_v2') || '[]');
     let activeDetail = null;
@@ -2929,10 +3159,11 @@
       snapshotCustomerDraft();
       if (!cart.length) { showToast('Giỏ hàng đang trống!'); return; }
       const { name, phone, address, note } = customerDraft;
-      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const t = computeCartTotals();
       const W = 720;
       const itemH = 68;
-      const H = Math.max(540, 340 + cart.length * itemH + (note ? 36 : 0));
+      const extraRows = (t.voucherDiscount > 0 ? 30 : 0) + 30;
+      const H = Math.max(590, 370 + cart.length * itemH + extraRows + (note ? 36 : 0));
 
       const canvas = document.createElement('canvas');
       canvas.width = W;
@@ -3000,14 +3231,29 @@
         y += itemH;
       });
 
+      if (t.voucherDiscount > 0) {
+        ctx.fillStyle = '#0F766E';
+        ctx.font = '700 16px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(`Voucher ${t.code} (-10% hàng nguyên giá)`, 36, y + 18);
+        const vStr = `-${formatVND(t.voucherDiscount)}`;
+        ctx.fillText(vStr, W - 36 - ctx.measureText(vStr).width, y + 18);
+        y += 30;
+      }
+      ctx.fillStyle = '#3D5252';
+      ctx.font = '600 16px "Be Vietnam Pro", sans-serif';
+      ctx.fillText('Phí vận chuyển', 36, y + 18);
+      const sStr = t.shipFee > 0 ? formatVND(t.shipFee) : 'Miễn phí';
+      ctx.fillText(sStr, W - 36 - ctx.measureText(sStr).width, y + 18);
+      y += 32;
+
       ctx.fillStyle = '#ECF7F7';
       ctx.fillRect(36, y + 4, W - 72, 68);
       ctx.fillStyle = '#162222';
       ctx.font = '800 19px "Be Vietnam Pro", sans-serif';
-      ctx.fillText('TỔNG TẠM TÍNH', 56, y + 46);
+      ctx.fillText('TỔNG THANH TOÁN', 56, y + 46);
       ctx.fillStyle = '#17322D';
       ctx.font = '800 25px "Be Vietnam Pro", sans-serif';
-      const totStr = formatVND(totalAmt);
+      const totStr = formatVND(t.grandTotal);
       ctx.fillText(totStr, W - 56 - ctx.measureText(totStr).width, y + 47);
 
       canvas.toBlob(async (blob) => {
@@ -3752,6 +3998,8 @@
       if (found) found.qty += qtyToAdd;
       else cart.push({
         key, code: activeDetail.code, name: activeDetail.name,
+        niche: activeDetail.niche || '',
+        is_sale: Boolean(activeDetail.is_sale) || (Number(activeDetail.compare_at_price) > Number(activeDetail.price)),
         color: selectedColor, size: selectedSize, price: activeDetail.price, qty: qtyToAdd
       });
       saveCart(); updateCartUI(); renderProducts(); closeDetailModal();
@@ -3760,11 +4008,11 @@
 
     function updateCartUI() {
       const totalQty = cart.reduce((s, x) => s + x.qty, 0);
-      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const t = computeCartTotals();
       document.getElementById('headerCartCount').textContent = totalQty;
       document.getElementById('cartBar').classList.toggle('show', totalQty > 0);
       document.getElementById('cartBarCount').textContent = `${totalQty} món`;
-      document.getElementById('cartBarTotal').textContent = formatVND(totalAmt);
+      document.getElementById('cartBarTotal').textContent = formatVND(t.grandTotal);
     }
     function openCartSheet() {
       renderCartSheet();
@@ -3795,12 +4043,13 @@
         `;
         return;
       }
-      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
-      const threshold = (catalog.store && catalog.store.freeship_threshold) || 299000;
-      const remain = Math.max(0, threshold - totalAmt);
+      const t = computeCartTotals();
+      const remain = Math.max(0, t.threshold - t.afterDiscount);
       const shipHtml = remain === 0
         ? `${UI_ICONS.check}<span>Đơn của bạn đã đạt MIỄN PHÍ VẬN CHUYỂN!</span>`
-        : `${UI_ICONS.truck}<span>Mua thêm ${formatVND(remain)} để được Freeship (đơn từ ${formatVND(threshold)})</span>`;
+        : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} để Freeship</span>`;
+
+      const vMsgClass = (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') ? 'ok' : 'err';
 
       document.getElementById('cartContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px;">
@@ -3809,11 +4058,13 @@
         </div>
         <div class="freeship-bar num">${shipHtml}</div>
         <div>
-          ${cart.map((item, idx) => `
+          ${cart.map((item, idx) => {
+            const elig = isCartItemEligibleForVoucher(item);
+            return `
             <div class="cart-item">
               <div style="min-width:0;flex:1;">
                 <div style="font-weight:700;font-size:13px;">${item.code} • ${item.name}</div>
-                <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}</div>
+                <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}${!elig ? ' • <span style="color:var(--warn);">Không áp dụng voucher</span>' : ''}</div>
                 <div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(item.price * item.qty)}</div>
               </div>
               <div class="qty-ctrl">
@@ -3822,12 +4073,44 @@
                 <button type="button" onclick="changeCartQty(${idx}, 1)" aria-label="Tăng">${UI_ICONS.plus}</button>
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:15px;">
-          <strong>Tổng tạm tính</strong>
-          <strong class="num" style="font-size:18px;color:var(--mint-dark);">${formatVND(totalAmt)}</strong>
+        <div class="cart-voucher-box">
+          <div class="cart-voucher-row">
+            <input id="cartVoucherInput" class="cart-voucher-input" type="text" placeholder="Nhập mã voucher (VD: HAVANA10)" value="${t.code}" />
+            ${t.code
+              ? `<button type="button" class="cart-voucher-btn" style="background:var(--muted);" onclick="removeVoucherCode()">Gỡ mã</button>`
+              : `<button type="button" class="cart-voucher-btn" onclick="applyVoucherCode(document.getElementById('cartVoucherInput').value, false)">Áp dụng</button>`
+            }
+          </div>
+          <div class="cart-voucher-quick">
+            <span>Ưu đãi đặt web: <strong>Giảm 10%</strong> hàng nguyên giá</span>
+            ${t.code !== 'HAVANA10' ? `<button type="button" class="cart-voucher-chip" onclick="applyVoucherCode('HAVANA10', false)">+ Dùng HAVANA10</button>` : ''}
+          </div>
+          ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}">${t.voucherMsg}</div>` : ''}
+        </div>
+
+        <div class="cart-summary-rows num">
+          <div class="cart-summary-line">
+            <span style="color:var(--ink-soft);">Tạm tính tiền hàng</span>
+            <strong>${formatVND(t.subtotal)}</strong>
+          </div>
+          ${t.voucherDiscount > 0 ? `
+            <div class="cart-summary-line" style="color:var(--success);">
+              <span>Voucher ${t.code} (-10%)</span>
+              <strong>-${formatVND(t.voucherDiscount)}</strong>
+            </div>
+          ` : ''}
+          <div class="cart-summary-line">
+            <span style="color:var(--ink-soft);">Phí vận chuyển</span>
+            <strong>${t.shipFee > 0 ? formatVND(t.shipFee) : '<span style="color:var(--success);">Miễn phí</span>'}</strong>
+          </div>
+          <div class="cart-summary-line" style="padding-top:6px;border-top:1px dashed var(--line-warm);font-size:15px;">
+            <strong>Tổng thanh toán</strong>
+            <strong style="font-size:18px;color:var(--mint-dark);">${formatVND(t.grandTotal)}</strong>
+          </div>
         </div>
 
         <div class="opt-label" style="margin-top:4px;">Thông tin nhận hàng</div>
@@ -3861,7 +4144,7 @@
         showToast('Vui lòng nhập đủ Họ tên, SĐT và Địa chỉ!');
         return;
       }
-      const totalAmt = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const t = computeCartTotals();
       const lines = [
         '🛍️ ĐƠN ĐẶT HÀNG HAVANA OFFICIAL',
         `👤 Khách hàng: ${name.trim()}`,
@@ -3871,7 +4154,10 @@
         '-------------------',
         ...cart.map((x, i) => `${i + 1}. [${x.code}] ${x.name} (${x.color} - Size ${x.size}) x${x.qty} = ${formatVND(x.price * x.qty)}`),
         '-------------------',
-        `💰 Tổng đơn: ${formatVND(totalAmt)}`
+        `💵 Tạm tính: ${formatVND(t.subtotal)}`,
+        t.voucherDiscount > 0 ? `🎟️ Voucher ${t.code} (-10%): -${formatVND(t.voucherDiscount)}` : '',
+        `🚚 Phí ship: ${t.shipFee > 0 ? formatVND(t.shipFee) : 'Miễn phí (Freeship)'}`,
+        `💰 TỔNG THANH TOÁN: ${formatVND(t.grandTotal)}`
       ].filter(Boolean).join('\n');
 
       copyTextSync(lines);
@@ -3962,8 +4248,9 @@
     function openInfoModal(type, nicheHint) {
       const box = document.getElementById('infoContent');
       if (!box) return;
-      const activeTab = (type === 'size' || type === 'stores') ? type : 'policy';
+      const activeTab = ['voucher', 'policy', 'size', 'stores'].includes(type) ? type : 'policy';
       const headerMeta = {
+        voucher: { title: 'Ưu Đãi Voucher Website Havana', sub: 'Lưu mã ngay để được giảm trực tiếp trong giỏ hàng khi đặt qua website.' },
         policy: { title: 'Chính Sách Đổi Trả & Giao Hàng', sub: 'Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.' },
         size: { title: 'Hướng Dẫn Chọn Size Chuẩn Havana', sub: 'Thông số tham khảo cho nữ 18–24 tuổi (phân vân giữa 2 size hãy chọn nhỉnh hơn 1 size).' },
         stores: { title: 'Hệ Thống Cửa Hàng Havana', sub: 'Giờ mở cửa: 08:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ Nhật).' }
@@ -3971,6 +4258,7 @@
 
       const tabsHtml = `
         <div class="im-tabs" role="tablist">
+          <button type="button" class="im-tab ${activeTab === 'voucher' ? 'active' : ''}" onclick="openInfoModal('voucher')">Voucher</button>
           <button type="button" class="im-tab ${activeTab === 'policy' ? 'active' : ''}" onclick="openInfoModal('policy')">Chính sách</button>
           <button type="button" class="im-tab ${activeTab === 'size' ? 'active' : ''}" onclick="openInfoModal('size', '${nicheHint || ''}')">Bảng size</button>
           <button type="button" class="im-tab ${activeTab === 'stores' ? 'active' : ''}" onclick="openInfoModal('stores')">Cửa hàng</button>
@@ -3980,7 +4268,26 @@
       let bodyHtml = '';
       let footerBtn = `<button type="button" class="btn-primary" style="margin-top:0;" onclick="closeInfoModal()">Đã hiểu</button>`;
 
-      if (activeTab === 'policy') {
+      if (activeTab === 'voucher') {
+        bodyHtml = `
+          <div class="voucher-ticket">
+            <div style="min-width:0;flex:1;">
+              <span class="voucher-code-badge num">HAVANA10</span>
+              <div style="font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:3px;">Giảm 10% khi đặt hàng qua Website</div>
+              <div style="font-size:12px;color:var(--ink-soft);line-height:1.45;">
+                • Áp dụng cho các sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).<br/>
+                • <strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.
+              </div>
+            </div>
+            <button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('HAVANA10', true)">
+              ${appliedVoucherCode === 'HAVANA10' ? 'Đã lưu' : 'Áp dụng'}
+            </button>
+          </div>
+          <div class="dm-callout" style="margin-bottom:18px;">
+            <strong>Cách dùng:</strong> Thêm sản phẩm nguyên giá vào giỏ hàng, sau đó bấm chọn mã <strong>HAVANA10</strong> ngay trong mục Giỏ hàng để tự động trừ 10%.
+          </div>
+        `;
+      } else if (activeTab === 'policy') {
         bodyHtml = `
           <div class="im-rows">
             <div class="im-row">
@@ -3989,7 +4296,7 @@
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true">${UI_ICONS.truck}</span>
-              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho mọi đơn hàng từ 299.000đ trên toàn quốc.</div></div>
+              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho mọi đơn hàng từ 299.000đ trên toàn quốc. <strong>Hóa đơn dưới 299.000đ phí ship 16.000đ.</strong></div></div>
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
