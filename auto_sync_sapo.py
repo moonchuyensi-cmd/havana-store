@@ -163,6 +163,7 @@ def normalize_products(raw_products, loc_map):
             continue
 
         branch_totals = {lid: 0 for lid in loc_map}
+        variant_stock_map = {}
         total_stock = 0
         colors, sizes = [], []
         min_price, max_compare = None, 0
@@ -170,6 +171,7 @@ def normalize_products(raw_products, loc_map):
         for v in variants:
             invs = v.get("inventories") or []
             v_stock = 0
+            v_branches = {}
             if invs:
                 for inv in invs:
                     lid = inv.get("location_id")
@@ -183,6 +185,7 @@ def normalize_products(raw_products, loc_map):
                         if lid_int not in loc_map:
                             loc_map[lid_int] = (inv.get("location_name") or f"Chi nhánh #{lid_int}").strip()
                         branch_totals[lid_int] = branch_totals.get(lid_int, 0) + qty
+                        v_branches[lid_int] = v_branches.get(lid_int, 0) + qty
             else:
                 v_stock = max(0, int(float(v.get("inventory_quantity") or 0)))
 
@@ -197,15 +200,30 @@ def normalize_products(raw_products, loc_map):
             if compare > max_compare:
                 max_compare = compare
 
+            v_color = ""
+            v_size = ""
             for opt in ((v.get("opt1") or "").strip(), (v.get("opt2") or "").strip()):
                 if not opt or opt.lower() == "default title":
                     continue
                 if re.match(r"^(XXS|XS|S|M|L|XL|XXL|FREESIZE|FS|3[4-9]|4[0-2])$", opt.upper()):
+                    if not v_size:
+                        v_size = opt
                     if opt not in sizes:
                         sizes.append(opt)
                 else:
+                    if not v_color:
+                        v_color = opt
                     if opt not in colors:
                         colors.append(opt)
+
+            v_key = (v_color or "Mặc định", v_size or "Freesize")
+            if v_key not in variant_stock_map:
+                variant_stock_map[v_key] = {"stock": 0, "branches": {}}
+            variant_stock_map[v_key]["stock"] += v_stock
+            for lid_int, q in v_branches.items():
+                variant_stock_map[v_key]["branches"][lid_int] = (
+                    variant_stock_map[v_key]["branches"].get(lid_int, 0) + q
+                )
 
         # 2. Filter: Strict total stock > MIN_STOCK_GT (default > 3)
         if not min_price or total_stock <= MIN_STOCK_GT:
@@ -216,9 +234,23 @@ def normalize_products(raw_products, loc_map):
         niche, sub_niche = route_niche(code, name)
         sapo_imgs = [img.get("full_path") for img in (p.get("images") or []) if img.get("full_path")]
 
+        sorted_lids = sorted(loc_map.keys())
         branch_stocks = [
             {"id": lid, "name": loc_map[lid], "qty": branch_totals.get(lid, 0)}
-            for lid in sorted(loc_map.keys())
+            for lid in sorted_lids
+        ]
+
+        variant_list = [
+            {
+                "color": vc,
+                "size": vs,
+                "stock": vdata["stock"],
+                "branch_stocks": [
+                    {"id": lid, "name": loc_map[lid], "qty": vdata["branches"].get(lid, 0)}
+                    for lid in sorted_lids
+                ],
+            }
+            for (vc, vs), vdata in variant_stock_map.items()
         ]
 
         items.append({
@@ -235,6 +267,7 @@ def normalize_products(raw_products, loc_map):
             "sizes": sizes or ["Freesize"],
             "stock": total_stock,
             "branch_stocks": branch_stocks,
+            "variants": variant_list,
             "fabric": "",
             "video": "",
             "images": sapo_imgs,
