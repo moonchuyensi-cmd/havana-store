@@ -3249,11 +3249,93 @@
       if (b3) b3.classList.toggle('active', cols === 3);
     }
 
-    function buildProductImgCandidates(p) {
+    let localImgManifestLoaded = false;
+    let localImgVersion = '';
+    let localImgMap = {};
+    let localImgKeysByCode = {};
+
+    function applyLocalImgManifest(data) {
+      if (!data || !Array.isArray(data.files)) return;
+      const nextMap = {};
+      const byCode = {};
+      data.files.forEach(entry => {
+        const raw = String(entry || '').trim();
+        if (!raw) return;
+        const hasExt = /\.[a-z0-9]+$/i.test(raw);
+        const filename = hasExt ? raw : `${raw}.jpg`;
+        const base = filename.replace(/\.[^.]+$/, '').toUpperCase();
+        nextMap[base] = filename;
+        const prefix = base.split('_')[0];
+        if (prefix) {
+          if (!byCode[prefix]) byCode[prefix] = [];
+          byCode[prefix].push(base);
+        }
+      });
+      localImgMap = nextMap;
+      localImgKeysByCode = byCode;
+      localImgVersion = String(data.v || '').trim();
+      localImgManifestLoaded = true;
+    }
+
+    function slugifyColorVN(color) {
+      if (!color) return '';
+      const s = String(color)
+        .trim()
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      if (!s || s === 'mac-dinh' || s === 'default') return '';
+      return s;
+    }
+
+    function resolveLocalProductUrl(code, color, isCard) {
+      if (!code) return '';
+      const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
+      const slugUp = slugifyColorVN(color).toUpperCase();
+      const firstWord = slugUp.split('-')[0] || '';
+      const codeKeys = localImgKeysByCode[code] || [];
+
+      const findColorMatch = () => {
+        if (slugUp && localImgMap[`${code}_${slugUp}`]) return localImgMap[`${code}_${slugUp}`];
+        if (firstWord && localImgMap[`${code}_${firstWord}`]) return localImgMap[`${code}_${firstWord}`];
+        if (slugUp) {
+          const partial = codeKeys.find(k => k !== code && (k.endsWith(`_${slugUp}`) || (firstWord && k.includes(`_${firstWord}`))));
+          if (partial) return localImgMap[partial];
+        }
+        return '';
+      };
+
+      if (isCard) {
+        if (localImgMap[code]) return `images/products/${localImgMap[code]}${ver}`;
+        const colorFile = findColorMatch();
+        if (colorFile) return `images/products/${colorFile}${ver}`;
+        if (codeKeys.length) return `images/products/${localImgMap[codeKeys[0]]}${ver}`;
+        return '';
+      } else {
+        const colorFile = findColorMatch();
+        if (colorFile) return `images/products/${colorFile}${ver}`;
+        if (localImgMap[code]) return `images/products/${localImgMap[code]}${ver}`;
+        if (codeKeys.length) return `images/products/${localImgMap[codeKeys[0]]}${ver}`;
+        return '';
+      }
+    }
+
+    function buildProductImgCandidates(p, color, isCard) {
       const code = String((p && p.code) || '').trim().toUpperCase();
       const list = [];
       const pushUnique = (u) => { if (u && !list.includes(u)) list.push(u); };
-      if (code) pushUnique(`images/products/${code}.jpg`);
+      if (code) {
+        if (localImgManifestLoaded) {
+          const localUrl = resolveLocalProductUrl(code, color, isCard !== false);
+          if (localUrl) pushUnique(localUrl);
+        } else {
+          pushUnique(`images/products/${code}.jpg`);
+        }
+      }
       if (p && Array.isArray(p.images) && p.images[0]) pushUnique(p.images[0]);
       pushUnique('https://placehold.co/600x800/F6F8F8/6B7F7F?text=HAVANA');
       return list;
@@ -3350,7 +3432,7 @@
         const colors = (p.colors && p.colors.length) ? p.colors : ['Mặc định'];
         const isPriority = (currentPage === 1 && idx < 4);
         const loadAttr = isPriority ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"';
-        const cardImgHtml = renderSmartImgTag(buildProductImgCandidates(p), p.name, loadAttr);
+        const cardImgHtml = renderSmartImgTag(buildProductImgCandidates(p, colors[0], true), p.name, loadAttr);
         const swatchDots = colors.slice(0, 6).map((c, i) =>
           `<span class="swatch-dot ${i === 0 ? 'first' : ''}" style="background:${mapColorToHex(c)};" title="${c}"></span>`
         ).join('') + (colors.length > 6 ? `<span class="swatch-more">+${colors.length - 6}</span>` : '');
@@ -3390,10 +3472,10 @@
       renderPagination(list.length);
     }
 
-    function buildDetailSlides(p) {
+    function buildDetailSlides(p, color) {
       const slides = [];
       if (p.video) slides.push({ type: 'video', src: p.video, poster: (p.images && p.images[0]) || '' });
-      const primaryCandidates = buildProductImgCandidates(p);
+      const primaryCandidates = buildProductImgCandidates(p, color, false);
       slides.push({ type: 'image', candidates: primaryCandidates, src: primaryCandidates[0] });
       (p.images || []).slice(1).forEach(src => slides.push({ type: 'image', src }));
       if (p.size_chart) slides.push({ type: 'image', src: p.size_chart });
@@ -3425,7 +3507,7 @@
     }
     function stepSlide(delta) {
       if (!activeDetail) return;
-      const slides = buildDetailSlides(activeDetail);
+      const slides = buildDetailSlides(activeDetail, selectedColor);
       detailSlideIndex = (detailSlideIndex + delta + slides.length) % slides.length;
       renderDetailModal();
     }
@@ -3468,7 +3550,7 @@
 
     function renderDetailModal() {
       const p = activeDetail;
-      const slides = buildDetailSlides(p);
+      const slides = buildDetailSlides(p, selectedColor);
       const cur = slides[detailSlideIndex] || slides[0];
       const mediaHtml = cur.type === 'video'
         ? `<video src="${cur.src}" poster="${cur.poster}" autoplay muted loop playsinline controls></video>`
@@ -3916,39 +3998,71 @@
     }
 
     async function reloadCatalog(forceRefresh) {
-      // 1. Hien thi ngay tu bo nho dem localStorage (t = 0ms) de trinh duyet tai anh ngay lap tuc
-      let cachedStamp = '';
+      // 1. Doc nhanh cache local_images.json + catalog.json tu localStorage (t = 0ms)
+      let cachedCatStamp = '';
+      let cachedImgStamp = '';
       if (!forceRefresh) {
+        try {
+          const rawImgs = localStorage.getItem('havana_local_imgs_v1');
+          if (rawImgs) {
+            const cachedImgs = JSON.parse(rawImgs);
+            if (cachedImgs && Array.isArray(cachedImgs.files)) {
+              applyLocalImgManifest(cachedImgs);
+              cachedImgStamp = `${cachedImgs.v || ''}|${cachedImgs.files.length}`;
+            }
+          }
+        } catch (e) {}
         try {
           const raw = localStorage.getItem('havana_catalog_cache_v1');
           if (raw) {
             const cached = JSON.parse(raw);
             if (cached && Array.isArray(cached.products) && cached.products.length) {
               catalog = cached;
-              cachedStamp = `${cached.updated_at || ''}|${cached.products.length}`;
+              cachedCatStamp = `${cached.updated_at || ''}|${cached.products.length}`;
               applyCatalogToUI();
             }
           }
         } catch (e) {}
       }
 
-      // 2. Cap nhat ngam catalog.json moi nhat o nen (Stale-While-Revalidate)
-      try {
-        const res = await fetch(`data/catalog.json?v=${Math.floor(Date.now() / 60000)}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.products)) {
-            const newStamp = `${data.updated_at || ''}|${data.products.length}`;
-            try { localStorage.setItem('havana_catalog_cache_v1', JSON.stringify(data)); } catch (e) {}
-            if (newStamp !== cachedStamp || !cachedStamp) {
-              catalog = data;
-              applyCatalogToUI();
+      // 2. Tai song song data/local_images.json + data/catalog.json moi nhat o nen (tu pha cache anh moi)
+      const bust = forceRefresh ? Date.now() : Math.floor(Date.now() / 60000);
+      let needsRender = !cachedCatStamp;
+
+      const [imgRes, catRes] = await Promise.allSettled([
+        fetch(`data/local_images.json?v=${bust}`),
+        fetch(`data/catalog.json?v=${bust}`)
+      ]);
+
+      if (imgRes.status === 'fulfilled' && imgRes.value && imgRes.value.ok) {
+        try {
+          const imgData = await imgRes.value.json();
+          if (imgData && Array.isArray(imgData.files)) {
+            const newImgStamp = `${imgData.v || ''}|${imgData.files.length}`;
+            try { localStorage.setItem('havana_local_imgs_v1', JSON.stringify(imgData)); } catch (e) {}
+            if (newImgStamp !== cachedImgStamp || !cachedImgStamp) {
+              applyLocalImgManifest(imgData);
+              needsRender = true;
             }
           }
-        }
-      } catch (e) {
-        if (!cachedStamp) applyCatalogToUI();
+        } catch (e) {}
       }
+
+      if (catRes.status === 'fulfilled' && catRes.value && catRes.value.ok) {
+        try {
+          const data = await catRes.value.json();
+          if (data && Array.isArray(data.products)) {
+            const newCatStamp = `${data.updated_at || ''}|${data.products.length}`;
+            try { localStorage.setItem('havana_catalog_cache_v1', JSON.stringify(data)); } catch (e) {}
+            if (newCatStamp !== cachedCatStamp || !cachedCatStamp) {
+              catalog = data;
+              needsRender = true;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (needsRender) applyCatalogToUI();
     }
 
     (function initApp() {
