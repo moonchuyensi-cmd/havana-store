@@ -2842,7 +2842,7 @@
       <div>
         <div class="footer-h">CHÍNH SÁCH & HỖ TRỢ</div>
         <ul class="footer-list">
-          <li>Freeship đơn từ 299.000đ (dưới 299K phí ship 16.000đ)</li>
+          <li>Freeship đơn nguyên giá từ 299.000đ (dưới 299K & hàng sale phí ship 16.000đ)</li>
           <li>Kiểm tra hàng trước khi thanh toán</li>
           <li>Hỗ trợ đổi size trong vòng 7 ngày</li>
           <li>Đặt hàng nhanh, chốt đơn trực tiếp qua Zalo</li>
@@ -2976,19 +2976,25 @@
       }
     };
 
+    function isCartItemOnSale(item) {
+      const prod = (catalog.products || []).find(p => p.code === item.code);
+      return prod
+        ? (Boolean(prod.is_sale) || (Number(prod.compare_at_price) > Number(prod.price)))
+        : Boolean(item.is_sale);
+    }
+
     function isCartItemEligibleForVoucher(item) {
       const prod = (catalog.products || []).find(p => p.code === item.code);
       const niche = prod ? prod.niche : (item.niche || '');
-      const isSale = prod
-        ? (Boolean(prod.is_sale) || (Number(prod.compare_at_price) > Number(prod.price)))
-        : Boolean(item.is_sale);
       if (niche === 'phu-kien' || String(item.code || '').toUpperCase().startsWith('PK')) return false;
-      if (isSale) return false;
+      if (isCartItemOnSale(item)) return false;
       return true;
     }
 
     function computeCartTotals() {
       const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const fullPriceSubtotal = cart.reduce((s, x) => s + (isCartItemOnSale(x) ? 0 : x.price * x.qty), 0);
+      const hasSaleItems = cart.some(x => isCartItemOnSale(x));
       const threshold = (catalog.store && catalog.store.freeship_threshold) || 299000;
       let voucherDiscount = 0;
       let voucherStatus = 'none'; // none | ok | partial | ineligible | invalid
@@ -3029,9 +3035,24 @@
       }
 
       const afterDiscount = Math.max(0, subtotal - voucherDiscount);
-      const shipFee = (cart.length > 0 && afterDiscount < threshold) ? SHIPPING_FEE_UNDER_299K : 0;
+      // Chi tinh Freeship dua tren tong gia tri hang NGUYEN GIA (khong tinh hang sale vao moc 299k)
+      const fullPriceAfterDiscount = Math.max(0, fullPriceSubtotal - voucherDiscount);
+      const shipFee = (cart.length > 0 && fullPriceAfterDiscount < threshold) ? SHIPPING_FEE_UNDER_299K : 0;
       const grandTotal = afterDiscount + shipFee;
-      return { subtotal, voucherDiscount, voucherStatus, voucherMsg, afterDiscount, shipFee, grandTotal, threshold, code };
+      return {
+        subtotal,
+        fullPriceSubtotal,
+        fullPriceAfterDiscount,
+        hasSaleItems,
+        voucherDiscount,
+        voucherStatus,
+        voucherMsg,
+        afterDiscount,
+        shipFee,
+        grandTotal,
+        threshold,
+        code
+      };
     }
 
     function applyVoucherCode(codeInput, fromModal) {
@@ -4044,10 +4065,12 @@
         return;
       }
       const t = computeCartTotals();
-      const remain = Math.max(0, t.threshold - t.afterDiscount);
+      const remain = Math.max(0, t.threshold - t.fullPriceAfterDiscount);
       const shipHtml = remain === 0
-        ? `${UI_ICONS.check}<span>Đơn của bạn đã đạt MIỄN PHÍ VẬN CHUYỂN!</span>`
-        : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} để Freeship</span>`;
+        ? `${UI_ICONS.check}<span>Đơn hàng nguyên giá đã đủ ${formatVND(t.threshold)} • MIỄN PHÍ VẬN CHUYỂN!</span>`
+        : (t.hasSaleItems
+            ? `${UI_ICONS.truck}<span>Hàng sale không tính Freeship (phí 16.000đ) • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`
+            : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`);
 
       const vMsgClass = (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') ? 'ok' : 'err';
 
@@ -4296,7 +4319,7 @@
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true">${UI_ICONS.truck}</span>
-              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho mọi đơn hàng từ 299.000đ trên toàn quốc. <strong>Hóa đơn dưới 299.000đ phí ship 16.000đ.</strong></div></div>
+              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho <strong>đơn hàng nguyên giá từ 299.000đ</strong> trên toàn quốc. <strong>Hóa đơn dưới 299.000đ hoặc đơn hàng sale (kể cả trên 299K) phí ship 16.000đ</strong> (nếu mua kèm hàng nguyên giá đủ từ 299K vẫn được Freeship).</div></div>
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
