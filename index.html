@@ -3035,15 +3035,19 @@
       }
 
       const afterDiscount = Math.max(0, subtotal - voucherDiscount);
-      // Chi tinh Freeship dua tren tong gia tri hang NGUYEN GIA (khong tinh hang sale vao moc 299k)
+      const hasAppliedVoucher = voucherDiscount > 0;
+      // Chi tinh Freeship dua tren tong gia tri hang NGUYEN GIA & KHONG dung ma giam gia (ap ma HAVANA10 van +16k ship)
       const fullPriceAfterDiscount = Math.max(0, fullPriceSubtotal - voucherDiscount);
-      const shipFee = (cart.length > 0 && fullPriceAfterDiscount < threshold) ? SHIPPING_FEE_UNDER_299K : 0;
+      const shipFee = (cart.length > 0 && (hasAppliedVoucher || fullPriceAfterDiscount < threshold))
+        ? SHIPPING_FEE_UNDER_299K
+        : 0;
       const grandTotal = afterDiscount + shipFee;
       return {
         subtotal,
         fullPriceSubtotal,
         fullPriceAfterDiscount,
         hasSaleItems,
+        hasAppliedVoucher,
         voucherDiscount,
         voucherStatus,
         voucherMsg,
@@ -4066,11 +4070,13 @@
       }
       const t = computeCartTotals();
       const remain = Math.max(0, t.threshold - t.fullPriceAfterDiscount);
-      const shipHtml = remain === 0
-        ? `${UI_ICONS.check}<span>Đơn hàng nguyên giá đã đủ ${formatVND(t.threshold)} • MIỄN PHÍ VẬN CHUYỂN!</span>`
-        : (t.hasSaleItems
-            ? `${UI_ICONS.truck}<span>Hàng sale không tính Freeship (phí 16.000đ) • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`
-            : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`);
+      const shipHtml = t.hasAppliedVoucher
+        ? `${UI_ICONS.truck}<span>Đơn áp dụng mã ${t.code} không áp dụng Freeship • Phí vận chuyển 16.000đ</span>`
+        : (remain === 0
+            ? `${UI_ICONS.check}<span>Đơn hàng nguyên giá đã đủ ${formatVND(t.threshold)} • MIỄN PHÍ VẬN CHUYỂN!</span>`
+            : (t.hasSaleItems
+                ? `${UI_ICONS.truck}<span>Hàng sale không tính Freeship (phí 16.000đ) • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`
+                : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`));
 
       const vMsgClass = (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') ? 'ok' : 'err';
 
@@ -4299,7 +4305,8 @@
               <div style="font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:3px;">Giảm 10% khi đặt hàng qua Website</div>
               <div style="font-size:12px;color:var(--ink-soft);line-height:1.45;">
                 • Áp dụng cho các sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).<br/>
-                • <strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.
+                • <strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.<br/>
+                • <strong>Không áp dụng đồng thời với Freeship</strong> (đơn dùng mã tính phí ship 16.000đ).
               </div>
             </div>
             <button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('HAVANA10', true)">
@@ -4319,7 +4326,7 @@
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true">${UI_ICONS.truck}</span>
-              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho <strong>đơn hàng nguyên giá từ 299.000đ</strong> trên toàn quốc. <strong>Hóa đơn dưới 299.000đ hoặc đơn hàng sale (kể cả trên 299K) phí ship 16.000đ</strong> (nếu mua kèm hàng nguyên giá đủ từ 299K vẫn được Freeship).</div></div>
+              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho <strong>đơn hàng nguyên giá từ 299.000đ không dùng mã giảm giá</strong> trên toàn quốc. <strong>Hóa đơn dưới 299.000đ, đơn hàng sale (kể cả trên 299K) hoặc đơn áp dụng mã HAVANA10 phí ship 16.000đ</strong> (mua kèm hàng nguyên giá đủ từ 299K và không dùng mã vẫn được Freeship).</div></div>
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
