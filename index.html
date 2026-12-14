@@ -10,14 +10,14 @@
   <meta property="og:description" content="Thời trang nữ, Áo dài thiết kế & Phụ kiện Havana Đà Nẵng • Freeship đơn từ 299K • Đổi size trong 7 ngày." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://havana-store.pages.dev/" />
-  <meta property="og:image" content="https://havana-store.pages.dev/images/ao-dai-banner.jpg" />
+  <meta property="og:image" content="https://havana-store.pages.dev/images/hero-1.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://bizweb.dktcdn.net" crossorigin />
   <link rel="dns-prefetch" href="https://bizweb.dktcdn.net" />
-  <link rel="preload" as="image" href="images/ao-dai-1.jpg" fetchpriority="high" />
-  <link rel="preload" as="image" href="images/ao-dai-2.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-1.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-2.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
 
   <style>
@@ -2542,7 +2542,7 @@
   <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
       <div class="hero-slide s1" data-slide-niche="ao-dai">
-        <img class="hero-bg-blur" src="images/ao-dai-banner.jpg" data-base="images/ao-dai-banner" data-fallback-bg="images/banner" alt="" aria-hidden="true" decoding="async" fetchpriority="high" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/banner.jpeg" data-base="images/banner" data-exts="jpeg,jpg,png,webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -2556,11 +2556,11 @@
           </div>
           <div class="hero-visual-strip style-polaroid">
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img id="heroCardAoDai1" src="images/ao-dai-1.jpg" decoding="async" fetchpriority="high" data-base="images/ao-dai-1" data-fallback-local="images/hero-1" data-fallback-niche="ao-dai" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE" alt="Áo Dài Thiết Kế Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoDai1" src="images/hero-1.jpg" decoding="async" fetchpriority="high" data-base="images/hero-1" data-fallback-niche="ao-dai" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9EAEF/162222?text=AO+DAI+THIET+KE" alt="Áo Dài Thiết Kế Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Dài Thiết Kế <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img id="heroCardAoDai2" src="images/ao-dai-2.jpg" decoding="async" fetchpriority="high" data-base="images/ao-dai-2" data-fallback-local="images/hero-2" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoDai2" src="images/hero-2.jpg" decoding="async" fetchpriority="high" data-base="images/hero-2" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Dài Cách Tân <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
           </div>
@@ -3541,14 +3541,19 @@
     let localImgKeysByCode = {};
 
     function applyLocalImgManifest(data) {
-      if (!data || !Array.isArray(data.files)) return;
+      const filesArr = Array.isArray(data)
+        ? data
+        : (data && Array.isArray(data.files) ? data.files : (data && Array.isArray(data.images) ? data.images : null));
+      if (!filesArr) return;
       const nextMap = {};
       const byCode = {};
-      data.files.forEach(entry => {
-        const raw = String(entry || '').trim();
+      filesArr.forEach(entry => {
+        const raw = String(entry || '').trim().replace(/\\/g, '/');
         if (!raw) return;
-        const hasExt = /\.[a-z0-9]+$/i.test(raw);
-        const filename = hasExt ? raw : `${raw}.jpg`;
+        const leaf = raw.split('/').pop();
+        if (!leaf) return;
+        const hasExt = /\.[a-z0-9]+$/i.test(leaf);
+        const filename = hasExt ? leaf : `${leaf}.jpg`;
         const base = filename.replace(/\.[^.]+$/, '').toUpperCase();
         nextMap[base] = filename;
         const prefix = base.split('_')[0];
@@ -3559,7 +3564,7 @@
       });
       localImgMap = nextMap;
       localImgKeysByCode = byCode;
-      localImgVersion = String(data.v || '').trim();
+      localImgVersion = String((data && (data.v || data.updated_at)) || '').trim();
       localImgManifestLoaded = true;
     }
 
@@ -3618,8 +3623,10 @@
         if (localImgManifestLoaded) {
           const localUrl = resolveLocalProductUrl(code, color, isCard !== false);
           if (localUrl) pushUnique(localUrl);
-        } else {
-          pushUnique(`images/products/${code}.jpg`);
+        }
+        if (!list.length) {
+          const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
+          pushUnique(`images/products/${code}.jpg${ver}`);
         }
       }
       if (p && Array.isArray(p.images) && p.images[0]) pushUnique(p.images[0]);
@@ -4433,8 +4440,8 @@
       let needsRender = !cachedCatStamp;
 
       const [imgRes, catRes] = await Promise.allSettled([
-        fetch(`data/local_images.json?v=${bust}`),
-        fetch(`data/catalog.json?v=${bust}`)
+        fetch(`data/local_images.json?v=${Date.now()}`, { cache: 'no-store' }),
+        fetch(`data/catalog.json?v=${bust}`, { cache: forceRefresh ? 'no-store' : 'default' })
       ]);
 
       if (imgRes.status === 'fulfilled' && imgRes.value && imgRes.value.ok) {
