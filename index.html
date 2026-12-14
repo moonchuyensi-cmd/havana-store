@@ -3548,14 +3548,16 @@
       const nextMap = {};
       const byCode = {};
       filesArr.forEach(entry => {
-        const raw = String(entry || '').trim().replace(/\\/g, '/');
+        const raw = String(entry || '').trim().replace(/\\/g, '/').replace(/^\.\//, '');
         if (!raw) return;
         const leaf = raw.split('/').pop();
         if (!leaf) return;
         const hasExt = /\.[a-z0-9]+$/i.test(leaf);
-        const filename = hasExt ? leaf : `${leaf}.jpg`;
-        const base = filename.replace(/\.[^.]+$/, '').toUpperCase();
-        nextMap[base] = filename;
+        const fullPath = raw.includes('/')
+          ? (raw.startsWith('/') ? raw.slice(1) : raw)
+          : `images/products/${hasExt ? leaf : `${leaf}.jpg`}`;
+        const base = leaf.replace(/\.[^.]+$/, '').toUpperCase();
+        nextMap[base] = fullPath;
         const prefix = base.split('_')[0];
         if (prefix) {
           if (!byCode[prefix]) byCode[prefix] = [];
@@ -3600,17 +3602,18 @@
         return '';
       };
 
+      const withVer = (p) => p ? `${p}${ver}` : '';
       if (isCard) {
-        if (localImgMap[code]) return `images/products/${localImgMap[code]}${ver}`;
+        if (localImgMap[code]) return withVer(localImgMap[code]);
         const colorFile = findColorMatch();
-        if (colorFile) return `images/products/${colorFile}${ver}`;
-        if (codeKeys.length) return `images/products/${localImgMap[codeKeys[0]]}${ver}`;
+        if (colorFile) return withVer(colorFile);
+        if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
         return '';
       } else {
         const colorFile = findColorMatch();
-        if (colorFile) return `images/products/${colorFile}${ver}`;
-        if (localImgMap[code]) return `images/products/${localImgMap[code]}${ver}`;
-        if (codeKeys.length) return `images/products/${localImgMap[codeKeys[0]]}${ver}`;
+        if (colorFile) return withVer(colorFile);
+        if (localImgMap[code]) return withVer(localImgMap[code]);
+        if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
         return '';
       }
     }
@@ -3620,14 +3623,13 @@
       const list = [];
       const pushUnique = (u) => { if (u && !list.includes(u)) list.push(u); };
       if (code) {
+        const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
         if (localImgManifestLoaded) {
           const localUrl = resolveLocalProductUrl(code, color, isCard !== false);
           if (localUrl) pushUnique(localUrl);
         }
-        if (!list.length) {
-          const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
-          pushUnique(`images/products/${code}.jpg${ver}`);
-        }
+        pushUnique(`images/products/${code}.jpg${ver}`);
+        pushUnique(`${code}.jpg${ver}`);
       }
       if (p && Array.isArray(p.images) && p.images[0]) pushUnique(p.images[0]);
       pushUnique('https://placehold.co/600x800/F6F8F8/6B7F7F?text=HAVANA');
