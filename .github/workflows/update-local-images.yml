@@ -2,55 +2,54 @@ name: Auto Update Local Images Manifest
 
 on:
   push:
-    branches: [ main ]
     paths:
       - 'images/products/**'
+      - '*.jpg'
+      - '*.jpeg'
+      - '*.png'
+      - '*.webp'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-manifest:
+  update-manifest:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Generate data/local_images.json
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Scan all product images
         run: |
-          python3 - << 'EOF'
-          import json
-          from datetime import datetime, timezone, timedelta
+          python3 - <<'EOF'
+          import json, time
           from pathlib import Path
 
-          img_dir = Path("images/products")
-          exts = {".jpg", ".jpeg", ".png", ".webp"}
-          files = sorted(
-              p.name for p in img_dir.iterdir()
-              if p.is_file() and p.suffix.lower() in exts
-          ) if img_dir.exists() else []
+          exts = {'.jpg', '.jpeg', '.png', '.webp'}
+          files = []
 
-          vn_time = datetime.now(timezone(timedelta(hours=7)))
-          manifest = {
-              "v": vn_time.strftime("%Y%m%d%H%M"),
-              "files": files
-          }
+          # 1. Quet trong images/products/
+          prod_dir = Path('images/products')
+          if prod_dir.exists():
+              for p in sorted(prod_dir.rglob('*')):
+                  if p.is_file() and p.suffix.lower() in exts:
+                      files.append(p.as_posix())
 
-          out = Path("data/local_images.json")
+          # 2. Quet them anh san pham o thu muc goc /
+          for p in sorted(Path('.').iterdir()):
+              if p.is_file() and p.suffix.lower() in exts:
+                  files.append('/' + p.name)
+
+          out = Path('data/local_images.json')
           out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-          print(f"Generated {out} with {len(files)} images (v={manifest['v']})")
+          out.write_text(json.dumps({'v': str(int(time.time())), 'files': files}, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(f'Updated {out} with {len(files)} images.')
           EOF
-
-      - name: Commit and push manifest
+      - name: Commit & Push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/local_images.json
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore: auto update data/local_images.json"
-            git push
-          fi
+          git diff --cached --quiet || (git commit -m "chore: auto update data/local_images.json (all folders)" && git push)
