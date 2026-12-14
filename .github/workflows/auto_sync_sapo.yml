@@ -2,7 +2,7 @@ name: Auto Sync Sapo Catalog
 
 on:
   schedule:
-    - cron: '0 1,5,10 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
