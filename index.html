@@ -4305,6 +4305,10 @@
     let localImgMap = {};
     let localImgKeysByCode = {};
 
+    function encodeLocalPath(p) {
+      return String(p || '').split('/').map(seg => encodeURIComponent(seg)).join('/');
+    }
+
     function applyLocalImgManifest(data) {
       const filesArr = Array.isArray(data)
         ? data
@@ -4321,12 +4325,14 @@
         const fullPath = raw.includes('/')
           ? (raw.startsWith('/') ? raw.slice(1) : raw)
           : `images/products/${hasExt ? leaf : `${leaf}.jpg`}`;
-        const base = leaf.replace(/\.[^.]+$/, '').toUpperCase();
-        nextMap[base] = fullPath;
-        const prefix = base.split('_')[0];
+        const safePath = encodeLocalPath(fullPath);
+        const base = leaf.replace(/\.[^.]+$/, '').trim().toUpperCase();
+        nextMap[base] = safePath;
+        // Nhan dien ma san pham voi moi ky tu phan cach: _, -, khoang trang, dau ngoac (, [
+        const prefix = base.split(/[_\-\s\(\[\.]+/)[0];
         if (prefix) {
           if (!byCode[prefix]) byCode[prefix] = [];
-          byCode[prefix].push(base);
+          if (!byCode[prefix].includes(base)) byCode[prefix].push(base);
         }
       });
       localImgMap = nextMap;
@@ -4352,24 +4358,37 @@
 
     function resolveLocalProductUrl(code, color, isCard) {
       if (!code) return '';
+      const codeUp = String(code).trim().toUpperCase();
       const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
-      const slugUp = slugifyColorVN(color).toUpperCase();
-      const firstWord = slugUp.split('-')[0] || '';
-      const codeKeys = localImgKeysByCode[code] || [];
+      const slug = slugifyColorVN(color);
+      const firstWord = slug.split('-')[0] || '';
+      const codeKeys = localImgKeysByCode[codeUp] || [];
+
+      const getSuffixSlug = (k) => {
+        if (k === codeUp) return '';
+        const rest = k.slice(codeUp.length).replace(/^[_\-\s\(\[\.]+/, '');
+        return slugifyColorVN(rest);
+      };
 
       const findColorMatch = () => {
-        if (slugUp && localImgMap[`${code}_${slugUp}`]) return localImgMap[`${code}_${slugUp}`];
-        if (firstWord && localImgMap[`${code}_${firstWord}`]) return localImgMap[`${code}_${firstWord}`];
-        if (slugUp) {
-          const partial = codeKeys.find(k => k !== code && (k.endsWith(`_${slugUp}`) || (firstWord && k.includes(`_${firstWord}`))));
-          if (partial) return localImgMap[partial];
+        if (!slug || !codeKeys.length) return '';
+        let hit = codeKeys.find(k => k !== codeUp && getSuffixSlug(k) === slug);
+        if (hit) return localImgMap[hit];
+        if (firstWord) {
+          hit = codeKeys.find(k => k !== codeUp && getSuffixSlug(k) === firstWord);
+          if (hit) return localImgMap[hit];
         }
-        return '';
+        hit = codeKeys.find(k => {
+          if (k === codeUp) return false;
+          const suf = getSuffixSlug(k);
+          return suf && (suf.includes(slug) || (firstWord && suf.includes(firstWord)));
+        });
+        return hit ? localImgMap[hit] : '';
       };
 
       const withVer = (p) => p ? `${p}${ver}` : '';
       if (isCard) {
-        if (localImgMap[code]) return withVer(localImgMap[code]);
+        if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
         const colorFile = findColorMatch();
         if (colorFile) return withVer(colorFile);
         if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
@@ -4377,7 +4396,7 @@
       } else {
         const colorFile = findColorMatch();
         if (colorFile) return withVer(colorFile);
-        if (localImgMap[code]) return withVer(localImgMap[code]);
+        if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
         if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
         return '';
       }
