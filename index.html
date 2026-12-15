@@ -727,12 +727,50 @@
       gap: 10px;
     }
     .trust-item.voucher-highlight {
-      background: var(--mint-soft);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--mint-soft) 0%, #FFFFFF 60%, var(--cream) 100%);
       border-color: var(--mint);
+      box-shadow: 0 2px 10px rgba(59, 142, 141, 0.1);
+    }
+    .trust-item.voucher-highlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+      transform: translateX(-120%);
+      animation: vwShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes vwShimmer {
+      0%, 62% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
     }
     .trust-item.voucher-highlight .trust-ico {
       background: var(--mint-dark);
       color: var(--mint);
+      box-shadow: 0 2px 8px rgba(23, 50, 45, 0.18);
+    }
+    .vw-count-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: var(--r-pill);
+      background: var(--mint-dark);
+      color: var(--mint);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+    }
+    @media (max-width: 767px) {
+      .trust-item.voucher-highlight {
+        background: transparent;
+        box-shadow: none;
+      }
+      .trust-item.voucher-highlight::after { display: none; }
+      .vw-count-pill { display: none; }
     }
     .trust-item {
       display: flex;
@@ -1973,41 +2011,176 @@
       border-radius: var(--r-pill);
       margin-bottom: 18px;
     }
-    .voucher-ticket {
-      border: 1.5px dashed var(--mint-deep);
+    .vw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .vw-card {
       background: var(--surface);
-      border-radius: var(--r-md);
-      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(23, 50, 45, 0.04);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .vw-card.is-saved {
+      border-color: var(--mint-deep);
+      background: #FAFEFE;
+    }
+    .vw-ticket-row {
+      display: flex;
+      align-items: stretch;
+      min-height: 70px;
+      position: relative;
+    }
+    .vw-stub {
+      width: 74px;
+      flex-shrink: 0;
+      background: linear-gradient(160deg, var(--mint-dark) 0%, #204640 100%);
+      color: var(--mint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      position: relative;
+      border-right: 1.5px dashed rgba(138, 210, 209, 0.45);
+    }
+    .vw-stub::before,
+    .vw-stub::after {
+      content: "";
+      position: absolute;
+      right: -6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      z-index: 2;
+    }
+    .vw-stub::before { top: -6px; }
+    .vw-stub::after { bottom: -6px; }
+    .vw-stub-val {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+    .vw-stub-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-top: 3px;
+    }
+    .vw-main {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
     }
-    .voucher-code-badge {
+    .vw-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .vw-top-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    .vw-code-pill {
       display: inline-block;
-      background: var(--mint-dark);
-      color: var(--mint);
-      font-size: var(--text-xs);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint);
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: var(--r-xs);
-      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
+    .vw-title {
+      font-size: var(--text-sm);
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vw-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vw-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .vw-cond-toggle {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--mint-deep);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .vw-cond-toggle:hover { text-decoration: underline; }
+    .vw-terms {
+      display: none;
+      padding: 8px 12px 10px;
+      border-top: 1px dashed var(--line);
+      background: var(--bg);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .vw-card.terms-open .vw-terms { display: block; }
     .voucher-apply-btn {
       border: 0;
       background: var(--mint-dark);
       color: #FFFFFF;
       border-radius: var(--r-pill);
-      padding: 8px 14px;
-      font-size: var(--text-xs);
+      padding: 7px 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease;
     }
     .voucher-apply-btn:hover { background: var(--mint-dark-hover); }
+    .voucher-apply-btn.saved {
+      background: var(--mint-soft);
+      color: var(--success);
+      border: 1px solid var(--mint-deep);
+    }
+    .vw-more-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      border: 1px dashed var(--line-warm);
+      background: var(--surface);
+      margin-bottom: 14px;
+    }
     .cart-voucher-box {
       background: var(--surface);
       border: 1px solid var(--line-warm);
@@ -2637,11 +2810,11 @@
       <div class="trust-grid">
         <div class="trust-item voucher-highlight" onclick="openInfoModal('voucher')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Voucher giảm 10%</span><span class="trust-title-short">Voucher 10%</span></div>
-            <div class="trust-sub">Mã HAVANA10 đặt web</div>
+            <div class="trust-title"><span class="trust-title-full">Ví Voucher<span class="vw-count-pill num" id="vwTrustBadge">1 MÃ</span></span><span class="trust-title-short">Ví Voucher</span></div>
+            <div class="trust-sub" id="vwTrustSub">1 ưu đãi sẵn dùng</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
@@ -2971,8 +3144,16 @@
       HAVANA10: {
         code: 'HAVANA10',
         percent: 10,
-        title: 'Giảm 10% khi đặt hàng qua Website',
-        desc: 'Không áp dụng cho Phụ Kiện và sản phẩm đang giảm giá.'
+        badgeVal: '-10%',
+        badgeTag: 'WEB',
+        title: 'Giảm 10% đặt qua Website',
+        shortNote: 'Hàng nguyên giá • Không kèm Freeship',
+        desc: 'Không áp dụng cho Phụ Kiện và sản phẩm đang giảm giá.',
+        terms: [
+          'Áp dụng cho sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.',
+          '<strong>Không áp dụng đồng thời với Freeship</strong> (đơn dùng mã tính phí ship 16.000đ).'
+        ]
       }
     };
 
@@ -4283,12 +4464,20 @@
       renderProducts(); renderMobileDropdown();
     }
 
+    function toggleVoucherTerms(cardId, btnEl) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const open = card.classList.toggle('terms-open');
+      if (btnEl) btnEl.textContent = open ? 'Thu gọn ▴' : 'Điều kiện ▾';
+    }
+
     function openInfoModal(type, nicheHint) {
       const box = document.getElementById('infoContent');
       if (!box) return;
       const activeTab = ['voucher', 'policy', 'size', 'stores'].includes(type) ? type : 'policy';
+      const voucherList = Object.values(VOUCHERS);
       const headerMeta = {
-        voucher: { title: 'Ưu Đãi Voucher Website Havana', sub: 'Lưu mã ngay để được giảm trực tiếp trong giỏ hàng khi đặt qua website.' },
+        voucher: { title: 'Ví Voucher', sub: `Hiện có ${voucherList.length} ưu đãi sẵn dùng — lưu mã để tự động áp dụng trong giỏ hàng.` },
         policy: { title: 'Chính Sách Đổi Trả & Giao Hàng', sub: 'Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.' },
         size: { title: 'Hướng Dẫn Chọn Size Chuẩn Havana', sub: 'Thông số tham khảo cho nữ 18–24 tuổi (phân vân giữa 2 size hãy chọn nhỉnh hơn 1 size).' },
         stores: { title: 'Hệ Thống Cửa Hàng Havana', sub: 'Giờ mở cửa: 08:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ Nhật).' }
@@ -4296,7 +4485,7 @@
 
       const tabsHtml = `
         <div class="im-tabs" role="tablist">
-          <button type="button" class="im-tab ${activeTab === 'voucher' ? 'active' : ''}" onclick="openInfoModal('voucher')">Voucher</button>
+          <button type="button" class="im-tab ${activeTab === 'voucher' ? 'active' : ''}" onclick="openInfoModal('voucher')">Ví Voucher</button>
           <button type="button" class="im-tab ${activeTab === 'policy' ? 'active' : ''}" onclick="openInfoModal('policy')">Chính sách</button>
           <button type="button" class="im-tab ${activeTab === 'size' ? 'active' : ''}" onclick="openInfoModal('size', '${nicheHint || ''}')">Bảng size</button>
           <button type="button" class="im-tab ${activeTab === 'stores' ? 'active' : ''}" onclick="openInfoModal('stores')">Cửa hàng</button>
@@ -4307,24 +4496,40 @@
       let footerBtn = `<button type="button" class="btn-primary" style="margin-top:0;" onclick="closeInfoModal()">Đã hiểu</button>`;
 
       if (activeTab === 'voucher') {
-        bodyHtml = `
-          <div class="voucher-ticket">
-            <div style="min-width:0;flex:1;">
-              <span class="voucher-code-badge num">HAVANA10</span>
-              <div style="font-weight:800;font-size:14.5px;color:var(--ink);margin-bottom:3px;">Giảm 10% khi đặt hàng qua Website</div>
-              <div style="font-size:12px;color:var(--ink-soft);line-height:1.45;">
-                • Áp dụng cho các sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).<br/>
-                • <strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.<br/>
-                • <strong>Không áp dụng đồng thời với Freeship</strong> (đơn dùng mã tính phí ship 16.000đ).
+        const cardsHtml = voucherList.map((v, idx) => {
+          const isSaved = String(appliedVoucherCode || '').toUpperCase() === v.code;
+          const termsHtml = (v.terms || [v.desc]).map(line => `• ${line}`).join('<br/>');
+          return `
+            <div class="vw-card ${isSaved ? 'is-saved' : ''}" id="vwCard_${idx}">
+              <div class="vw-ticket-row">
+                <div class="vw-stub">
+                  <span class="vw-stub-val num">${v.badgeVal || `-${v.percent}%`}</span>
+                  <span class="vw-stub-tag">${v.badgeTag || 'WEB'}</span>
+                </div>
+                <div class="vw-main">
+                  <div class="vw-info">
+                    <div class="vw-top-line">
+                      <span class="vw-code-pill num">${v.code}</span>
+                      <span class="vw-title">${v.title}</span>
+                    </div>
+                    <div class="vw-sub">${v.shortNote || v.desc}</div>
+                    <div class="vw-meta-row">
+                      <button type="button" class="vw-cond-toggle" onclick="toggleVoucherTerms('vwCard_${idx}', this)">Điều kiện ▾</button>
+                    </div>
+                  </div>
+                  <button type="button" class="voucher-apply-btn ${isSaved ? 'saved' : ''}" onclick="applyVoucherCode('${v.code}', true)">
+                    ${isSaved ? '✓ Đã lưu' : 'Lưu mã'}
+                  </button>
+                </div>
               </div>
+              <div class="vw-terms">${termsHtml}</div>
             </div>
-            <button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('HAVANA10', true)">
-              ${appliedVoucherCode === 'HAVANA10' ? 'Đã lưu' : 'Áp dụng'}
-            </button>
-          </div>
-          <div class="dm-callout" style="margin-bottom:18px;">
-            <strong>Cách dùng:</strong> Thêm sản phẩm nguyên giá vào giỏ hàng, sau đó bấm chọn mã <strong>HAVANA10</strong> ngay trong mục Giỏ hàng để tự động trừ 10%.
-          </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <div class="vw-list">${cardsHtml}</div>
+          <div class="vw-more-hint">Các ưu đãi mới của Havana sẽ tự động cập nhật trong Ví Voucher này.</div>
         `;
       } else if (activeTab === 'policy') {
         bodyHtml = `
