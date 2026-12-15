@@ -4356,13 +4356,14 @@
       return s;
     }
 
-    function resolveLocalProductUrl(code, color, isCard) {
-      if (!code) return '';
+    function resolveLocalColorOnly(code, color) {
+      if (!code) return { exact: '', anyColor: '', generic: '' };
       const codeUp = String(code).trim().toUpperCase();
       const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
       const slug = slugifyColorVN(color);
       const firstWord = slug.split('-')[0] || '';
       const codeKeys = localImgKeysByCode[codeUp] || [];
+      const withVer = (p) => p ? `${p}${ver}` : '';
 
       const getSuffixSlug = (k) => {
         if (k === codeUp) return '';
@@ -4370,30 +4371,34 @@
         return slugifyColorVN(rest);
       };
 
-      const findColorMatch = () => {
-        if (!slug || !codeKeys.length) return '';
+      let exact = '';
+      if (slug && codeKeys.length) {
         let hit = codeKeys.find(k => k !== codeUp && getSuffixSlug(k) === slug);
-        if (hit) return localImgMap[hit];
-        if (firstWord) {
+        if (!hit && firstWord) {
           hit = codeKeys.find(k => k !== codeUp && getSuffixSlug(k) === firstWord);
-          if (hit) return localImgMap[hit];
         }
-        hit = codeKeys.find(k => {
-          if (k === codeUp) return false;
-          const suf = getSuffixSlug(k);
-          return suf && (suf.includes(slug) || (firstWord && suf.includes(firstWord)));
-        });
-        return hit ? localImgMap[hit] : '';
-      };
+        if (!hit) {
+          hit = codeKeys.find(k => {
+            if (k === codeUp) return false;
+            const suf = getSuffixSlug(k);
+            return suf && (suf.includes(slug) || (firstWord && suf.includes(firstWord)));
+          });
+        }
+        if (hit && localImgMap[hit]) exact = withVer(localImgMap[hit]);
+      }
 
-      const withVer = (p) => p ? `${p}${ver}` : '';
-      const colorFile = findColorMatch();
-      if (colorFile) return withVer(colorFile);
       const anyColorKey = codeKeys.find(k => k !== codeUp);
-      if (anyColorKey && localImgMap[anyColorKey]) return withVer(localImgMap[anyColorKey]);
-      if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
-      if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
-      return '';
+      const anyColor = (anyColorKey && localImgMap[anyColorKey]) ? withVer(localImgMap[anyColorKey]) : '';
+      const generic = localImgMap[codeUp]
+        ? withVer(localImgMap[codeUp])
+        : (codeKeys.length ? withVer(localImgMap[codeKeys[0]]) : '');
+
+      return { exact, anyColor, generic };
+    }
+
+    function resolveLocalProductUrl(code, color, isCard) {
+      const r = resolveLocalColorOnly(code, color);
+      return r.exact || r.anyColor || r.generic || '';
     }
 
     function buildProductImgCandidates(p, color, isCard) {
@@ -4402,13 +4407,13 @@
       const pushUnique = (u) => { if (u && !list.includes(u)) list.push(u); };
       if (code) {
         const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
-        const slug = slugifyColorVN(color);
+        const targetColor = color || ((p && Array.isArray(p.colors) && p.colors[0]) || '');
+        const slug = slugifyColorVN(targetColor);
         const firstWord = slug.split('-')[0] || '';
-        // 1. Uu tien anh khop dung mau (trong manifest hoac goi truc tiep ca 2 thu muc images/ va images/products/)
-        if (localImgManifestLoaded) {
-          const localUrl = resolveLocalProductUrl(code, color, isCard !== false);
-          if (localUrl) pushUnique(localUrl);
-        }
+        const manifestHit = localImgManifestLoaded ? resolveLocalColorOnly(code, targetColor) : { exact: '', anyColor: '', generic: '' };
+
+        // 1. UU TIEN CAO NHAT: Anh khop dung mau (trong manifest hoac goi truc tiep ca images/products/ va images/)
+        if (manifestHit.exact) pushUnique(manifestHit.exact);
         if (slug) {
           pushUnique(`images/products/${code}_${slug}.jpg${ver}`);
           pushUnique(`images/${code}_${slug}.jpg${ver}`);
@@ -4417,15 +4422,20 @@
             pushUnique(`images/${code}_${firstWord}.jpg${ver}`);
           }
         }
-        // 2. Neu dang o the ngoai luoi va chua co mau -> thu mau dau tien cua SP
-        if (isCard && !slug && p && Array.isArray(p.colors) && p.colors.length) {
-          const c0 = slugifyColorVN(p.colors[0]);
-          if (c0) {
-            pushUnique(`images/products/${code}_${c0}.jpg${ver}`);
-            pushUnique(`images/${code}_${c0}.jpg${ver}`);
-          }
+        // 2. Neu o the ngoai luoi hoac mau dang chon chua co anh rieng -> thu cac mau con lai cua SP trong ca 2 thu muc
+        if (p && Array.isArray(p.colors)) {
+          p.colors.forEach(c => {
+            const cs = slugifyColorVN(c);
+            if (cs && cs !== slug) {
+              pushUnique(`images/products/${code}_${cs}.jpg${ver}`);
+              pushUnique(`images/${code}_${cs}.jpg${ver}`);
+            }
+          });
         }
-        // 3. Du phong anh chung theo ma
+        if (manifestHit.anyColor) pushUnique(manifestHit.anyColor);
+
+        // 3. CHI khi KHONG CO bat ky anh phan loai mau nao moi lay anh chung [MA].jpg
+        if (manifestHit.generic) pushUnique(manifestHit.generic);
         pushUnique(`images/products/${code}.jpg${ver}`);
         pushUnique(`images/${code}.jpg${ver}`);
         pushUnique(`${code}.jpg${ver}`);
