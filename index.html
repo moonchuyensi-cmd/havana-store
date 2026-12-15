@@ -2167,6 +2167,110 @@
       background: var(--surface);
       margin-bottom: 14px;
     }
+    .vw-tiers-wrap {
+      padding: 0 11px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vw-tiers {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .vw-tier-pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 7px;
+      padding: 5px 3px;
+      text-align: center;
+      line-height: 1.2;
+      transition: all 0.16s ease;
+    }
+    .vw-tier-pill .t-qty {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .vw-tier-pill .t-pct {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .vw-tier-pill.active {
+      background: var(--mint-dark);
+      border-color: var(--mint-dark);
+    }
+    .vw-tier-pill.active .t-qty,
+    .vw-tier-pill.active .t-pct {
+      color: #FFFFFF;
+    }
+    .vw-tier-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .vw-card.is-disabled {
+      opacity: 0.72;
+      background: #F9FAFA;
+    }
+    .vw-card.is-disabled .vw-stub {
+      background: linear-gradient(160deg, #8FA3A3 0%, #6F8585 100%);
+    }
+    .voucher-apply-btn.disabled {
+      background: #E5EBEB;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    @keyframes vwShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .vw-shake {
+      animation: vwShake 0.34s ease;
+    }
+    .cart-excl-tag {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #C2410C;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .cart-vw-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .cart-vw-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-vw-rule {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
     .cart-voucher-box {
       background: var(--surface);
       border: 1px solid var(--line-warm);
@@ -2204,13 +2308,19 @@
       white-space: nowrap;
     }
     .cart-voucher-quick {
-      margin-top: 7px;
+      margin-top: 8px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       font-size: var(--text-xs);
       color: var(--ink-soft);
+    }
+    .cart-voucher-chip.active {
+      background: var(--mint-dark);
+      color: #FFFFFF;
+      border-style: solid;
+      border-color: var(--mint-dark);
     }
     .cart-voucher-chip {
       border: 1px dashed var(--mint-deep);
@@ -2800,7 +2910,7 @@
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Ví Voucher</span></div>
-            <div class="trust-sub" id="vwTrustSub">1 ưu đãi sẵn dùng</div>
+            <div class="trust-sub" id="vwTrustSub">2 gói ưu đãi sẵn dùng</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
@@ -3130,18 +3240,134 @@
       HAVANA10: {
         code: 'HAVANA10',
         percent: 10,
+        minQty: 1,
         badgeVal: '-10%',
         badgeTag: 'WEB',
         title: 'Giảm 10% đặt qua Website',
-        shortNote: 'Hàng nguyên giá • Không kèm Freeship',
-        desc: 'Không áp dụng cho Phụ Kiện và sản phẩm đang giảm giá.',
+        shortNote: 'Hàng nguyên giá • Không chồng CTKM',
+        desc: 'Không áp dụng cho Phụ Kiện, hàng đang giảm giá và không áp dụng chồng chương trình.',
         terms: [
           'Áp dụng cho sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).',
-          '<strong>Không áp dụng</strong> với Phụ Kiện và hàng đang giảm giá.',
-          '<strong>Không áp dụng đồng thời với Freeship</strong> (đơn dùng mã tính phí ship 16.000đ).'
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
+        ]
+      },
+      MUA2GIAM5: {
+        code: 'MUA2GIAM5',
+        percent: 5,
+        minQty: 2,
+        badgeVal: '-5%',
+        badgeTag: '2 SP',
+        title: 'Mua từ 2 SP giảm 5%',
+        shortNote: 'Đơn từ 2 SP nguyên giá • Không chồng CTKM',
+        desc: 'Áp dụng cho đơn từ 2 sản phẩm nguyên giá trở lên. Không áp dụng chồng chương trình.',
+        terms: [
+          'Áp dụng cho đơn từ <strong>2 sản phẩm nguyên giá</strong> trở lên.',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
+        ]
+      },
+      MUA3GIAM7: {
+        code: 'MUA3GIAM7',
+        percent: 7,
+        minQty: 3,
+        badgeVal: '-7%',
+        badgeTag: '3 SP',
+        title: 'Mua từ 3 SP giảm 7%',
+        shortNote: 'Đơn từ 3 SP nguyên giá • Không chồng CTKM',
+        desc: 'Áp dụng cho đơn từ 3 sản phẩm nguyên giá trở lên. Không áp dụng chồng chương trình.',
+        terms: [
+          'Áp dụng cho đơn từ <strong>3 sản phẩm nguyên giá</strong> trở lên.',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
+        ]
+      },
+      MUA5GIAM10: {
+        code: 'MUA5GIAM10',
+        percent: 10,
+        minQty: 5,
+        badgeVal: '-10%',
+        badgeTag: '5 SP',
+        title: 'Mua từ 5 SP giảm 10%',
+        shortNote: 'Đơn từ 5 SP nguyên giá • Không chồng CTKM',
+        desc: 'Áp dụng cho đơn từ 5 sản phẩm nguyên giá trở lên. Không áp dụng chồng chương trình.',
+        terms: [
+          'Áp dụng cho đơn từ <strong>5 sản phẩm nguyên giá</strong> trở lên.',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
+        ]
+      },
+      MUA10GIAM15: {
+        code: 'MUA10GIAM15',
+        percent: 15,
+        minQty: 10,
+        maxQty: 29,
+        badgeVal: '-15%',
+        badgeTag: '10–29 SP',
+        title: 'Mua 10–29 SP giảm 15%',
+        shortNote: 'Đơn từ 10–29 SP nguyên giá • Không chồng CTKM',
+        desc: 'Áp dụng cho đơn từ 10 đến 29 sản phẩm nguyên giá. Không áp dụng chồng chương trình.',
+        terms: [
+          'Áp dụng cho đơn từ <strong>10 đến 29 sản phẩm nguyên giá</strong>.',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
+        ]
+      },
+      MUA30GIAM20: {
+        code: 'MUA30GIAM20',
+        percent: 20,
+        minQty: 30,
+        badgeVal: '-20%',
+        badgeTag: '30+ SP',
+        title: 'Mua từ 30 SP giảm 20%',
+        shortNote: 'Đơn từ 30 SP nguyên giá • Không chồng CTKM',
+        desc: 'Áp dụng cho đơn từ 30 sản phẩm nguyên giá trở lên. Không áp dụng chồng chương trình.',
+        terms: [
+          'Áp dụng cho đơn từ <strong>30 sản phẩm nguyên giá</strong> trở lên.',
+          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
+          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
         ]
       }
     };
+
+    const COMBO_TIERS = [
+      { code: 'MUA2GIAM5', minQty: 2, maxQty: 2, percent: 5, labelQty: '2 SP', labelPct: '-5%' },
+      { code: 'MUA3GIAM7', minQty: 3, maxQty: 4, percent: 7, labelQty: '3 SP', labelPct: '-7%' },
+      { code: 'MUA5GIAM10', minQty: 5, maxQty: 9, percent: 10, labelQty: '5 SP', labelPct: '-10%' },
+      { code: 'MUA10GIAM15', minQty: 10, maxQty: 29, percent: 15, labelQty: '10–29 SP', labelPct: '-15%' },
+      { code: 'MUA30GIAM20', minQty: 30, maxQty: Infinity, percent: 20, labelQty: '30+ SP', labelPct: '-20%' }
+    ];
+
+    function getComboTierForQty(qty) {
+      const q = Number(qty) || 0;
+      if (q < 2) return null;
+      if (q >= 30) return COMBO_TIERS[4];
+      if (q >= 10) return COMBO_TIERS[3];
+      if (q >= 5) return COMBO_TIERS[2];
+      if (q >= 3) return COMBO_TIERS[1];
+      return COMBO_TIERS[0];
+    }
+
+    function getCartEligibilityStats() {
+      let eligibleSubtotal = 0;
+      let eligibleQty = 0;
+      let ineligibleQty = 0;
+      cart.forEach(it => {
+        if (isCartItemEligibleForVoucher(it)) {
+          eligibleSubtotal += it.price * it.qty;
+          eligibleQty += it.qty;
+        } else {
+          ineligibleQty += it.qty;
+        }
+      });
+      return { eligibleSubtotal, eligibleQty, ineligibleQty };
+    }
+
+    function isCartItemAccessory(item) {
+      const prod = (catalog.products || []).find(p => p.code === item.code);
+      const niche = prod ? prod.niche : (item.niche || '');
+      return niche === 'phu-kien' || String(item.code || '').toUpperCase().startsWith('PK');
+    }
 
     function isCartItemOnSale(item) {
       const prod = (catalog.products || []).find(p => p.code === item.code);
@@ -3164,42 +3390,62 @@
       const hasSaleItems = cart.some(x => isCartItemOnSale(x));
       const threshold = (catalog.store && catalog.store.freeship_threshold) || 299000;
       let voucherDiscount = 0;
+      let voucherPercent = 0;
       let voucherStatus = 'none'; // none | ok | partial | ineligible | invalid
       let voucherMsg = '';
-      const code = String(appliedVoucherCode || '').trim().toUpperCase();
+      let resolvedCode = String(appliedVoucherCode || '').trim().toUpperCase();
+      const rawCode = resolvedCode;
+      const { eligibleSubtotal, eligibleQty, ineligibleQty } = getCartEligibilityStats();
 
-      if (code) {
-        const v = VOUCHERS[code];
-        if (!v) {
-          voucherStatus = 'invalid';
-          voucherMsg = `Mã "${code}" không tồn tại.`;
-        } else {
-          let eligibleSubtotal = 0;
-          let eligibleQty = 0;
-          let ineligibleQty = 0;
-          cart.forEach(it => {
-            if (isCartItemEligibleForVoucher(it)) {
-              eligibleSubtotal += it.price * it.qty;
-              eligibleQty += it.qty;
-            } else {
-              ineligibleQty += it.qty;
-            }
-          });
+      if (rawCode) {
+        if (rawCode === 'COMBO') {
+          const tier = getComboTierForQty(eligibleQty);
           if (eligibleSubtotal <= 0) {
             voucherStatus = 'ineligible';
-            voucherMsg = `Mã ${v.code} không áp dụng cho Phụ Kiện và hàng đang giảm giá.`;
+            voucherMsg = 'Gói Combo không áp dụng cho hàng đang giảm giá / CTKM khác và Phụ Kiện.';
+          } else if (!tier) {
+            voucherStatus = 'ineligible';
+            voucherMsg = `Combo Mua nhiều áp dụng từ 2 SP nguyên giá (hiện có ${eligibleQty} SP, thêm ${2 - eligibleQty} SP để giảm 5%).`;
           } else {
+            resolvedCode = tier.code;
+            voucherPercent = tier.percent;
+            voucherDiscount = Math.round(eligibleSubtotal * (tier.percent / 100));
+            if (ineligibleQty > 0) {
+              voucherStatus = 'partial';
+              voucherMsg = `Đã áp ${tier.code} (-${tier.percent}% • -${formatVND(voucherDiscount)}) cho ${eligibleQty} SP nguyên giá (loại trừ hàng sale/phụ kiện).`;
+            } else {
+              voucherStatus = 'ok';
+              voucherMsg = `Đã áp gói Combo (${tier.code}): Giảm ${tier.percent}% (-${formatVND(voucherDiscount)}) • Không chồng CTKM.`;
+            }
+          }
+        } else {
+          const v = VOUCHERS[rawCode];
+          if (!v) {
+            voucherStatus = 'invalid';
+            voucherMsg = `Mã "${rawCode}" không tồn tại.`;
+          } else if (eligibleSubtotal <= 0) {
+            voucherStatus = 'ineligible';
+            voucherMsg = `Mã ${v.code} không áp dụng cho hàng đang giảm giá / CTKM khác và Phụ Kiện.`;
+          } else if (v.minQty && eligibleQty < v.minQty) {
+            voucherStatus = 'ineligible';
+            voucherMsg = `Mã ${v.code} áp dụng từ ${v.minQty} SP nguyên giá (hiện có ${eligibleQty} SP, mua thêm ${v.minQty - eligibleQty} SP).`;
+          } else if (v.maxQty && eligibleQty > v.maxQty) {
+            voucherStatus = 'ineligible';
+            voucherMsg = `Mã ${v.code} áp dụng cho ${v.minQty}–${v.maxQty} SP (đơn từ 30 SP dùng gói Combo -20%).`;
+          } else {
+            voucherPercent = v.percent;
             voucherDiscount = Math.round(eligibleSubtotal * (v.percent / 100));
             if (ineligibleQty > 0) {
               voucherStatus = 'partial';
-              voucherMsg = `Đã giảm 10% (-${formatVND(voucherDiscount)}) cho ${eligibleQty} món nguyên giá (không áp dụng cho phụ kiện/hàng giảm giá).`;
+              voucherMsg = `Đã giảm ${v.percent}% (-${formatVND(voucherDiscount)}) cho ${eligibleQty} SP nguyên giá (loại trừ hàng sale/phụ kiện).`;
             } else {
               voucherStatus = 'ok';
-              voucherMsg = `Đã áp dụng mã ${v.code}: Giảm 10% (-${formatVND(voucherDiscount)}).`;
+              voucherMsg = `Đã áp dụng mã ${v.code}: Giảm ${v.percent}% (-${formatVND(voucherDiscount)}) • Không chồng CTKM.`;
             }
           }
         }
       }
+      const code = resolvedCode;
 
       const afterDiscount = Math.max(0, subtotal - voucherDiscount);
       const hasAppliedVoucher = voucherDiscount > 0;
@@ -3216,13 +3462,16 @@
         hasSaleItems,
         hasAppliedVoucher,
         voucherDiscount,
+        voucherPercent,
         voucherStatus,
         voucherMsg,
         afterDiscount,
         shipFee,
         grandTotal,
         threshold,
-        code
+        code,
+        rawCode,
+        eligibleQty
       };
     }
 
@@ -3234,13 +3483,16 @@
 
       if (fromModal) {
         copyTextSync(clean);
+        const vObj = VOUCHERS[clean];
         const t = computeCartTotals();
         if (!cart.length) {
-          showToast(`Đã lưu mã ${clean}! Thêm hàng nguyên giá vào giỏ để giảm 10%.`);
+          showToast(clean === 'COMBO'
+            ? 'Đã lưu gói Combo Mua nhiều (giảm đến 20%)! Chỉ dùng 1 CTKM/đơn.'
+            : (vObj ? `Đã lưu mã ${clean} (${vObj.title})! Chỉ dùng 1 mã/đơn.` : `Đã lưu mã ${clean}!`));
         } else if (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') {
-          showToast(`Đã áp dụng mã ${clean} (-${formatVND(t.voucherDiscount)})!`);
+          showToast(`Đã áp dụng ${t.code} (-${t.voucherPercent}% • -${formatVND(t.voucherDiscount)})!`);
         } else {
-          showToast(`Mã ${clean} không áp dụng cho Phụ Kiện / hàng giảm giá.`);
+          showToast(t.voucherMsg || `Chưa đủ điều kiện áp dụng mã ${clean}.`);
         }
         closeInfoModal();
         if (cart.length) openCartSheet();
@@ -3257,6 +3509,120 @@
       updateCartUI();
       renderCartSheet();
       showToast('Đã gỡ mã giảm giá');
+    }
+
+    function rejectVoucherClick(cardId, reason) {
+      const el = document.getElementById(cardId);
+      if (el) {
+        el.classList.remove('vw-shake');
+        void el.offsetWidth;
+        el.classList.add('vw-shake');
+      }
+      showToast(reason || 'Sản phẩm trong giỏ không đủ điều kiện áp mã này.');
+    }
+
+    function renderGroupedVoucherCards(context) {
+      const isCart = context === 'cart';
+      const prefix = isCart ? 'cvw' : 'vw';
+      const { eligibleSubtotal, eligibleQty } = getCartEligibilityStats();
+      const rawApplied = String(appliedVoucherCode || '').trim().toUpperCase();
+      const isHavanaSaved = rawApplied === 'HAVANA10';
+      const isComboSaved = rawApplied === 'COMBO' || COMBO_TIERS.some(t => t.code === rawApplied);
+      const activeTier = getComboTierForQty(eligibleQty);
+
+      const havanaDisabled = isCart && eligibleSubtotal <= 0;
+      const comboDisabled = isCart && (eligibleSubtotal <= 0 || !activeTier);
+
+      const havanaBtn = havanaDisabled
+        ? `<button type="button" class="voucher-apply-btn disabled" onclick="rejectVoucherClick('${prefix}Card_H10', 'Không áp dụng cho hàng Sale / CTKM khác và Phụ Kiện.')">Không áp dụng</button>`
+        : (isHavanaSaved
+            ? `<button type="button" class="voucher-apply-btn saved" onclick="${isCart ? 'removeVoucherCode()' : `applyVoucherCode('HAVANA10', true)`}">${isCart ? '✓ Đang áp' : '✓ Đã lưu'}</button>`
+            : `<button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('HAVANA10', ${isCart ? 'false' : 'true'})">${isCart ? 'Áp dụng' : 'Lưu mã'}</button>`);
+
+      const comboRejectMsg = eligibleSubtotal <= 0
+        ? 'Không áp dụng cho hàng Sale / CTKM khác và Phụ Kiện.'
+        : `Mua thêm ${Math.max(1, 2 - eligibleQty)} SP nguyên giá để áp Combo (-5%).`;
+
+      const comboBtn = comboDisabled
+        ? `<button type="button" class="voucher-apply-btn disabled" onclick="rejectVoucherClick('${prefix}Card_COMBO', '${comboRejectMsg.replace(/'/g, "\'")}')">${eligibleSubtotal <= 0 ? 'Không áp dụng' : 'Cần từ 2 SP'}</button>`
+        : (isComboSaved
+            ? `<button type="button" class="voucher-apply-btn saved" onclick="${isCart ? 'removeVoucherCode()' : `applyVoucherCode('COMBO', true)`}">${isCart ? '✓ Đang áp' : '✓ Đã lưu'}</button>`
+            : `<button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('COMBO', ${isCart ? 'false' : 'true'})">${isCart ? 'Áp dụng' : 'Lưu gói'}</button>`);
+
+      const comboStubVal = activeTier ? activeTier.labelPct : '-20%';
+      const comboStubTag = activeTier ? 'COMBO' : 'TỐI ĐA';
+      const comboMatchHint = activeTier
+        ? `Khớp mốc: <strong>${activeTier.code} (${activeTier.labelPct})</strong>`
+        : (isCart && eligibleSubtotal <= 0
+            ? '<span style="color:var(--danger);">Giỏ chưa có SP nguyên giá hợp lệ</span>'
+            : 'Tự chọn bậc giảm theo số SP nguyên giá');
+
+      const tiersHtml = COMBO_TIERS.map(t => {
+        const isHit = activeTier && activeTier.code === t.code;
+        return `<div class="vw-tier-pill num ${isHit ? 'active' : ''}"><span class="t-qty">${t.labelQty}</span><span class="t-pct">${t.labelPct}</span></div>`;
+      }).join('');
+
+      return `
+        <div class="vw-list">
+          <div class="vw-card ${isHavanaSaved && !havanaDisabled ? 'is-saved' : ''} ${havanaDisabled ? 'is-disabled' : ''}" id="${prefix}Card_H10">
+            <div class="vw-ticket-row">
+              <div class="vw-stub">
+                <span class="vw-stub-val num">-10%</span>
+                <span class="vw-stub-tag">WEB</span>
+              </div>
+              <div class="vw-main">
+                <div class="vw-info">
+                  <div class="vw-top-line">
+                    <span class="vw-code-pill num">HAVANA10</span>
+                    <span class="vw-title">Giảm 10% đặt qua Website</span>
+                  </div>
+                  <div class="vw-sub">Từ 1 SP nguyên giá • Không chồng CTKM</div>
+                  <div class="vw-meta-row">
+                    <button type="button" class="vw-cond-toggle" onclick="toggleVoucherTerms('${prefix}Card_H10', this)">Điều kiện ▾</button>
+                  </div>
+                </div>
+                ${havanaBtn}
+              </div>
+            </div>
+            <div class="vw-terms">
+              • Áp dụng cho sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).<br/>
+              • <strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá / CTKM khác.<br/>
+              • <strong>Không áp dụng chồng chương trình</strong> với gói Combo và không kèm Freeship (phí ship 16.000đ).
+            </div>
+          </div>
+
+          <div class="vw-card ${isComboSaved && !comboDisabled ? 'is-saved' : ''} ${comboDisabled ? 'is-disabled' : ''}" id="${prefix}Card_COMBO">
+            <div class="vw-ticket-row">
+              <div class="vw-stub">
+                <span class="vw-stub-val num">${comboStubVal}</span>
+                <span class="vw-stub-tag">${comboStubTag}</span>
+              </div>
+              <div class="vw-main">
+                <div class="vw-info">
+                  <div class="vw-top-line">
+                    <span class="vw-code-pill num">COMBO</span>
+                    <span class="vw-title">Mua nhiều giảm thêm</span>
+                  </div>
+                  <div class="vw-sub">Tự chọn bậc theo SP nguyên giá • Không chồng CTKM</div>
+                </div>
+                ${comboBtn}
+              </div>
+            </div>
+            <div class="vw-tiers-wrap">
+              <div class="vw-tiers">${tiersHtml}</div>
+              <div class="vw-tier-foot">
+                <span>${comboMatchHint}</span>
+                <button type="button" class="vw-cond-toggle" onclick="toggleVoucherTerms('${prefix}Card_COMBO', this)">Điều kiện ▾</button>
+              </div>
+            </div>
+            <div class="vw-terms">
+              • Tự động áp đúng mức giảm theo số lượng SP nguyên giá: <strong>2 SP (-5%) • 3 SP (-7%) • 5 SP (-10%) • 10–29 SP (-15%) • 30+ SP (-20%)</strong>.<br/>
+              • <strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá / CTKM khác.<br/>
+              • <strong>Không áp dụng chồng chương trình</strong> với mã HAVANA10 và không kèm Freeship (phí ship 16.000đ).
+            </div>
+          </div>
+        </div>
+      `;
     }
     let customerDraft = JSON.parse(localStorage.getItem('havana_customer_v2') || '{"name":"","phone":"","address":"","note":""}');
     let favorites = JSON.parse(localStorage.getItem('havana_favs_v2') || '[]');
@@ -3429,7 +3795,7 @@
       if (t.voucherDiscount > 0) {
         ctx.fillStyle = '#0F766E';
         ctx.font = '700 16px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(`Voucher ${t.code} (-10% hàng nguyên giá)`, 36, y + 18);
+        ctx.fillText(`Voucher ${t.code} (-${t.voucherPercent}% hàng nguyên giá)`, 36, y + 18);
         const vStr = `-${formatVND(t.voucherDiscount)}`;
         ctx.fillText(vStr, W - 36 - ctx.measureText(vStr).width, y + 18);
         y += 30;
@@ -4267,13 +4633,18 @@
         <div class="freeship-bar num">${shipHtml}</div>
         <div>
           ${cart.map((item, idx) => {
-            const elig = isCartItemEligibleForVoucher(item);
+            const isSale = isCartItemOnSale(item);
+            const isAcc = isCartItemAccessory(item);
+            const exclTag = isSale
+              ? '<span class="cart-excl-tag">Hàng Sale • Không áp voucher</span>'
+              : (isAcc ? '<span class="cart-excl-tag">Phụ kiện • Không áp voucher</span>' : '');
             return `
             <div class="cart-item">
               <div style="min-width:0;flex:1;">
                 <div style="font-weight:700;font-size:13px;">${item.code} • ${item.name}</div>
-                <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}${!elig ? ' • <span style="color:var(--warn);">Không áp dụng voucher</span>' : ''}</div>
+                <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}</div>
                 <div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(item.price * item.qty)}</div>
+                ${exclTag}
               </div>
               <div class="qty-ctrl">
                 <button type="button" onclick="changeCartQty(${idx}, -1)" aria-label="Giảm">${UI_ICONS.minus}</button>
@@ -4285,20 +4656,12 @@
           }).join('')}
         </div>
 
-        <div class="cart-voucher-box">
-          <div class="cart-voucher-row">
-            <input id="cartVoucherInput" class="cart-voucher-input" type="text" placeholder="Nhập mã voucher (VD: HAVANA10)" value="${t.code}" />
-            ${t.code
-              ? `<button type="button" class="cart-voucher-btn" style="background:var(--muted);" onclick="removeVoucherCode()">Gỡ mã</button>`
-              : `<button type="button" class="cart-voucher-btn" onclick="applyVoucherCode(document.getElementById('cartVoucherInput').value, false)">Áp dụng</button>`
-            }
-          </div>
-          <div class="cart-voucher-quick">
-            <span>Ưu đãi đặt web: <strong>Giảm 10%</strong> hàng nguyên giá</span>
-            ${t.code !== 'HAVANA10' ? `<button type="button" class="cart-voucher-chip" onclick="applyVoucherCode('HAVANA10', false)">+ Dùng HAVANA10</button>` : ''}
-          </div>
-          ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}">${t.voucherMsg}</div>` : ''}
+        <div class="cart-vw-head">
+          <span class="cart-vw-title">Ví Voucher của bạn</span>
+          <span class="cart-vw-rule">Chỉ áp dụng 1 CTKM/đơn</span>
         </div>
+        ${renderGroupedVoucherCards('cart')}
+        ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}" style="margin:-6px 0 10px;">${t.voucherMsg}</div>` : ''}
 
         <div class="cart-summary-rows num">
           <div class="cart-summary-line">
@@ -4307,7 +4670,7 @@
           </div>
           ${t.voucherDiscount > 0 ? `
             <div class="cart-summary-line" style="color:var(--success);">
-              <span>Voucher ${t.code} (-10%)</span>
+              <span>Voucher ${t.code} (-${t.voucherPercent}%)</span>
               <strong>-${formatVND(t.voucherDiscount)}</strong>
             </div>
           ` : ''}
@@ -4363,7 +4726,7 @@
         ...cart.map((x, i) => `${i + 1}. [${x.code}] ${x.name} (${x.color} - Size ${x.size}) x${x.qty} = ${formatVND(x.price * x.qty)}`),
         '-------------------',
         `💵 Tạm tính: ${formatVND(t.subtotal)}`,
-        t.voucherDiscount > 0 ? `🎟️ Voucher ${t.code} (-10%): -${formatVND(t.voucherDiscount)}` : '',
+        t.voucherDiscount > 0 ? `🎟️ Voucher ${t.code} (-${t.voucherPercent}%): -${formatVND(t.voucherDiscount)}` : '',
         `🚚 Phí ship: ${t.shipFee > 0 ? formatVND(t.shipFee) : 'Miễn phí (Freeship)'}`,
         `💰 TỔNG THANH TOÁN: ${formatVND(t.grandTotal)}`
       ].filter(Boolean).join('\n');
@@ -4464,9 +4827,8 @@
       const box = document.getElementById('infoContent');
       if (!box) return;
       const activeTab = ['voucher', 'policy', 'size', 'stores'].includes(type) ? type : 'policy';
-      const voucherList = Object.values(VOUCHERS);
       const headerMeta = {
-        voucher: { title: 'Ví Voucher', sub: `Hiện có ${voucherList.length} ưu đãi sẵn dùng — lưu mã để tự động áp dụng trong giỏ hàng.` },
+        voucher: { title: 'Ví Voucher', sub: 'Hiện có 2 gói ưu đãi sẵn dùng — chỉ áp dụng 1 chương trình/đơn, không chồng CTKM.' },
         policy: { title: 'Chính Sách Đổi Trả & Giao Hàng', sub: 'Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.' },
         size: { title: 'Hướng Dẫn Chọn Size Chuẩn Havana', sub: 'Thông số tham khảo cho nữ 18–24 tuổi (phân vân giữa 2 size hãy chọn nhỉnh hơn 1 size).' },
         stores: { title: 'Hệ Thống Cửa Hàng Havana', sub: 'Giờ mở cửa: 08:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ Nhật).' }
@@ -4485,40 +4847,9 @@
       let footerBtn = `<button type="button" class="btn-primary" style="margin-top:0;" onclick="closeInfoModal()">Đã hiểu</button>`;
 
       if (activeTab === 'voucher') {
-        const cardsHtml = voucherList.map((v, idx) => {
-          const isSaved = String(appliedVoucherCode || '').toUpperCase() === v.code;
-          const termsHtml = (v.terms || [v.desc]).map(line => `• ${line}`).join('<br/>');
-          return `
-            <div class="vw-card ${isSaved ? 'is-saved' : ''}" id="vwCard_${idx}">
-              <div class="vw-ticket-row">
-                <div class="vw-stub">
-                  <span class="vw-stub-val num">${v.badgeVal || `-${v.percent}%`}</span>
-                  <span class="vw-stub-tag">${v.badgeTag || 'WEB'}</span>
-                </div>
-                <div class="vw-main">
-                  <div class="vw-info">
-                    <div class="vw-top-line">
-                      <span class="vw-code-pill num">${v.code}</span>
-                      <span class="vw-title">${v.title}</span>
-                    </div>
-                    <div class="vw-sub">${v.shortNote || v.desc}</div>
-                    <div class="vw-meta-row">
-                      <button type="button" class="vw-cond-toggle" onclick="toggleVoucherTerms('vwCard_${idx}', this)">Điều kiện ▾</button>
-                    </div>
-                  </div>
-                  <button type="button" class="voucher-apply-btn ${isSaved ? 'saved' : ''}" onclick="applyVoucherCode('${v.code}', true)">
-                    ${isSaved ? '✓ Đã lưu' : 'Lưu mã'}
-                  </button>
-                </div>
-              </div>
-              <div class="vw-terms">${termsHtml}</div>
-            </div>
-          `;
-        }).join('');
-
         bodyHtml = `
-          <div class="vw-list">${cardsHtml}</div>
-          <div class="vw-more-hint">Các ưu đãi mới của Havana sẽ tự động cập nhật trong Ví Voucher này.</div>
+          ${renderGroupedVoucherCards('modal')}
+          <div class="vw-more-hint">Lưu ý: Mỗi đơn hàng chỉ áp dụng <strong>01 chương trình ưu đãi</strong>, không áp dụng chồng với nhau và không kèm Freeship.</div>
         `;
       } else if (activeTab === 'policy') {
         bodyHtml = `
