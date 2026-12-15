@@ -9,9 +9,10 @@
   <meta property="og:title" content="HAVANA • Thời Trang Nữ, Áo Dài & Phụ Kiện Đà Nẵng" />
   <meta property="og:description" content="Thời trang nữ, Áo dài thiết kế & Phụ kiện Havana Đà Nẵng • Freeship đơn từ 299K • Đổi size trong 7 ngày." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://havana-store.pages.dev/" />
-  <meta property="og:image" content="https://havana-store.pages.dev/images/hero-1.jpg" />
+  <meta property="og:url" content="https://havanadanang.vn/" />
+  <meta property="og:image" content="https://havanadanang.vn/images/hero-1.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://havanadanang.vn/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://bizweb.dktcdn.net" crossorigin />
@@ -1903,6 +1904,120 @@
     .branch-qty.in { background: var(--mint-soft); color: var(--success); }
     .branch-qty.out { background: #EAEAEA; color: var(--muted); }
 
+    /* Phoi cung / Mua kem (Tui xach & Giay dep) */
+    .dm-upsell {
+      margin-bottom: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-warm);
+    }
+    .dm-upsell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .dm-upsell-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--mint-deep);
+    }
+    .dm-upsell-strip {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .dm-upsell-card {
+      flex: 0 0 132px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dm-upsell-card:hover {
+      border-color: var(--mint-deep);
+      box-shadow: var(--shadow-sm);
+    }
+    .dm-upsell-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .dm-upsell-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dm-upsell-tag {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-soft);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+    .dm-upsell-body {
+      padding: 7px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .dm-upsell-name {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      min-height: 28px;
+      cursor: pointer;
+    }
+    .dm-upsell-price {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .dm-upsell-btn {
+      margin-top: auto;
+      width: 100%;
+      border: 1px solid var(--mint-deep);
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border-radius: var(--r-pill);
+      padding: 5px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dm-upsell-btn:hover {
+      background: var(--mint-dark);
+      color: #FFFFFF;
+    }
+
     .dm-sticky-footer {
       position: sticky;
       bottom: 0;
@@ -3191,6 +3306,106 @@
       play: '<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
     };
 
+    /* =========================================================================
+       HAVANA ADS & ANALYTICS TRACKING (Meta Pixel • TikTok Pixel • GA4)
+       Điền ID thực tế của bạn vào bên dưới — để trống sẽ tự động bỏ qua.
+       Thêm ?debug=1 vào cuối URL để xem log realtime trong Console (F12).
+       ========================================================================= */
+    const HAVANA_TRACKING = {
+      metaPixelId: '',   // VD: '123456789012345'
+      tiktokPixelId: '', // VD: 'CXXXXXXXXXXXXXXXXXXX'
+      ga4Id: '',         // VD: 'G-XXXXXXXXXX'
+      debug: false
+    };
+    window.__havanaEvents = [];
+
+    function initHavanaTracking() {
+      const { metaPixelId, tiktokPixelId, ga4Id } = HAVANA_TRACKING;
+      if (metaPixelId && !window.fbq) {
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', metaPixelId);
+        window.fbq('track', 'PageView');
+      }
+      if (tiktokPixelId && !window.ttq) {
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+          ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+          for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+          ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+          ttq.load(tiktokPixelId);
+          ttq.page();
+        }(window, document, 'ttq');
+      }
+      if (ga4Id && !window.gtag) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){ window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', ga4Id);
+      }
+    }
+
+    function trackHavanaEvent(eventName, data) {
+      const payload = Object.assign({ currency: 'VND' }, data || {});
+      const entry = { event: eventName, ts: new Date().toISOString(), payload };
+      window.__havanaEvents.push(entry);
+
+      if (HAVANA_TRACKING.debug || new URLSearchParams(location.search).get('debug') === '1') {
+        console.log(`[HAVANA TRACK] ${eventName}`, payload);
+      }
+
+      try {
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', eventName, {
+            content_ids: payload.content_ids || (payload.code ? [payload.code] : []),
+            content_name: payload.name || '',
+            content_type: 'product',
+            value: Number(payload.value) || 0,
+            currency: 'VND',
+            num_items: Number(payload.num_items) || 1
+          });
+        }
+      } catch (e) {}
+
+      try {
+        if (window.ttq && typeof window.ttq.track === 'function') {
+          window.ttq.track(eventName, {
+            content_id: payload.code || (payload.content_ids && payload.content_ids[0]) || '',
+            content_name: payload.name || '',
+            content_type: 'product',
+            value: Number(payload.value) || 0,
+            currency: 'VND',
+            quantity: Number(payload.num_items) || 1
+          });
+        }
+      } catch (e) {}
+
+      try {
+        if (typeof window.gtag === 'function') {
+          const gaMap = {
+            ViewContent: 'view_item',
+            AddToCart: 'add_to_cart',
+            InitiateCheckout: 'begin_checkout'
+          };
+          const gaEvent = gaMap[eventName] || eventName;
+          window.gtag('event', gaEvent, {
+            currency: 'VND',
+            value: Number(payload.value) || 0,
+            items: Array.isArray(payload.items) && payload.items.length
+              ? payload.items
+              : [{ item_id: payload.code || '', item_name: payload.name || '', price: Number(payload.value) || 0, quantity: Number(payload.num_items) || 1 }]
+          });
+        }
+      } catch (e) {}
+    }
+
     const NICHES = [
       { id: 'all', label: 'Tất cả', subs: [] },
       { id: 'hang-moi', label: 'Hàng Mới', subs: [] },
@@ -4320,6 +4535,73 @@
       }
       return nObj ? nObj.label : 'Bộ sưu tập Havana';
     }
+    let activeUpsellItems = [];
+
+    function shuffleCopy(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickRandomAccessoryUpsells(excludeCode, maxCount) {
+      const limit = maxCount || 4;
+      const ex = String(excludeCode || '').toUpperCase();
+      const valid = (catalog.products || []).filter(item => {
+        if (!item || String(item.code || '').toUpperCase() === ex) return false;
+        if ((Number(item.stock) || 0) <= 3) return false;
+        if (item.created_on && Number(String(item.created_on).slice(0, 4)) < 2026) return false;
+        return item.niche === 'phu-kien';
+      });
+      const bags = shuffleCopy(valid.filter(x => x.sub_niche === 'tui-xach'));
+      const shoes = shuffleCopy(valid.filter(x => x.sub_niche === 'giay-dep'));
+
+      // Luon phoi ngau nhien ca Tui xach & Giay dep (uu tien xen ke 2 tui + 2 giay)
+      const picked = [];
+      const seen = new Set();
+      const pushItem = (it) => {
+        if (!it || seen.has(it.code) || picked.length >= limit) return;
+        seen.add(it.code);
+        picked.push(it);
+      };
+      const maxPairs = Math.max(bags.length, shoes.length);
+      for (let i = 0; i < maxPairs && picked.length < limit; i++) {
+        if (bags[i]) pushItem(bags[i]);
+        if (shoes[i]) pushItem(shoes[i]);
+      }
+      if (picked.length < limit) {
+        shuffleCopy(valid).forEach(pushItem);
+      }
+      return picked;
+    }
+
+    function quickAddAccessory(code) {
+      const p = (catalog.products || []).find(x => x.code === code);
+      if (!p) return;
+      const color = (p.colors && p.colors[0]) || 'Mặc định';
+      const size = (p.sizes && p.sizes[0]) || 'Freesize';
+      const key = `${p.code}|${color}|${size}`;
+      const found = cart.find(x => x.key === key);
+      if (found) found.qty += 1;
+      else cart.push({
+        key, code: p.code, name: p.name,
+        niche: p.niche || 'phu-kien',
+        is_sale: Boolean(p.is_sale) || (Number(p.compare_at_price) > Number(p.price)),
+        color, size, price: p.price, qty: 1
+      });
+      saveCart(); updateCartUI(); renderProducts();
+      trackHavanaEvent('AddToCart', {
+        code: p.code,
+        name: p.name,
+        value: p.price,
+        num_items: 1,
+        source: 'upsell_accessory'
+      });
+      showToast(`Đã thêm phụ kiện ${p.code} (${color} - ${size}) vào giỏ!`);
+    }
+
     function openDetailModal(code) {
       const p = (catalog.products || []).find(x => x.code === code);
       if (!p) return;
@@ -4328,9 +4610,16 @@
       detailQty = 1;
       selectedColor = (p.colors && p.colors[0]) || 'Mặc định';
       selectedSize = (p.sizes && p.sizes[0]) || 'Freesize';
+      activeUpsellItems = pickRandomAccessoryUpsells(p.code, 4);
       renderDetailModal();
       document.getElementById('detailBackdrop').classList.add('open');
       document.body.classList.add('modal-open');
+      trackHavanaEvent('ViewContent', {
+        code: p.code,
+        name: p.name,
+        value: p.price,
+        num_items: 1
+      });
     }
     function closeDetailModal() {
       document.getElementById('detailBackdrop').classList.remove('open');
@@ -4545,6 +4834,35 @@
 
           ${branchDetailsHtml}
 
+          ${activeUpsellItems.length ? `
+            <div class="dm-upsell">
+              <div class="dm-upsell-head">
+                <span class="dm-section-label">Phối cùng / Mua kèm</span>
+                <span class="dm-upsell-sub">Túi xách & Giày dép</span>
+              </div>
+              <div class="dm-upsell-strip">
+                ${activeUpsellItems.map(u => {
+                  const uCol = (u.colors && u.colors[0]) || 'Mặc định';
+                  const uTag = u.sub_niche === 'tui-xach' ? 'Túi xách' : (u.sub_niche === 'giay-dep' ? 'Giày dép' : 'Phụ kiện');
+                  const uImg = renderSmartImgTag(buildProductImgCandidates(u, uCol, true), u.name, 'loading="lazy"');
+                  return `
+                    <div class="dm-upsell-card">
+                      <div class="dm-upsell-thumb" onclick="openDetailModal('${u.code}')">
+                        ${uImg}
+                        <span class="dm-upsell-tag">${uTag}</span>
+                      </div>
+                      <div class="dm-upsell-body">
+                        <div class="dm-upsell-name" onclick="openDetailModal('${u.code}')">${u.name}</div>
+                        <div class="dm-upsell-price num">${formatVND(u.price)}</div>
+                        <button type="button" class="dm-upsell-btn" onclick="quickAddAccessory('${u.code}')">${UI_ICONS.plus}<span>Thêm</span></button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
           <div class="dm-sticky-footer">
             <button type="button" class="dm-btn-add num" onclick="addToCart()">
               ${UI_ICONS.bag}
@@ -4572,7 +4890,15 @@
         is_sale: Boolean(activeDetail.is_sale) || (Number(activeDetail.compare_at_price) > Number(activeDetail.price)),
         color: selectedColor, size: selectedSize, price: activeDetail.price, qty: qtyToAdd
       });
-      saveCart(); updateCartUI(); renderProducts(); closeDetailModal();
+      saveCart(); updateCartUI(); renderProducts();
+      trackHavanaEvent('AddToCart', {
+        code: activeDetail.code,
+        name: activeDetail.name,
+        value: activeDetail.price * qtyToAdd,
+        num_items: qtyToAdd,
+        source: 'product_detail'
+      });
+      closeDetailModal();
       showToast(`Đã thêm ${qtyToAdd}x ${activeDetail.code} (${selectedColor} - ${selectedSize}) vào giỏ`);
     }
 
@@ -4731,6 +5057,14 @@
         `💰 TỔNG THANH TOÁN: ${formatVND(t.grandTotal)}`
       ].filter(Boolean).join('\n');
 
+      trackHavanaEvent('InitiateCheckout', {
+        content_ids: cart.map(x => x.code),
+        name: `Đơn Havana (${cart.length} dòng SP)`,
+        value: t.grandTotal,
+        num_items: cart.reduce((s, x) => s + x.qty, 0),
+        voucher: t.code || '',
+        items: cart.map(x => ({ item_id: x.code, item_name: x.name, price: x.price, quantity: x.qty }))
+      });
       copyTextSync(lines);
       showToast('Đã copy đơn hàng! Đang mở Zalo...');
       const zaloPhone = (catalog.store && catalog.store.zalo_phone) || '0563229549';
@@ -5039,6 +5373,7 @@
       };
       syncHeaderHeight();
       window.addEventListener('resize', syncHeaderHeight, { passive: true });
+      initHavanaTracking();
       updateFavUI();
       initHeroSlider();
       reloadCatalog();
