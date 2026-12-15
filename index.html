@@ -28,8 +28,8 @@
       /* Brand & Surface Palette */
       --mint: #8AD2D1;
       --mint-deep: #3B8E8D;
-      --mint-dark: #17322D;
-      --mint-dark-hover: #0F2420;
+      --mint-dark: #3B8E8D;
+      --mint-dark-hover: #2E7675;
       --mint-soft: #ECF7F7;
       --cream: #FAF9F5;
       --cream-deep: #F1EFE8;
@@ -361,8 +361,8 @@
       border-color: var(--mint-dark-hover);
     }
     .cart-badge-mint {
-      background: var(--mint);
-      color: var(--ink);
+      background: #FFFFFF;
+      color: var(--mint-dark-hover);
       font-size: var(--text-2xs);
       font-weight: 800;
       padding: 1px 6px;
@@ -1230,7 +1230,7 @@
        6. FOOTER & FLOATING CART
        ========================================================================= */
     .site-footer {
-      background: var(--mint-dark);
+      background: #1E4B49;
       color: #DDE8E7;
       border-top: 3px solid var(--mint);
       padding: 36px 0 calc(84px + env(safe-area-inset-bottom, 0px));
@@ -1284,7 +1284,7 @@
       bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       max-width: 460px;
       margin: 0 auto;
-      background: rgba(23, 50, 45, 0.95);
+      background: rgba(59, 142, 141, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(138, 210, 209, 0.4);
@@ -2024,7 +2024,7 @@
     .vw-stub {
       width: 74px;
       flex-shrink: 0;
-      background: linear-gradient(160deg, var(--mint-dark) 0%, #204640 100%);
+      background: linear-gradient(160deg, #3B8E8D 0%, #2E7675 100%);
       color: var(--mint);
       display: flex;
       flex-direction: column;
@@ -3025,7 +3025,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span><strong id="cartBarCount">0 món</strong> trong giỏ</span>
     </span>
-    <span class="floating-cart-right num" style="font-size:14px;font-weight:800;color:var(--mint);">
+    <span class="floating-cart-right num" style="font-size:14px;font-weight:800;color:#FFFFFF;">
       <span id="cartBarTotal">0đ</span>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </span>
