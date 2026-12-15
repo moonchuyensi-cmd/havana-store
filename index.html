@@ -50,7 +50,7 @@
       --warn: #D97706;
 
       /* Typography Scale */
-      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Be Vietnam Pro', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
       --text-2xs: 10.5px;
       --text-xs: 11.5px;
       --text-sm: 12.5px;
@@ -751,26 +751,12 @@
       color: var(--mint);
       box-shadow: 0 2px 8px rgba(23, 50, 45, 0.18);
     }
-    .vw-count-pill {
-      display: inline-flex;
-      align-items: center;
-      margin-left: 5px;
-      padding: 1px 6px;
-      border-radius: var(--r-pill);
-      background: var(--mint-dark);
-      color: var(--mint);
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      vertical-align: middle;
-    }
     @media (max-width: 767px) {
       .trust-item.voucher-highlight {
         background: transparent;
         box-shadow: none;
       }
       .trust-item.voucher-highlight::after { display: none; }
-      .vw-count-pill { display: none; }
     }
     .trust-item {
       display: flex;
@@ -2813,7 +2799,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Ví Voucher<span class="vw-count-pill num" id="vwTrustBadge">1 MÃ</span></span><span class="trust-title-short">Ví Voucher</span></div>
+            <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Ví Voucher</span></div>
             <div class="trust-sub" id="vwTrustSub">1 ưu đãi sẵn dùng</div>
           </div>
         </div>
@@ -3015,7 +3001,7 @@
       <div>
         <div class="footer-h">CHÍNH SÁCH & HỖ TRỢ</div>
         <ul class="footer-list">
-          <li>Freeship đơn nguyên giá từ 299.000đ (dưới 299K & hàng sale phí ship 16.000đ)</li>
+          <li>Freeship đơn từ 299.000đ (không áp dụng freeship đối với các chương trình giảm giá)</li>
           <li>Kiểm tra hàng trước khi thanh toán</li>
           <li>Hỗ trợ đổi size trong vòng 7 ngày</li>
           <li>Đặt hàng nhanh, chốt đơn trực tiếp qua Zalo</li>
@@ -3364,6 +3350,9 @@
     async function exportBillImage() {
       snapshotCustomerDraft();
       if (!cart.length) { showToast('Giỏ hàng đang trống!'); return; }
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
       const { name, phone, address, note } = customerDraft;
       const t = computeCartTotals();
       const W = 720;
@@ -4540,7 +4529,7 @@
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true">${UI_ICONS.truck}</span>
-              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển áp dụng cho <strong>đơn hàng nguyên giá từ 299.000đ không dùng mã giảm giá</strong> trên toàn quốc. <strong>Hóa đơn dưới 299.000đ, đơn hàng sale (kể cả trên 299K) hoặc đơn áp dụng mã HAVANA10 phí ship 16.000đ</strong> (mua kèm hàng nguyên giá đủ từ 299K và không dùng mã vẫn được Freeship).</div></div>
+              <div class="im-row-body"><div class="im-row-title">Freeship đơn từ 299K</div><div class="im-row-desc">Miễn phí vận chuyển cho đơn hàng từ 299.000đ trên toàn quốc (dưới 299K phí ship 16.000đ). <strong>Không áp dụng freeship đối với các chương trình giảm giá.</strong></div></div>
             </div>
             <div class="im-row">
               <span class="im-ico-box" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
