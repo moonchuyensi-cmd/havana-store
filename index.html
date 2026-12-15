@@ -4402,11 +4402,32 @@
       const pushUnique = (u) => { if (u && !list.includes(u)) list.push(u); };
       if (code) {
         const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
+        const slug = slugifyColorVN(color);
+        const firstWord = slug.split('-')[0] || '';
+        // 1. Uu tien anh khop dung mau (trong manifest hoac goi truc tiep ca 2 thu muc images/ va images/products/)
         if (localImgManifestLoaded) {
           const localUrl = resolveLocalProductUrl(code, color, isCard !== false);
           if (localUrl) pushUnique(localUrl);
         }
+        if (slug) {
+          pushUnique(`images/products/${code}_${slug}.jpg${ver}`);
+          pushUnique(`images/${code}_${slug}.jpg${ver}`);
+          if (firstWord && firstWord !== slug) {
+            pushUnique(`images/products/${code}_${firstWord}.jpg${ver}`);
+            pushUnique(`images/${code}_${firstWord}.jpg${ver}`);
+          }
+        }
+        // 2. Neu dang o the ngoai luoi va chua co mau -> thu mau dau tien cua SP
+        if (isCard && !slug && p && Array.isArray(p.colors) && p.colors.length) {
+          const c0 = slugifyColorVN(p.colors[0]);
+          if (c0) {
+            pushUnique(`images/products/${code}_${c0}.jpg${ver}`);
+            pushUnique(`images/${code}_${c0}.jpg${ver}`);
+          }
+        }
+        // 3. Du phong anh chung theo ma
         pushUnique(`images/products/${code}.jpg${ver}`);
+        pushUnique(`images/${code}.jpg${ver}`);
         pushUnique(`${code}.jpg${ver}`);
       }
       if (p && Array.isArray(p.images) && p.images[0]) pushUnique(p.images[0]);
@@ -4547,11 +4568,31 @@
 
     function buildDetailSlides(p, color) {
       const slides = [];
+      const seen = new Set();
+      const addSlide = (obj) => {
+        const key = String(obj.src || '').split('?')[0];
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        slides.push(obj);
+      };
       if (p.video) slides.push({ type: 'video', src: p.video, poster: (p.images && p.images[0]) || '' });
+
+      // Slide dau tien luon la anh khop mau dang chon (khi bam doi mau se nhay ngay toi anh mau do)
       const primaryCandidates = buildProductImgCandidates(p, color, false);
-      slides.push({ type: 'image', candidates: primaryCandidates, src: primaryCandidates[0] });
-      (p.images || []).slice(1).forEach(src => slides.push({ type: 'image', src }));
-      if (p.size_chart) slides.push({ type: 'image', src: p.size_chart });
+      addSlide({ type: 'image', candidates: primaryCandidates, src: primaryCandidates[0] });
+
+      // Hien thi TOAN BO cac anh khac cua ma nay da tai len GitHub (trong local_images.json)
+      const codeUp = String((p && p.code) || '').trim().toUpperCase();
+      const ver = localImgVersion ? `?v=${encodeURIComponent(localImgVersion)}` : '';
+      const codeKeys = localImgKeysByCode[codeUp] || [];
+      codeKeys.forEach(k => {
+        const path = localImgMap[k];
+        if (path) addSlide({ type: 'image', src: `${path}${ver}` });
+      });
+
+      // Bo sung cac anh Sapo con lai va bang size (neu co)
+      (p.images || []).slice(1).forEach(src => addSlide({ type: 'image', src }));
+      if (p.size_chart) addSlide({ type: 'image', src: p.size_chart });
       return slides;
     }
     function getCategoryDisplayName(p) {
