@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://bizweb.dktcdn.net" crossorigin />
   <link rel="dns-prefetch" href="https://bizweb.dktcdn.net" />
   <link rel="preload" as="image" href="images/hero-1.jpg" fetchpriority="high" />
-  <link rel="preload" as="image" href="images/hero-2.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/products/SAT569.jpg" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
 
   <style>
@@ -2829,7 +2829,7 @@
               <span class="hero-card-label">Áo Dài Thiết Kế <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
             <div class="hero-card" onclick="jumpToNiche('ao-dai')">
-              <img id="heroCardAoDai2" src="images/hero-2.jpg" decoding="async" fetchpriority="high" data-base="images/hero-2" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
+              <img id="heroCardAoDai2" src="images/products/SAT569.jpg" decoding="async" fetchpriority="high" data-base="images/products/SAT569" data-fallback-local="SAT569" data-fallback-code="SAT569" data-fallback-niche="ao-dai" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=AO+DAI+CACH+TAN" alt="Áo Dài Cách Tân Havana" onerror="handleHeroCardError(this)" />
               <span class="hero-card-label">Áo Dài Cách Tân <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
             </div>
           </div>
@@ -4740,12 +4740,22 @@
     let heroIndex = 0, heroTimer = null, heroTouchStartX = 0;
     function pickCatalogSampleImage(niche, sub, idx) {
       const prods = (catalog && catalog.products) || [];
-      let list = prods.filter(p => (Number(p.stock) || 0) > 3 && p.images && p.images[0] && p.niche === niche);
+      let list = prods.filter(p => (Number(p.stock) || 0) > 3 && p.niche === niche);
       if (sub) {
         const subList = list.filter(p => p.sub_niche === sub);
         if (subList.length) list = subList;
       }
-      const chosen = list[idx || 0] || list[0];
+      if (localImgManifestLoaded) {
+        const withLocal = list
+          .map(p => ({ p, url: resolveLocalProductUrl(String(p.code || '').trim().toUpperCase(), '', true) }))
+          .filter(x => x.url);
+        if (withLocal.length) {
+          const picked = withLocal[idx || 0] || withLocal[0];
+          return picked.url;
+        }
+      }
+      const withSapo = list.filter(p => p.images && p.images[0]);
+      const chosen = withSapo[idx || 0] || withSapo[0];
       return chosen ? chosen.images[0] : '';
     }
     function sweepFailedHeroImages() {
@@ -4757,10 +4767,23 @@
       });
     }
     function hydrateHeroFallbacksFromCatalog() {
+      document.querySelectorAll('.hero-card img[data-fallback-code]').forEach(imgEl => {
+        const code = String(imgEl.dataset.fallbackCode || '').trim().toUpperCase();
+        if (!code) return;
+        if (localImgManifestLoaded) {
+          const localUrl = resolveLocalProductUrl(code, '', true);
+          if (localUrl) { imgEl.src = localUrl; return; }
+        }
+        if (imgEl.dataset.needsCatalogFallback === '1') {
+          const prod = ((catalog && catalog.products) || []).find(p => String(p.code || '').trim().toUpperCase() === code);
+          if (prod && prod.images && prod.images[0]) imgEl.src = prod.images[0];
+        }
+      });
       document.querySelectorAll('.hero-card img[data-needs-catalog-fallback="1"]').forEach(imgEl => {
+        if (imgEl.dataset.fallbackCode) return;
         if (!imgEl.dataset.fallbackNiche) return;
-        const sapoImg = pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0));
-        if (sapoImg) imgEl.src = sapoImg;
+        const imgUrl = pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0));
+        if (imgUrl) imgEl.src = imgUrl;
       });
     }
     function getActiveHeroSlides() {
