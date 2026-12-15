@@ -4387,19 +4387,13 @@
       };
 
       const withVer = (p) => p ? `${p}${ver}` : '';
-      if (isCard) {
-        if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
-        const colorFile = findColorMatch();
-        if (colorFile) return withVer(colorFile);
-        if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
-        return '';
-      } else {
-        const colorFile = findColorMatch();
-        if (colorFile) return withVer(colorFile);
-        if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
-        if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
-        return '';
-      }
+      const colorFile = findColorMatch();
+      if (colorFile) return withVer(colorFile);
+      const anyColorKey = codeKeys.find(k => k !== codeUp);
+      if (anyColorKey && localImgMap[anyColorKey]) return withVer(localImgMap[anyColorKey]);
+      if (localImgMap[codeUp]) return withVer(localImgMap[codeUp]);
+      if (codeKeys.length) return withVer(localImgMap[codeKeys[0]]);
+      return '';
     }
 
     function buildProductImgCandidates(p, color, isCard) {
