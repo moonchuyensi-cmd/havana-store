@@ -3668,14 +3668,14 @@
         mix-blend-mode: multiply;
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      /* Nếu vẫn dùng ảnh phu-kien-banner.jpg bản rộng cũ có chữ "PHỤ KIỆN" bên trái -> tự động cắt bỏ nửa chữ bên trái, căn giữa đúng chiếc giỏ */
+      /* Nếu dùng ảnh phu-kien-banner.jpg bản rộng cũ có chữ "PHỤ KIỆN" bên trái -> tự tính tỉ lệ khung lấy trọn 61% nửa phải (giỏ + giày + sao), không cắt mất giày trái và căn đều chính giữa */
       .hero-slide.s3 .hero-single-card.is-wide-crop {
-        max-width: 420px;
-        aspect-ratio: 1.24 / 1;
+        max-width: 480px;
+        aspect-ratio: 1.46 / 1;
       }
       .hero-slide.s3 .hero-single-card.is-wide-crop img {
         object-fit: cover;
-        object-position: 98% center;
+        object-position: 94.5% center;
       }
       .hero-slide.s3 .hero-single-card:hover img {
         transform: scale(1.03);
@@ -3683,16 +3683,16 @@
     }
     @media (min-width: 1100px) {
       .hero-slide.s3 .hero-single-card {
-        max-width: 480px;
+        max-width: 500px;
       }
       .hero-slide.s3 .hero-single-card.is-wide-crop {
-        max-width: 450px;
+        max-width: 520px;
       }
     }
     @media (max-width: 767px) {
       .hero-visual-single {
         width: 100%;
-        max-width: 320px;
+        max-width: 356px;
         margin: 0 auto;
         display: flex;
         align-items: center;
@@ -3718,11 +3718,11 @@
         display: block;
       }
       .hero-single-card.is-wide-crop {
-        aspect-ratio: 1.24 / 1;
+        aspect-ratio: 1.46 / 1;
       }
       .hero-single-card.is-wide-crop img {
         object-fit: cover;
-        object-position: 98% center;
+        object-position: 94.5% center;
       }
     }
   </style>
@@ -3773,7 +3773,16 @@
       const card = imgEl && imgEl.closest('.hero-single-card');
       if (!card || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
       const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
-      card.classList.toggle('is-wide-crop', ratio > 1.55);
+      const isWide = ratio > 1.55;
+      card.classList.toggle('is-wide-crop', isWide);
+      if (isWide) {
+        // Lấy trọn vùng giỏ + giày từ 37% đến 98% chiều rộng ảnh gốc (rộng 61%), căn đều 2 biên trái phải
+        card.style.aspectRatio = `${(ratio * 0.61).toFixed(3)} / 1`;
+        imgEl.style.objectPosition = '94.5% center';
+      } else {
+        card.style.aspectRatio = '';
+        imgEl.style.objectPosition = '';
+      }
     }
     function handleHeroFeatureError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
@@ -3934,7 +3943,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card" onclick="jumpToNiche('phu-kien')" role="button" tabindex="0" aria-label="Khám Phá Phụ Kiện Havana">
-              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpg?v=202612163" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
+              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpg?v=202612164" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
             </div>
           </div>
         </div>
