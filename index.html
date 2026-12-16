@@ -594,6 +594,71 @@
       text-overflow: ellipsis;
     }
 
+    /* Main Promo Banner (Slide 0 — Đại Tiệc Giáng Sinh, xuất hiện đầu tiên) */
+    .hero-slide.s0 {
+      background: var(--cream);
+    }
+    .hero-slide.s0 .hero-eyebrow {
+      color: #1B4332;
+      border-color: rgba(27, 67, 50, 0.35);
+      background: #F4F9F7;
+    }
+    .hero-slide.s0 .btn-editorial.noel-red {
+      background: #9E1B24;
+      color: #FFFFFF;
+    }
+    .hero-slide.s0 .btn-editorial.noel-red:hover {
+      background: #81151D;
+    }
+    @media (min-width: 768px) {
+      .hero-slide.s0 .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 18px 0 36px;
+        align-items: center;
+      }
+      .hero-slide.s0 .hero-desc {
+        max-width: 420px;
+      }
+      .hero-slide.s0 .hero-visual-single {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-slide.s0 .hero-single-card.s0-card {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--r-md);
+        overflow: hidden;
+        background: #F5F2EB;
+        border: 1px solid rgba(27, 67, 50, 0.14);
+        box-shadow: 0 12px 28px rgba(22, 34, 34, 0.1);
+        cursor: pointer;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-slide.s0 .hero-single-card.s0-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hero-slide.s0 .hero-single-card.s0-card:hover img {
+        transform: scale(1.03);
+      }
+    }
+    @media (min-width: 1100px) {
+      .hero-slide.s0 .hero-single-card.s0-card {
+        max-width: 480px;
+      }
+    }
+
     /* Unified Single-Card Editorial Layout (Slide 2 — Áo Kiểu, đồng bộ bố cục Slide 3) */
     .hero-slide.s2 {
       background: var(--cream);
@@ -2835,6 +2900,16 @@
       .hero-visual-strip.style-polaroid .hero-card::before { width: 46px; height: 15px; top: -8px; }
       .hero-visual-strip.style-polaroid .hero-card-label { font-size: var(--text-2xs); bottom: 6px; }
 
+      .hero-slide.s0 .hero-single-card.s0-card {
+        border-radius: var(--r-md);
+        background: #F5F2EB;
+        border: 1px solid rgba(27, 67, 50, 0.14);
+        box-shadow: 0 10px 24px rgba(22, 34, 34, 0.1);
+      }
+      .hero-slide.s0 .hero-single-card.s0-card img {
+        object-fit: cover;
+        mix-blend-mode: normal;
+      }
       .hero-slide.s2 .hero-single-card.s2-card {
         border-radius: var(--r-md);
         background: #D2ECE9;
@@ -3771,7 +3846,7 @@
 
   <script>
     const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
-    const HERO_IMG_VER = '202612165';
+    const HERO_IMG_VER = '202612167';
     function tryNextImageExt(imgEl) {
       const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
       const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
@@ -3842,6 +3917,10 @@
       handleHeroCardError(imgEl);
     }
     function handleHeroAoKieuError(imgEl) {
+      if (tryNextImageExt(imgEl)) return;
+      handleHeroCardError(imgEl);
+    }
+    function handleHeroNoelError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
       handleHeroCardError(imgEl);
     }
@@ -3927,13 +4006,32 @@
   <!-- HERO SLIDER -->
   <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
+      <div class="hero-slide s0" data-slide-niche="all">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-eyebrow">ĐẠI TIỆC GIÁNG SINH • 17.12 – 20.12</span>
+            <h1 class="hero-title">MUA QUẦN ÁO TẶNG GIÀY DÉP 0Đ</h1>
+            <p class="hero-desc">Mua 3 quần áo bất kì tặng ngay 1 đôi giày 0đ • Mua 2 giảm 60% • Mua 1 giảm 30%.</p>
+            <div class="hero-cta-row">
+              <button class="btn-editorial" onclick="scrollToCatalog()">Chọn Quần Áo</button>
+              <button class="btn-editorial noel-red" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">Xem Giày Tặng 0đ</button>
+            </div>
+          </div>
+          <div class="hero-visual-single">
+            <div class="hero-single-card s0-card" onclick="openNoelPopup()" role="button" tabindex="0" aria-label="Đại Tiệc Giáng Sinh Mua Quần Áo Tặng Giày Dép 0đ">
+              <img id="heroCardNoelFeature" src="images/noel-banner.jpeg?v=202612167" decoding="async" fetchpriority="high" data-base="images/noel-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Đại Tiệc Giáng Sinh Havana Mua Quần Áo Tặng Giày Dép 0đ" onerror="handleHeroNoelError(this)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="hero-slide s1" data-slide-niche="ao-dai">
         <img class="hero-bg-blur" src="images/banner.jpeg" data-base="images/banner" data-exts="jpeg,jpg,png,webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
             <span class="hero-eyebrow">BỘ SƯU TẬP ÁO DÀI • 2026</span>
-            <h1 class="hero-title">ÁO DÀI THIẾT KẾ</h1>
+            <h2 class="hero-title">ÁO DÀI THIẾT KẾ</h2>
             <p class="hero-desc">Giao thoa giữa nét truyền thống và tinh thần hiện đại, mang đến vẻ đẹp trẻ trung, duyên dáng.</p>
             <div class="hero-cta-row">
               <button class="btn-editorial" onclick="jumpToNiche('ao-dai')">Áo Dài Thiết Kế</button>
@@ -3997,9 +4095,10 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>
     <div class="hero-dots" id="heroDots">
-      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Áo Dài"></button>
-      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Áo Kiểu"></button>
-      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Phụ Kiện"></button>
+      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Đại Tiệc Giáng Sinh"></button>
+      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Áo Dài"></button>
+      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Áo Kiểu"></button>
+      <button class="hero-dot" onclick="goHeroSlide(3)" aria-label="Phụ Kiện"></button>
     </div>
   </section>
 
