@@ -2571,9 +2571,9 @@
         font-size: 9.5px;
       }
       .header-inner {
-        min-height: 46px;
+        min-height: 48px;
         flex-wrap: nowrap;
-        padding: 6px 0;
+        padding: 7px 14px;
         gap: 6px;
       }
       .brand-logo-wrap { gap: 6px; }
@@ -3214,8 +3214,7 @@
     /* =========================================================================
        9. VISUAL POLISH v4 — Harmonized Typography Scale & Clean Mobile Layout
        ========================================================================= */
-    /* Hide scrolling marquee when Noel promo strip is active to avoid double-banner clutter */
-    body.noel-active .marquee-bar { display: none; }
+    /* Keep scrolling marquee visible at top of page */
 
     .noel-txt-mobile { display: none; }
     .noel-txt-desktop { display: inline; }
@@ -3300,14 +3299,14 @@
         font-weight: 700;
       }
 
-      /* Uniform Trust Bar icons & single-line labels */
+      /* Uniform Trust Bar icons & single-line labels (no heavy dark ring) */
       .trust-bar { padding: 8px 0 6px; }
       .trust-grid { gap: 4px; }
       .trust-item.voucher-highlight .trust-ico {
         background: var(--mint-soft);
         color: var(--mint-dark);
-        border: 1.5px solid var(--mint-deep);
-        box-shadow: none;
+        border: 1px solid rgba(59, 142, 141, 0.22);
+        box-shadow: 0 2px 8px rgba(59, 142, 141, 0.14);
       }
       .trust-title {
         font-size: 10.5px;
@@ -3397,6 +3396,228 @@
       }
       .dm-fav-txt { display: none; }
     }
+
+    /* =========================================================================
+       10. UI BORDER & SHADOW OPTIONS (Đổi nhanh qua data-ui-style hoặc ?style=...)
+           - soft-shadow (mặc định): Viền siêu mỏng + bóng mờ dịu
+           - hairline: Viền cực mảnh tối giản, phẳng không bóng
+           - glass: Kính mờ nhẹ + bóng mờ nổi tinh tế
+       ========================================================================= */
+    body[data-ui-style="soft-shadow"] .icon-btn,
+    body[data-ui-style="soft-shadow"] .mcat-trigger,
+    body[data-ui-style="soft-shadow"] .mcat-sort,
+    body[data-ui-style="soft-shadow"] .mobile-search-input {
+      border: 1px solid rgba(59, 142, 141, 0.14);
+      box-shadow: 0 2px 8px rgba(22, 34, 34, 0.05);
+    }
+    body[data-ui-style="soft-shadow"] .fav-header-btn {
+      border: 1px solid rgba(225, 29, 72, 0.14);
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.07);
+    }
+    body[data-ui-style="soft-shadow"] .icon-btn.cart-trigger {
+      border: 0;
+      box-shadow: 0 3px 10px rgba(59, 142, 141, 0.24);
+    }
+    body[data-ui-style="soft-shadow"] .trust-ico {
+      border: 1px solid rgba(59, 142, 141, 0.12);
+      box-shadow: 0 2px 7px rgba(22, 34, 34, 0.05);
+    }
+    body[data-ui-style="soft-shadow"] .noel-strip-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    body[data-ui-style="soft-shadow"] .noel-strip-btn.cta {
+      border: 0;
+      box-shadow: 0 2px 8px rgba(158, 27, 36, 0.32);
+    }
+
+    /* Option 2: Hairline — viền cực mảnh 0.75px, phẳng không bóng */
+    body[data-ui-style="hairline"] .icon-btn,
+    body[data-ui-style="hairline"] .mcat-trigger,
+    body[data-ui-style="hairline"] .mcat-sort,
+    body[data-ui-style="hairline"] .mobile-search-input,
+    body[data-ui-style="hairline"] .trust-ico,
+    body[data-ui-style="hairline"] .trust-item {
+      border: 0.75px solid rgba(22, 34, 34, 0.12);
+      box-shadow: none !important;
+    }
+    body[data-ui-style="hairline"] .fav-header-btn {
+      border: 0.75px solid rgba(225, 29, 72, 0.22);
+      box-shadow: none !important;
+    }
+
+    /* Option 3: Glass — nền kính mờ + bóng mờ mềm */
+    body[data-ui-style="glass"] .icon-btn,
+    body[data-ui-style="glass"] .mcat-trigger,
+    body[data-ui-style="glass"] .mcat-sort,
+    body[data-ui-style="glass"] .mobile-search-input,
+    body[data-ui-style="glass"] .trust-ico {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(22, 34, 34, 0.08);
+    }
+    body[data-ui-style="glass"] .icon-btn.cart-trigger {
+      background: rgba(59, 142, 141, 0.92);
+      border-color: rgba(138, 210, 209, 0.4);
+      box-shadow: 0 4px 14px rgba(59, 142, 141, 0.28);
+    }
+    body[data-ui-style="glass"] .fav-header-btn {
+      background: rgba(255, 241, 243, 0.85);
+      border-color: rgba(225, 29, 72, 0.14);
+    }
+
+    /* =========================================================================
+       11. OPTION 1: MINT LIQUID GLASS + OPTION B UNIFIED HEADER PILL
+       ========================================================================= */
+    .header-glass-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 2px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(236, 247, 247, 0.78) 100%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(59, 142, 141, 0.16);
+      box-shadow: 0 3px 10px rgba(22, 34, 34, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .pill-action-btn {
+      position: relative;
+      height: 28px;
+      min-width: 32px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      border-radius: var(--r-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+    .pill-action-btn:active { transform: scale(0.94); }
+    .zalo-pill-btn {
+      color: var(--mint-dark);
+    }
+    .zalo-pill-btn:hover {
+      background: rgba(59, 142, 141, 0.12);
+    }
+    .fav-pill-btn {
+      color: var(--danger);
+      padding: 0 9px;
+    }
+    .fav-pill-btn:hover {
+      background: rgba(225, 29, 72, 0.1);
+    }
+    .fav-pill-btn.active {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+    .fav-pill-btn .fav-badge {
+      position: absolute;
+      top: -3px;
+      right: -2px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      font-size: 9.5px;
+      line-height: 15px;
+      text-align: center;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(225, 29, 72, 0.35);
+    }
+    .fav-pill-btn.active .fav-badge {
+      background: #FFFFFF;
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .header-pill-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(59, 142, 141, 0.18);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 959px) {
+      .header-glass-pill { height: 31px; padding: 2px; }
+      .pill-action-btn { height: 26px; min-width: 30px; padding: 0 8px; }
+      .zalo-pill-label { display: none; }
+      .header-pill-divider { height: 14px; }
+    }
+
+    /* Mint Liquid Glass global surface treatments */
+    body[data-ui-style="mint-liquid"] .icon-btn.cart-trigger {
+      background: linear-gradient(135deg, rgba(59, 142, 141, 0.94) 0%, rgba(44, 118, 117, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 14px rgba(59, 142, 141, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    }
+    body[data-ui-style="mint-liquid"] .trust-ico {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(145deg, rgba(236, 247, 247, 0.96) 0%, rgba(255, 255, 255, 0.84) 100%);
+      color: var(--mint-dark);
+      border: 1px solid rgba(59, 142, 141, 0.15);
+      box-shadow: 0 3px 10px rgba(59, 142, 141, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+    }
+    body[data-ui-style="mint-liquid"] .trust-item.voucher-highlight .trust-ico {
+      background: linear-gradient(145deg, rgba(59, 142, 141, 0.16) 0%, rgba(236, 247, 247, 0.92) 100%);
+      color: var(--mint-dark);
+      border: 1px solid rgba(59, 142, 141, 0.22);
+      box-shadow: 0 3px 10px rgba(59, 142, 141, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    body[data-ui-style="mint-liquid"] .mcat-trigger {
+      background: linear-gradient(145deg, rgba(236, 247, 247, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(59, 142, 141, 0.2);
+      box-shadow: 0 3px 10px rgba(59, 142, 141, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    body[data-ui-style="mint-liquid"] .mcat-trigger.open {
+      background: var(--mint-dark);
+      border-color: var(--mint-dark);
+      color: #FFFFFF;
+    }
+    body[data-ui-style="mint-liquid"] .mcat-sort,
+    body[data-ui-style="mint-liquid"] .mobile-search-input {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 142, 141, 0.14);
+      box-shadow: 0 2px 8px rgba(22, 34, 34, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    body[data-ui-style="mint-liquid"] .p-quick-fab {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(22, 34, 34, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    body[data-ui-style="mint-liquid"] .p-quick-fab.in-cart {
+      background: linear-gradient(135deg, rgba(59, 142, 141, 0.94) 0%, rgba(44, 118, 117, 0.98) 100%);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+    body[data-ui-style="mint-liquid"] .noel-strip-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    body[data-ui-style="mint-liquid"] .noel-strip-btn.cta {
+      border: 0;
+      box-shadow: 0 2px 8px rgba(158, 27, 36, 0.32);
+    }
+    @media (max-width: 767px) {
+      body[data-ui-style="mint-liquid"] .trust-ico {
+        width: 32px;
+        height: 32px;
+      }
+    }
   </style>
 
   <script>
@@ -3441,7 +3662,7 @@
     }
   </script>
 </head>
-<body>
+<body data-ui-style="mint-liquid">
 
   <!-- ADMIN BAR -->
   <div class="admin-bar">
@@ -3488,16 +3709,19 @@
       </div>
 
       <div class="header-actions">
-        <a class="icon-btn zalo-header-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"/><text x="12" y="15.5" text-anchor="middle" fill="#FFFFFF" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="-0.3">Zalo</text></svg>
-          <span class="zalo-txt-full">Zalo CSKH</span><span class="zalo-txt-short">CSKH</span>
-        </a>
-        <button class="icon-btn fav-header-btn" id="headerFavBtn" onclick="toggleFavView()" aria-label="Sản phẩm yêu thích" title="Xem sản phẩm đã lưu">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          <span class="fav-badge num" id="headerFavCount" style="display:none;">0</span>
-        </button>
+        <div class="header-glass-pill" role="group" aria-label="Hỗ trợ & Yêu thích">
+          <a class="pill-action-btn zalo-pill-btn" href="https://zalo.me/0563229549" target="_blank" rel="noopener" aria-label="Zalo CSKH" title="Zalo CSKH Havana">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.48 1.12 4.72 2.94 6.34-.13 1.18-.62 2.38-1.42 3.24a.5.5 0 0 0 .36.84c1.92-.05 3.63-.64 4.86-1.45.99.33 2.08.53 3.26.53 5.52 0 10-4.03 10-9.5S17.52 2 12 2Zm-3.25 10.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
+            <span class="zalo-pill-label">CSKH</span>
+          </a>
+          <span class="header-pill-divider" aria-hidden="true"></span>
+          <button type="button" class="pill-action-btn fav-pill-btn" id="headerFavBtn" onclick="toggleFavView()" aria-label="Sản phẩm yêu thích" title="Xem sản phẩm đã lưu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>
+            <span class="fav-badge num" id="headerFavCount" style="display:none;">0</span>
+          </button>
+        </div>
         <button class="icon-btn cart-trigger" onclick="openCartSheet()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h2.25A1.75 1.75 0 0 1 21 8.75v10.5A2.75 2.75 0 0 1 18.25 22H5.75A2.75 2.75 0 0 1 3 19.25V8.75A1.75 1.75 0 0 1 4.75 7H7Zm2 0h6V6a3 3 0 0 0-6 0v1Zm0 3a1 1 0 0 0-2 0v1a1 1 0 0 0 2 0v-1Zm8 0a1 1 0 0 0-2 0v1a1 1 0 0 0 2 0v-1Z"/></svg>
           <span class="cart-txt-full">Giỏ hàng</span><span class="cart-txt-short">Giỏ</span>
           <span class="cart-badge-mint num" id="headerCartCount">0</span>
         </button>
@@ -3510,7 +3734,7 @@
     <div class="container noel-strip-inner">
       <div class="noel-strip-txt">
         <span class="noel-txt-desktop">🎄 <strong>ĐẠI TIỆC GIÁNG SINH (<span id="noelDateLabel">17.12 – 20.12</span>):</strong> Mua 3 quần áo <strong>TẶNG 1 ĐÔI GIÀY 0Đ</strong> • Mua 2 giảm 60% • Mua 1 giảm 30%</span>
-        <span class="noel-txt-mobile">🎄 <strong>Noel <span id="noelDateLabelMob">17.12–20.12</span>:</strong> Mua 3 tặng giày <strong>0đ</strong></span>
+        <span class="noel-txt-mobile">🎄 <strong>Noel <span id="noelDateLabelMob">17–20.12</span>:</strong> Mua 3 tặng giày <strong>0đ</strong></span>
       </div>
       <div class="noel-strip-btns">
         <button type="button" class="noel-strip-btn" onclick="openNoelPopup()"><span class="noel-txt-desktop">Xem bảng ưu đãi</span><span class="noel-txt-mobile">Ưu đãi</span></button>
@@ -3618,7 +3842,7 @@
       <div class="trust-grid">
         <div class="trust-item voucher-highlight" onclick="openInfoModal('voucher')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 0-2 2v2.5a2.5 2.5 0 0 1 0 5V17a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2.5a2.5 2.5 0 0 1 0-5V7a2 2 0 0 0-2-2H4Zm6 4a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1Zm5.5.5a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm-1 5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/></svg>
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Voucher</span></div>
@@ -3627,7 +3851,7 @@
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 0 0-7.75 6h2.1A6 6 0 0 1 16.24 7.76L14 10h6V4l-2.35 2.35ZM17.65 14a6 6 0 0 1-9.89 2.24L10 14H4v6l2.35-2.35A7.95 7.95 0 0 0 12 20a8 8 0 0 0 7.75-6h-2.1Z"/></svg>
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Đổi size trong 7 ngày</span><span class="trust-title-short">Đổi 7 ngày</span></div>
@@ -3636,7 +3860,7 @@
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2h2.38a2 2 0 0 1 1.66.89l1.62 2.43c.22.33.34.71.34 1.11V16a2 2 0 0 1-2 2h-.18a3 3 0 0 1-5.64 0H9.82a3 3 0 0 1-5.64 0H4a1 1 0 0 1-1-1V6Zm4 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Freeship đơn từ 299K</span><span class="trust-title-short">Freeship</span></div>
@@ -3645,7 +3869,7 @@
         </div>
         <div class="trust-item" onclick="openInfoModal('size')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.29 8.71 15.29 2.71a2 2 0 0 0-2.83 0L2.71 12.46a2 2 0 0 0 0 2.83l6 6a2 2 0 0 0 2.83 0l9.75-9.75a2 2 0 0 0 0-2.83ZM7.41 13.59l-1.3-1.3a1 1 0 1 1 1.42-1.42l1.29 1.3a1 1 0 0 1-1.41 1.42Zm2.83-2.83-1.3-1.3a1 1 0 0 1 1.42-1.41l1.29 1.3a1 1 0 0 1-1.41 1.41Zm2.83-2.83-1.3-1.3a1 1 0 1 1 1.41-1.41l1.3 1.3a1 1 0 0 1-1.41 1.41Z"/></svg>
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Hướng dẫn chọn Size</span><span class="trust-title-short">Bảng size</span></div>
@@ -3654,7 +3878,7 @@
         </div>
         <div class="trust-item" onclick="openInfoModal('stores')">
           <span class="trust-ico" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 4.65 5.45 10.74 6.32 11.68a.92.92 0 0 0 1.36 0C13.55 19.74 19 13.65 19 9a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Hệ thống Havana Đà Nẵng</span><span class="trust-title-short">Cửa hàng</span></div>
@@ -3689,7 +3913,7 @@
 
         <button type="button" class="mcat-trigger" id="mobileCatTrigger" onclick="toggleMobileCatDropdown()" aria-expanded="false">
           <span class="mcat-trigger-left">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>
             <span class="mcat-trigger-label" id="mobileCatLabel">Áo Dài</span>
             <span class="mcat-filter-badge num" id="mobileFilterBadge" style="display:none;">0</span>
           </span>
@@ -3858,7 +4082,7 @@
     <div class="noel-popup-card">
       <button type="button" class="noel-popup-close" onclick="closeNoelPopup()" aria-label="Đóng">×</button>
       <div class="noel-popup-media" id="noelPopupMedia">
-        <img id="noelPopupImg" src="noel/popup-noel.jpeg" alt="Đại Tiệc Giáng Sinh Havana 17.12 - 20.12" onerror="handleNoelPopupImgErr(this)" />
+        <img id="noelPopupImg" src="noel/popup-noel.jpeg?v=20261216" alt="Đại Tiệc Giáng Sinh Havana 17.12 - 20.12" onerror="handleNoelPopupImgErr(this)" />
         <div class="noel-shimmer-sweep" aria-hidden="true"></div>
         <div class="noel-fx-layer" id="noelPopupFx" aria-hidden="true"></div>
       </div>
@@ -3892,7 +4116,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="noel/campaign.js?v=1"></script>
+  <script src="noel/campaign.js?v=2"></script>
   <script>
     /* =========================================================================
        UNIFIED LUCIDE-STYLE SVG ICON REGISTRY (2px stroke, round caps/joins)
@@ -6185,14 +6409,26 @@
         </div>
       `;
     }
+    function withNoelCacheBust(url) {
+      if (!url) return '';
+      const sep = url.includes('?') ? '&' : '?';
+      return `${url}${sep}v=${Math.floor(Date.now() / 60000)}`;
+    }
     let _noelPopupImgIdx = 0;
-    function handleNoelPopupImgErr(imgEl) {
-      const imgs = (window.HAVANA_NOEL_CAMPAIGN && Array.isArray(window.HAVANA_NOEL_CAMPAIGN.popupImages))
+    function getNoelPopupCandidates() {
+      const cfgImgs = (window.HAVANA_NOEL_CAMPAIGN && Array.isArray(window.HAVANA_NOEL_CAMPAIGN.popupImages))
         ? window.HAVANA_NOEL_CAMPAIGN.popupImages
-        : ['noel/popup-noel.jpeg', 'noel/popup-noel.jpg'];
+        : [];
+      const defaults = ['noel/popup-noel.jpeg', 'noel/popup-noel.jpg', 'noel/popup-noel.png', 'noel/popup-noel.webp'];
+      const merged = [];
+      [...cfgImgs, ...defaults].forEach(u => { if (u && !merged.includes(u)) merged.push(u); });
+      return merged;
+    }
+    function handleNoelPopupImgErr(imgEl) {
+      const imgs = getNoelPopupCandidates();
       _noelPopupImgIdx += 1;
       if (_noelPopupImgIdx < imgs.length) {
-        imgEl.src = imgs[_noelPopupImgIdx];
+        imgEl.src = withNoelCacheBust(imgs[_noelPopupImgIdx]);
         return;
       }
       imgEl.onerror = null;
@@ -6275,9 +6511,10 @@
       if (dl && cfg.dateRange) dl.textContent = cfg.dateRange;
       if (dlm && cfg.dateRange) dlm.textContent = cfg.dateRange.replace(/\s+/g, '');
       const imgEl = document.getElementById('noelPopupImg');
-      if (imgEl && Array.isArray(cfg.popupImages) && cfg.popupImages[0]) {
+      const candidates = getNoelPopupCandidates();
+      if (imgEl && candidates[0]) {
         _noelPopupImgIdx = 0;
-        imgEl.src = cfg.popupImages[0];
+        imgEl.src = withNoelCacheBust(candidates[0]);
       }
       const seenKey = cfg.id || '1';
       let alreadySeen = false;
@@ -6288,7 +6525,12 @@
     }
 
     (function initApp() {
-      const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
+      const qs = new URLSearchParams(location.search);
+      const uiStyle = qs.get('style');
+      if (['mint-liquid', 'soft-shadow', 'hairline', 'glass'].includes(uiStyle)) {
+        document.body.setAttribute('data-ui-style', uiStyle);
+      }
+      const isAdmin = location.protocol === 'file:' || qs.get('admin') === '1';
       if (isAdmin) document.body.classList.add('is-admin');
       document.addEventListener('click', (e) => {
         const anchor = document.getElementById('catalogAnchor');
