@@ -2837,13 +2837,15 @@
       background: linear-gradient(90deg, #1B4332 0%, #153628 55%, #1B4332 100%);
       color: #FAF9F5;
       border-bottom: 1.5px solid #C89B3C;
-      padding: 7px 0;
+      padding: 8px 0;
+      cursor: pointer;
     }
     body.noel-active .noel-promo-strip { display: block; }
     .noel-strip-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       gap: 10px;
       flex-wrap: wrap;
       font-size: 12px;
@@ -3619,7 +3621,7 @@
       }
     }
 
-    /* Unified Warm Beige/Cream Hero Slide 3 (Phụ Kiện — đồng màu nền be #FAF9F5, bỏ hoàn toàn chữ trong ảnh) */
+    /* Unified Warm Beige/Cream Hero Slide 3 (Phụ Kiện — tự cắt bỏ chữ PHỤ KIỆN nếu dùng ảnh cũ & căn đều chính giữa khung) */
     .hero-slide.s3 {
       background: var(--cream);
     }
@@ -3629,24 +3631,24 @@
     }
     @media (min-width: 768px) {
       .hero-slide.s3 .hero-grid {
-        grid-template-columns: minmax(260px, 0.92fr) minmax(0, 1.08fr);
-        gap: 28px;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
         padding: 18px 0 36px;
         align-items: center;
       }
       .hero-slide.s3 .hero-desc {
-        max-width: 390px;
+        max-width: 400px;
       }
       .hero-slide.s3 .hero-visual-single {
         width: 100%;
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: center;
       }
       .hero-slide.s3 .hero-single-card {
         width: 100%;
-        max-width: 520px;
-        height: 324px;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
         background: transparent;
         border: 0;
         box-shadow: none;
@@ -3655,6 +3657,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        margin: 0 auto;
       }
       .hero-slide.s3 .hero-single-card img {
         display: block;
@@ -3665,19 +3668,31 @@
         mix-blend-mode: multiply;
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
+      /* Nếu vẫn dùng ảnh phu-kien-banner.jpg bản rộng cũ có chữ "PHỤ KIỆN" bên trái -> tự động cắt bỏ nửa chữ bên trái, căn giữa đúng chiếc giỏ */
+      .hero-slide.s3 .hero-single-card.is-wide-crop {
+        max-width: 420px;
+        aspect-ratio: 1.24 / 1;
+      }
+      .hero-slide.s3 .hero-single-card.is-wide-crop img {
+        object-fit: cover;
+        object-position: 98% center;
+      }
       .hero-slide.s3 .hero-single-card:hover img {
         transform: scale(1.03);
       }
     }
     @media (min-width: 1100px) {
       .hero-slide.s3 .hero-single-card {
-        height: 360px;
+        max-width: 480px;
+      }
+      .hero-slide.s3 .hero-single-card.is-wide-crop {
+        max-width: 450px;
       }
     }
     @media (max-width: 767px) {
       .hero-visual-single {
         width: 100%;
-        max-width: 340px;
+        max-width: 320px;
         margin: 0 auto;
         display: flex;
         align-items: center;
@@ -3685,20 +3700,29 @@
       }
       .hero-single-card {
         width: 100%;
+        aspect-ratio: 4 / 3;
         border-radius: var(--r-md);
         overflow: hidden;
         background: transparent;
         border: 0;
         box-shadow: none;
         cursor: pointer;
+        margin: 0 auto;
       }
       .hero-single-card img {
         width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 3;
+        height: 100%;
         object-fit: contain;
+        object-position: center;
         mix-blend-mode: multiply;
         display: block;
+      }
+      .hero-single-card.is-wide-crop {
+        aspect-ratio: 1.24 / 1;
+      }
+      .hero-single-card.is-wide-crop img {
+        object-fit: cover;
+        object-position: 98% center;
       }
     }
   </style>
@@ -3744,6 +3768,12 @@
         ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
         : '';
       imgEl.src = sapoImg || HERO_SVG_FALLBACK;
+    }
+    function fitPhuKienBanner(imgEl) {
+      const card = imgEl && imgEl.closest('.hero-single-card');
+      if (!card || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+      const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+      card.classList.toggle('is-wide-crop', ratio > 1.55);
     }
     function handleHeroFeatureError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
@@ -3829,15 +3859,11 @@
   </header>
 
   <!-- NOEL CAMPAIGN STRIP (Quản lý bật/tắt tại noel/campaign.js) -->
-  <div class="noel-promo-strip" id="noelPromoStrip">
+  <div class="noel-promo-strip" id="noelPromoStrip" onclick="openNoelPopup()" role="button" tabindex="0" title="Chạm để xem chi tiết Đại Tiệc Giáng Sinh">
     <div class="container noel-strip-inner">
       <div class="noel-strip-txt">
         <span class="noel-txt-desktop">🎄 <strong>ĐẠI TIỆC GIÁNG SINH (<span id="noelDateLabel">17.12 – 20.12</span>):</strong> Mua 3 quần áo <strong>TẶNG 1 ĐÔI GIÀY 0Đ</strong> • Mua 2 giảm 60% • Mua 1 giảm 30%</span>
         <span class="noel-txt-mobile">🎄 <strong>Noel <span id="noelDateLabelMob">17–20.12</span>:</strong> Mua 3 tặng giày <strong>0đ</strong></span>
-      </div>
-      <div class="noel-strip-btns">
-        <button type="button" class="noel-strip-btn" onclick="openNoelPopup()"><span class="noel-txt-desktop">Xem bảng ưu đãi</span><span class="noel-txt-mobile">Ưu đãi</span></button>
-        <button type="button" class="noel-strip-btn cta" onclick="jumpToNicheSub('phu-kien', 'giay-dep')"><span class="noel-txt-desktop">Chọn Giày Dép →</span><span class="noel-txt-mobile">Giày →</span></button>
       </div>
     </div>
   </div>
@@ -3908,7 +3934,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card" onclick="jumpToNiche('phu-kien')" role="button" tabindex="0" aria-label="Khám Phá Phụ Kiện Havana">
-              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpg?v=202612162" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onerror="handleHeroFeatureError(this)" />
+              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpg?v=202612163" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
             </div>
           </div>
         </div>
@@ -6255,6 +6281,8 @@
         if (Math.abs(dx) > 40) moveHeroSlide(dx < 0 ? 1 : -1);
         else startHeroSlider();
       }, { passive: true });
+      const pkImg = document.getElementById('heroCardPhuKienFeature');
+      if (pkImg && pkImg.complete && pkImg.naturalWidth > 0) fitPhuKienBanner(pkImg);
       updateHeroSlider(); startHeroSlider();
     }
 
