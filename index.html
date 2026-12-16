@@ -3619,43 +3619,64 @@
       }
     }
 
-    /* Unified Pastel Mint Hero Slide 3 (Phụ Kiện — đồng màu với phu-kien-noel.jpg) */
+    /* Unified Pastel Mint Hero Slide 3 (Phụ Kiện — tách 2 cột Grid tuyệt đối, không bao giờ chồng chữ) */
     .hero-slide.s3 {
       background: #E4F3F3;
     }
+    .hero-slide.s3 .hero-bg-blur,
+    .hero-slide.s3 .hero-bg-scrim {
+      display: none !important;
+    }
     @media (min-width: 768px) {
-      .hero-slide.s3 .hero-bg-blur {
-        filter: none;
-        opacity: 1;
-        -webkit-mask-image: none;
-        mask-image: none;
-        width: 100%;
-        max-width: 1440px;
-        height: 100%;
-        left: 50%;
-        transform: translateX(-50%);
-        object-fit: contain;
-        object-position: right center;
+      .hero-slide.s3 .hero-grid {
+        grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+        gap: 24px;
+        padding: 18px 0 36px;
+        align-items: center;
       }
-      .hero-slide.s3 .hero-bg-scrim {
-        background: linear-gradient(90deg, #E4F3F3 0%, rgba(228, 243, 243, 0.94) 36%, rgba(228, 243, 243, 0) 50%, transparent 100%);
+      .hero-slide.s3 .hero-desc {
+        max-width: 340px;
       }
       .hero-slide.s3 .hero-visual-single {
-        display: flex;
-        min-height: 290px;
         width: 100%;
-        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
       }
       .hero-slide.s3 .hero-single-card {
         width: 100%;
-        height: 100%;
-        min-height: 290px;
+        height: 320px;
         background: transparent;
         border: 0;
         box-shadow: none;
+        overflow: hidden;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
       }
       .hero-slide.s3 .hero-single-card img {
-        display: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 96%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 96%, transparent 100%);
+      }
+      /* Khi dùng ảnh giỏ đồ nền trắng (phu-kien-banner.jpg): tự hòa nền trắng thành xanh mint #E4F3F3 và giữ trọn khung không cắt chữ */
+      .hero-slide.s3.is-fallback-banner .hero-single-card img {
+        object-fit: contain;
+        object-position: right center;
+        mix-blend-mode: multiply;
+        filter: contrast(1.02) saturate(1.05);
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+    @media (min-width: 1100px) {
+      .hero-slide.s3 .hero-single-card {
+        height: 356px;
       }
     }
     @media (max-width: 767px) {
@@ -3710,6 +3731,8 @@
         imgEl.dataset.fallbackTried = '1';
         imgEl.dataset.extIdx = '0';
         imgEl.dataset.base = imgEl.dataset.fallbackBg;
+        const slide = imgEl.closest('.hero-slide');
+        if (slide) slide.classList.add('is-fallback-banner');
         imgEl.src = `${imgEl.dataset.fallbackBg}.${HERO_EXTS[0]}`;
         return;
       }
@@ -3733,12 +3756,14 @@
     }
     function handleHeroFeatureError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
-      if (!imgEl.dataset.popupFallbackTried) {
-        imgEl.dataset.popupFallbackTried = '1';
+      if (!imgEl.dataset.bannerFallbackTried) {
+        imgEl.dataset.bannerFallbackTried = '1';
         imgEl.dataset.extIdx = '0';
-        imgEl.dataset.base = 'noel/popup-noel';
-        imgEl.dataset.exts = 'jpeg,jpg,png,webp';
-        imgEl.src = 'noel/popup-noel.jpeg';
+        imgEl.dataset.base = 'images/phu-kien-banner';
+        imgEl.dataset.exts = 'jpg,jpeg,png,webp';
+        const slide = imgEl.closest('.hero-slide');
+        if (slide) slide.classList.add('is-fallback-banner');
+        imgEl.src = 'images/phu-kien-banner.jpg';
         return;
       }
       handleHeroCardError(imgEl);
