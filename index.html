@@ -3618,6 +3618,77 @@
         height: 32px;
       }
     }
+
+    /* Unified Pastel Mint Hero Slide 3 (Phụ Kiện — đồng màu với phu-kien-noel.jpg) */
+    .hero-slide.s3 {
+      background: #E4F3F3;
+    }
+    @media (min-width: 768px) {
+      .hero-slide.s3 .hero-bg-blur {
+        filter: none;
+        opacity: 1;
+        -webkit-mask-image: none;
+        mask-image: none;
+        width: 100%;
+        max-width: 1440px;
+        height: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        object-fit: contain;
+        object-position: right center;
+      }
+      .hero-slide.s3 .hero-bg-scrim {
+        background: linear-gradient(90deg, #E4F3F3 0%, rgba(228, 243, 243, 0.94) 36%, rgba(228, 243, 243, 0) 50%, transparent 100%);
+      }
+      .hero-slide.s3 .hero-visual-single {
+        display: flex;
+        min-height: 290px;
+        width: 100%;
+        cursor: pointer;
+      }
+      .hero-slide.s3 .hero-single-card {
+        width: 100%;
+        height: 100%;
+        min-height: 290px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+      .hero-slide.s3 .hero-single-card img {
+        display: none;
+      }
+    }
+    @media (max-width: 767px) {
+      .hero-slide.s3 .hero-bg-blur,
+      .hero-slide.s3 .hero-bg-scrim {
+        display: none;
+      }
+      .hero-visual-single {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-single-card {
+        width: 100%;
+        border-radius: var(--r-md);
+        overflow: hidden;
+        background: #E4F3F3;
+        border: 1px solid rgba(59, 142, 141, 0.16);
+        box-shadow: 0 10px 24px rgba(22, 34, 34, 0.1);
+        cursor: pointer;
+      }
+      .hero-single-card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3.5;
+        object-fit: cover;
+        object-position: 96% center;
+        display: block;
+      }
+    }
   </style>
 
   <script>
@@ -3659,6 +3730,18 @@
         ? pickCatalogSampleImage(imgEl.dataset.fallbackNiche, imgEl.dataset.fallbackSub, Number(imgEl.dataset.fallbackIdx || 0))
         : '';
       imgEl.src = sapoImg || HERO_SVG_FALLBACK;
+    }
+    function handleHeroFeatureError(imgEl) {
+      if (tryNextImageExt(imgEl)) return;
+      if (!imgEl.dataset.popupFallbackTried) {
+        imgEl.dataset.popupFallbackTried = '1';
+        imgEl.dataset.extIdx = '0';
+        imgEl.dataset.base = 'noel/popup-noel';
+        imgEl.dataset.exts = 'jpeg,jpg,png,webp';
+        imgEl.src = 'noel/popup-noel.jpeg';
+        return;
+      }
+      handleHeroCardError(imgEl);
     }
   </script>
 </head>
@@ -3798,7 +3881,7 @@
       </div>
 
       <div class="hero-slide s3" data-slide-niche="phu-kien">
-        <img class="hero-bg-blur" src="images/phu-kien-banner.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-fallback-bg="images/banner-3" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
+        <img class="hero-bg-blur" src="images/phu-kien-noel.jpg?v=20261216" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-noel" data-fallback-bg="images/phu-kien-banner" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
@@ -3809,14 +3892,9 @@
               <button class="btn-editorial" onclick="jumpToNiche('phu-kien')">Khám Phá Phụ Kiện</button>
             </div>
           </div>
-          <div class="hero-visual-strip style-polaroid">
-            <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'tui-xach')">
-              <img id="heroCardPhuKien1" src="images/phu-kien-1.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-1" data-fallback-niche="phu-kien" data-fallback-sub="tui-xach" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/ECF7F7/162222?text=TUI+XACH+HAVANA" alt="Túi Xách Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Túi Xách Xinh <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-            </div>
-            <div class="hero-card" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">
-              <img id="heroCardPhuKien2" src="images/phu-kien-2.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-2" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/F9E6E8/162222?text=GIAY+DEP+NU" alt="Giày Dép Nữ Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Giày Dép Nữ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          <div class="hero-visual-single">
+            <div class="hero-single-card" onclick="jumpToNicheSub('phu-kien', 'giay-dep')" role="button" tabindex="0" aria-label="Xem Phụ Kiện & Giày Dép Havana">
+              <img id="heroCardPhuKienFeature" src="images/phu-kien-noel.jpg?v=20261216" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-noel" data-exts="jpg,jpeg,png,webp" data-fallback-local="noel/popup-noel" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Đại Tiệc Giáng Sinh Phụ Kiện & Giày Dép Havana" onerror="handleHeroFeatureError(this)" />
             </div>
           </div>
         </div>
@@ -6516,12 +6594,8 @@
         _noelPopupImgIdx = 0;
         imgEl.src = withNoelCacheBust(candidates[0]);
       }
-      const seenKey = cfg.id || '1';
-      let alreadySeen = false;
-      try { alreadySeen = sessionStorage.getItem('havana_noel_popup_seen') === seenKey; } catch (e) {}
-      if (!alreadySeen) {
-        setTimeout(openNoelPopup, 400);
-      }
+      // Luôn bung popup ngay lập tức khi khách bấm vào link trang web
+      openNoelPopup();
     }
 
     (function initApp() {
