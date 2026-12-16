@@ -594,24 +594,57 @@
       text-overflow: ellipsis;
     }
 
-    /* Sticker Style (Slide 2) */
+    /* Unified Single-Card Editorial Layout (Slide 2 — Áo Kiểu, đồng bộ bố cục Slide 3) */
+    .hero-slide.s2 {
+      background: var(--cream);
+    }
     @media (min-width: 768px) {
-      .hero-slide.s2 { align-items: stretch; }
       .hero-slide.s2 .hero-grid {
-        grid-template-columns: 0.98fr 1.02fr;
-        padding: 0;
-        align-items: stretch;
-        min-height: 360px;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        padding: 18px 0 36px;
+        align-items: center;
       }
-      .hero-slide.s2 .hero-grid > div:first-child {
+      .hero-slide.s2 .hero-desc {
+        max-width: 400px;
+      }
+      .hero-slide.s2 .hero-visual-single {
+        width: 100%;
         display: flex;
-        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        padding: 26px 0 40px;
+      }
+      .hero-slide.s2 .hero-single-card.s2-card {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--r-md);
+        overflow: hidden;
+        background: #D2ECE9;
+        border: 1px solid rgba(59, 142, 141, 0.16);
+        box-shadow: 0 12px 28px rgba(22, 34, 34, 0.1);
+        cursor: pointer;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-slide.s2 .hero-single-card.s2-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hero-slide.s2 .hero-single-card.s2-card:hover img {
+        transform: scale(1.03);
       }
     }
     @media (min-width: 1100px) {
-      .hero-slide.s2 .hero-grid { min-height: 400px; }
+      .hero-slide.s2 .hero-single-card.s2-card {
+        max-width: 480px;
+      }
     }
     .hero-visual-strip.style-sticker {
       gap: 6px;
@@ -2802,7 +2835,16 @@
       .hero-visual-strip.style-polaroid .hero-card::before { width: 46px; height: 15px; top: -8px; }
       .hero-visual-strip.style-polaroid .hero-card-label { font-size: var(--text-2xs); bottom: 6px; }
 
-      .hero-slide.s2 .hero-grid { padding: 16px 0 0; }
+      .hero-slide.s2 .hero-single-card.s2-card {
+        border-radius: var(--r-md);
+        background: #D2ECE9;
+        border: 1px solid rgba(59, 142, 141, 0.16);
+        box-shadow: 0 10px 24px rgba(22, 34, 34, 0.1);
+      }
+      .hero-slide.s2 .hero-single-card.s2-card img {
+        object-fit: cover;
+        mix-blend-mode: normal;
+      }
       .hero-visual-strip.style-sticker { gap: 6px; padding: 0 2px; max-width: 100%; }
       .hero-visual-strip.style-sticker .hero-card { height: 245px; }
       .hero-visual-strip.style-sticker .hero-card img { transform: scale(1.16); }
@@ -3798,6 +3840,10 @@
       }
       handleHeroCardError(imgEl);
     }
+    function handleHeroAoKieuError(imgEl) {
+      if (tryNextImageExt(imgEl)) return;
+      handleHeroCardError(imgEl);
+    }
   </script>
 </head>
 <body data-ui-style="mint-liquid">
@@ -3907,8 +3953,6 @@
       </div>
 
       <div class="hero-slide s2" data-slide-niche="ao">
-        <img class="hero-bg-blur" src="images/ao-kieu-banner.jpg" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-banner" data-fallback-bg="images/banner-1" alt="" aria-hidden="true" onerror="handleHeroBgError(this)" />
-        <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
             <span class="hero-eyebrow">ÁO KIỂU & MẶC HẰNG NGÀY</span>
@@ -3918,14 +3962,9 @@
               <button class="btn-editorial" onclick="jumpToNicheSub('ao', 'ao-kieu')">Xem Áo Kiểu Ngay</button>
             </div>
           </div>
-          <div class="hero-visual-strip style-sticker">
-            <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-kieu')">
-              <img id="heroCardAoKieu1" src="images/ao-kieu-1.png" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-1" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="0" data-fallback="https://placehold.co/800x840/FAF5E8/162222?text=AO+KIEU+NU+TINH" alt="Áo Kiểu Nữ Tính Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Áo Kiểu Nữ Tính <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-            </div>
-            <div class="hero-card" onclick="jumpToNicheSub('ao', 'ao-thun')">
-              <img id="heroCardAoKieu2" src="images/ao-kieu-2.png" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-2" data-exts="png,webp,jpg,jpeg" data-fallback-niche="ao" data-fallback-idx="1" data-fallback="https://placehold.co/800x840/FDF2F4/162222?text=AO+THUN+%26+LEN" alt="Áo Thun & Len Havana" onerror="handleHeroCardError(this)" />
-              <span class="hero-card-label">Áo Thun & Len <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          <div class="hero-visual-single">
+            <div class="hero-single-card s2-card" onclick="jumpToNicheSub('ao', 'ao-kieu')" role="button" tabindex="0" aria-label="Xem Áo Kiểu Havana">
+              <img id="heroCardAoKieuFeature" src="images/ao-kieu-banner.jpg?v=20261216" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="ao" data-fallback-sub="ao-kieu" data-fallback-idx="0" alt="Bộ Sưu Tập Áo Kiểu Havana" onerror="handleHeroAoKieuError(this)" />
             </div>
           </div>
         </div>
