@@ -2998,6 +2998,102 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .cart-noel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #FDF1F2;
+      border: 1px solid rgba(158, 27, 36, 0.28);
+      color: #9E1B24;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .cart-noel-tag.soft {
+      background: #ECF7F7;
+      border-color: rgba(27, 67, 50, 0.22);
+      color: #1B4332;
+      font-weight: 700;
+    }
+    .cart-item-price-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .cart-item-price-promo {
+      font-weight: 800;
+      font-size: 14px;
+      color: #9E1B24;
+    }
+    .cart-item-price-old {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+    .cart-vw-accordion {
+      background: var(--surface);
+      border: 1px solid var(--line-warm);
+      border-radius: var(--r-sm);
+      margin: 10px 0 12px;
+      overflow: hidden;
+    }
+    .cart-vw-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+    }
+    .cart-vw-summary::-webkit-details-marker { display: none; }
+    .cart-vw-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .cart-vw-summary-ico {
+      color: #E11D48;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cart-vw-summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cart-vw-active-pill {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid var(--mint);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .cart-vw-chev {
+      display: inline-flex;
+      transition: transform 0.2s ease;
+    }
+    .cart-vw-accordion[open] .cart-vw-chev {
+      transform: rotate(180deg);
+    }
+    .cart-vw-body {
+      padding: 2px 10px 10px;
+      border-top: 1px dashed var(--line-warm);
+      background: var(--cream);
+    }
   </style>
 
   <script>
@@ -5261,7 +5357,7 @@
       const t = computeCartTotals();
       const remain = Math.max(0, t.threshold - t.fullPriceAfterDiscount);
       const shipHtml = t.hasNoelPromo
-        ? `${UI_ICONS.truck}<span>Đơn Đại Tiệc Giáng Sinh (${t.noelDiscountPct === 100 ? 'Tặng 1 đôi giày 0đ' : 'Giảm ' + t.noelDiscountPct + '% giày'}) • Phí vận chuyển 16.000đ</span>`
+        ? `${UI_ICONS.truck}<span>Phí vận chuyển ưu đãi CTKM: 16.000đ</span>`
         : t.hasAppliedVoucher
         ? `${UI_ICONS.truck}<span>Đơn áp dụng mã ${t.code} không áp dụng Freeship • Phí vận chuyển 16.000đ</span>`
         : (remain === 0
@@ -5271,6 +5367,36 @@
                 : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`));
 
       const vMsgClass = (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') ? 'ok' : 'err';
+      const voucherSectionHtml = t.noelActive
+        ? `
+          <details class="cart-vw-accordion" ${t.hasAppliedVoucher ? 'open' : ''}>
+            <summary class="cart-vw-summary">
+              <span class="cart-vw-summary-left">
+                <span class="cart-vw-summary-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                </span>
+                <span>Ví voucher Havana</span>
+              </span>
+              <span class="cart-vw-summary-right">
+                ${t.hasAppliedVoucher ? `<span class="cart-vw-active-pill num">Đang áp ${t.code}</span>` : ''}
+                <span class="cart-vw-chev">${UI_ICONS.chevDown}</span>
+              </span>
+            </summary>
+            <div class="cart-vw-body">
+              <div class="cart-vw-rule" style="margin:6px 0 8px;">Chỉ áp dụng 1 CTKM/đơn (dùng voucher sẽ thay ưu đãi Giáng Sinh)</div>
+              ${renderGroupedVoucherCards('cart')}
+              ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}" style="margin:2px 0 2px;">${t.voucherMsg}</div>` : ''}
+            </div>
+          </details>
+        `
+        : `
+          <div class="cart-vw-head">
+            <span class="cart-vw-title">Ví voucher Havana</span>
+            <span class="cart-vw-rule">Chỉ áp dụng 1 CTKM/đơn</span>
+          </div>
+          ${renderGroupedVoucherCards('cart')}
+          ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}" style="margin:-6px 0 10px;">${t.voucherMsg}</div>` : ''}
+        `;
 
       document.getElementById('cartContent').innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px;">
@@ -5282,16 +5408,38 @@
           ${cart.map((item, idx) => {
             const isSale = isCartItemOnSale(item);
             const isAcc = isCartItemAccessory(item);
-            const exclTag = isSale
-              ? '<span class="cart-excl-tag">Hàng Sale • Không áp voucher</span>'
-              : (isAcc ? '<span class="cart-excl-tag">Phụ kiện • Không áp voucher</span>' : '');
+            const isShoe = t.noelActive && isCartItemShoe(item);
+            const isNoelTarget = Boolean(t.hasNoelPromo && t.noelShoeTarget && t.noelShoeTarget.key === item.key);
+            const lineTotal = item.price * item.qty;
+
+            let priceHtml = `<div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(lineTotal)}</div>`;
+            let badgeHtml = '';
+
+            if (isNoelTarget) {
+              const afterNoel = Math.max(0, lineTotal - t.noelDiscountAmount);
+              priceHtml = `
+                <div class="cart-item-price-row num">
+                  <span class="cart-item-price-promo">${afterNoel === 0 ? '0đ' : formatVND(afterNoel)}</span>
+                  <span class="cart-item-price-old">${formatVND(lineTotal)}</span>
+                </div>`;
+              badgeHtml = `<span class="cart-noel-tag">🎁 ${t.noelDiscountPct === 100 ? 'Tặng 0đ (Noel)' : 'Đang giảm ' + t.noelDiscountPct + '% (Noel)'}</span>`;
+            } else if (isShoe && !t.hasAppliedVoucher) {
+              badgeHtml = t.noelClothesQty === 0
+                ? '<span class="cart-noel-tag soft">🎄 Mua thêm quần áo để giảm 30% – 0đ</span>'
+                : '';
+            } else {
+              badgeHtml = isSale
+                ? '<span class="cart-excl-tag">Hàng Sale • Không áp voucher</span>'
+                : (isAcc ? '<span class="cart-excl-tag">Phụ kiện • Không áp voucher</span>' : '');
+            }
+
             return `
             <div class="cart-item">
               <div style="min-width:0;flex:1;">
                 <div style="font-weight:700;font-size:13px;">${item.code} • ${item.name}</div>
                 <div style="font-size:12px;color:var(--muted);">${item.color} / Size ${item.size}</div>
-                <div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(item.price * item.qty)}</div>
-                ${exclTag}
+                ${priceHtml}
+                ${badgeHtml}
               </div>
               <div class="qty-ctrl">
                 <button type="button" onclick="changeCartQty(${idx}, -1)" aria-label="Giảm">${UI_ICONS.minus}</button>
@@ -5304,12 +5452,7 @@
         </div>
 
         ${t.noelActive ? renderCartNoelBox(t) : ''}
-        <div class="cart-vw-head">
-          <span class="cart-vw-title">Ví Voucher của bạn</span>
-          <span class="cart-vw-rule">Chỉ áp dụng 1 CTKM/đơn</span>
-        </div>
-        ${renderGroupedVoucherCards('cart')}
-        ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}" style="margin:-6px 0 10px;">${t.voucherMsg}</div>` : ''}
+        ${voucherSectionHtml}
 
         <div class="cart-summary-rows num">
           <div class="cart-summary-line">
