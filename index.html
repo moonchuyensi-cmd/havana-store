@@ -3771,13 +3771,14 @@
 
   <script>
     const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+    const HERO_IMG_VER = '202612165';
     function tryNextImageExt(imgEl) {
       const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
       const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
       if (nextIdx < exts.length) {
         imgEl.dataset.extIdx = String(nextIdx);
-        const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').replace(/\.[^.]+$/, '');
-        imgEl.src = `${base}.${exts[nextIdx]}`;
+        const base = imgEl.dataset.base || (imgEl.getAttribute('src') || '').split('?')[0].replace(/\.[^.]+$/, '');
+        imgEl.src = `${base}.${exts[nextIdx]}?v=${HERO_IMG_VER}`;
         return true;
       }
       return false;
@@ -3964,7 +3965,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card s2-card" onclick="jumpToNicheSub('ao', 'ao-kieu')" role="button" tabindex="0" aria-label="Xem Áo Kiểu Havana">
-              <img id="heroCardAoKieuFeature" src="images/ao-kieu-banner.jpg?v=20261216" loading="lazy" decoding="async" fetchpriority="low" data-base="images/ao-kieu-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="ao" data-fallback-sub="ao-kieu" data-fallback-idx="0" alt="Bộ Sưu Tập Áo Kiểu Havana" onerror="handleHeroAoKieuError(this)" />
+              <img id="heroCardAoKieuFeature" src="images/ao-kieu-banner.jpeg?v=202612165" decoding="async" data-base="images/ao-kieu-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="ao" data-fallback-sub="ao-kieu" data-fallback-idx="0" alt="Bộ Sưu Tập Áo Kiểu Havana" onerror="handleHeroAoKieuError(this)" />
             </div>
           </div>
         </div>
@@ -3982,7 +3983,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card" onclick="jumpToNiche('phu-kien')" role="button" tabindex="0" aria-label="Khám Phá Phụ Kiện Havana">
-              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpg?v=202612164" loading="lazy" decoding="async" fetchpriority="low" data-base="images/phu-kien-banner" data-exts="jpg,jpeg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
+              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpeg?v=202612165" decoding="async" data-base="images/phu-kien-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
             </div>
           </div>
         </div>
