@@ -2695,12 +2695,12 @@
       .mcat-trigger.open .mcat-chevron { transform: rotate(180deg); }
       .mcat-sort {
         height: 34px;
-        padding: 0 6px;
+        padding: 0 8px;
         border-radius: var(--r-pill);
-        font-size: 16px; /* Prevents iOS auto-zoom */
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 700;
         color: var(--ink-soft);
-        background: rgba(255, 255, 255, 0.9);
+        background: var(--surface);
         max-width: 96px;
         flex-shrink: 0;
       }
@@ -3210,6 +3210,193 @@
       border-top: 1px dashed var(--line-warm);
       background: var(--cream);
     }
+
+    /* =========================================================================
+       9. VISUAL POLISH v4 — Harmonized Typography Scale & Clean Mobile Layout
+       ========================================================================= */
+    /* Hide scrolling marquee when Noel promo strip is active to avoid double-banner clutter */
+    body.noel-active .marquee-bar { display: none; }
+
+    .noel-txt-mobile { display: none; }
+    .noel-txt-desktop { display: inline; }
+
+    /* Single-row balanced sticky footer in Detail Modal */
+    .dm-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dm-sticky-footer .dm-btn-fav {
+      width: auto;
+      min-width: 46px;
+      height: 44px;
+      padding: 0 14px;
+      margin-top: 0;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .dm-sticky-footer .dm-btn-add {
+      flex: 1;
+      height: 44px;
+      padding: 0 16px;
+      margin-top: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Harmonized typography & clean density on Mobile (<= 767px) */
+    @media (max-width: 767px) {
+      .noel-txt-desktop { display: none; }
+      .noel-txt-mobile { display: inline; }
+      .noel-promo-strip { padding: 6px 0; }
+      .noel-strip-inner {
+        flex-wrap: nowrap;
+        gap: 6px;
+        font-size: 11.5px;
+      }
+      .noel-strip-txt {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .noel-strip-btns { gap: 5px; flex-shrink: 0; }
+      .noel-strip-btn {
+        padding: 4px 9px;
+        font-size: 10.5px;
+      }
+
+      /* Cleaner Hero on mobile: less text clutter, focus on visuals */
+      .hero-eyebrow,
+      .hero-desc { display: none; }
+      .hero-grid {
+        padding: 12px 0 26px;
+        gap: 10px;
+      }
+      .hero-title {
+        font-size: 18px;
+        margin: 0 0 8px;
+        letter-spacing: -0.015em;
+      }
+      .hero-cta-row { gap: 6px; }
+      .btn-editorial {
+        padding: 7px 13px;
+        font-size: 11px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+      }
+      .hero-visual-strip.style-polaroid {
+        padding: 8px 4px 6px;
+        gap: 10px;
+      }
+      .hero-visual-strip.style-polaroid .hero-card-label {
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      /* Uniform Trust Bar icons & single-line labels */
+      .trust-bar { padding: 8px 0 6px; }
+      .trust-grid { gap: 4px; }
+      .trust-item.voucher-highlight .trust-ico {
+        background: var(--mint-soft);
+        color: var(--mint-dark);
+        border: 1.5px solid var(--mint-deep);
+        box-shadow: none;
+      }
+      .trust-title {
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.25;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Mobile filter bar uniform font sizing */
+      .mobile-search-input::placeholder { font-size: 12px; }
+      .mcat-trigger { font-size: 12px; }
+
+      /* Product cards balanced typography */
+      .p-name {
+        font-size: 12.5px;
+        line-height: 1.35;
+        min-height: 34px;
+      }
+      .p-price { font-size: 13.5px; }
+      .p-compare { font-size: 11px; }
+      .p-meta-sub { font-size: 10.5px; }
+
+      /* Detail modal: compact header, cleaner photo, balanced text scale */
+      .dm-left {
+        padding: 12px 14px 10px;
+        gap: 8px;
+      }
+      .dm-left-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding-right: 38px;
+      }
+      .dm-eyebrow { display: none; }
+      .dm-cat-name {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .dm-sku-sub { font-size: 12px; }
+      .dm-mobile-close {
+        top: 10px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+      }
+      .dm-media-box,
+      .dm-media-box img,
+      .dm-media-box video {
+        max-height: 44dvh;
+      }
+      .dm-zoom-label { display: none; }
+      .dm-zoom-hint {
+        padding: 6px;
+        border-radius: 50%;
+      }
+      .dm-swatches-col { margin-top: 2px; gap: 8px; }
+      .dm-swatch-btn { width: 22px; height: 22px; }
+
+      .dm-right {
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+      .dm-title {
+        font-size: 17px;
+        line-height: 1.35;
+        margin: 4px 0 6px;
+      }
+      .dm-price { font-size: 18px; }
+      .dm-compare { font-size: 12.5px; }
+      .dm-callout {
+        padding: 8px 10px;
+        font-size: 11.5px;
+        margin-bottom: 12px;
+      }
+      .dm-variant-pill {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+      .dm-sticky-footer {
+        padding: 8px 0 calc(4px + env(safe-area-inset-bottom, 0px));
+      }
+      .dm-sticky-footer .dm-btn-fav {
+        width: 44px;
+        padding: 0;
+      }
+      .dm-fav-txt { display: none; }
+    }
   </style>
 
   <script>
@@ -3322,11 +3509,12 @@
   <div class="noel-promo-strip" id="noelPromoStrip">
     <div class="container noel-strip-inner">
       <div class="noel-strip-txt">
-        <span>🎄 <strong>ĐẠI TIỆC GIÁNG SINH (<span id="noelDateLabel">17.12 – 20.12</span>):</strong> Mua 3 quần áo <strong>TẶNG 1 ĐÔI GIÀY 0Đ</strong> • Mua 2 giảm 60% • Mua 1 giảm 30%</span>
+        <span class="noel-txt-desktop">🎄 <strong>ĐẠI TIỆC GIÁNG SINH (<span id="noelDateLabel">17.12 – 20.12</span>):</strong> Mua 3 quần áo <strong>TẶNG 1 ĐÔI GIÀY 0Đ</strong> • Mua 2 giảm 60% • Mua 1 giảm 30%</span>
+        <span class="noel-txt-mobile">🎄 <strong>Noel <span id="noelDateLabelMob">17.12–20.12</span>:</strong> Mua 3 tặng giày <strong>0đ</strong></span>
       </div>
       <div class="noel-strip-btns">
-        <button type="button" class="noel-strip-btn" onclick="openNoelPopup()">Xem bảng ưu đãi</button>
-        <button type="button" class="noel-strip-btn cta" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">Chọn Giày Dép →</button>
+        <button type="button" class="noel-strip-btn" onclick="openNoelPopup()"><span class="noel-txt-desktop">Xem bảng ưu đãi</span><span class="noel-txt-mobile">Ưu đãi</span></button>
+        <button type="button" class="noel-strip-btn cta" onclick="jumpToNicheSub('phu-kien', 'giay-dep')"><span class="noel-txt-desktop">Chọn Giày Dép →</span><span class="noel-txt-mobile">Giày →</span></button>
       </div>
     </div>
   </div>
@@ -3433,7 +3621,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Ví Voucher</span></div>
+            <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Voucher</span></div>
             <div class="trust-sub" id="vwTrustSub">2 gói ưu đãi sẵn dùng</div>
           </div>
         </div>
@@ -3442,7 +3630,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Đổi size trong 7 ngày</span><span class="trust-title-short">Đổi size 7 ngày</span></div>
+            <div class="trust-title"><span class="trust-title-full">Đổi size trong 7 ngày</span><span class="trust-title-short">Đổi 7 ngày</span></div>
             <div class="trust-sub">Xem chính sách đổi trả</div>
           </div>
         </div>
@@ -3451,7 +3639,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Freeship đơn từ 299K</span><span class="trust-title-short">Freeship 299K</span></div>
+            <div class="trust-title"><span class="trust-title-full">Freeship đơn từ 299K</span><span class="trust-title-short">Freeship</span></div>
             <div class="trust-sub">Kiểm hàng trước khi nhận</div>
           </div>
         </div>
@@ -3460,7 +3648,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Hướng dẫn chọn Size</span><span class="trust-title-short">Bảng Size</span></div>
+            <div class="trust-title"><span class="trust-title-full">Hướng dẫn chọn Size</span><span class="trust-title-short">Bảng size</span></div>
             <div class="trust-sub">Áo dài, Quần áo & Giày</div>
           </div>
         </div>
@@ -3469,7 +3657,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           </span>
           <div class="trust-txt">
-            <div class="trust-title"><span class="trust-title-full">Hệ thống Havana Đà Nẵng</span><span class="trust-title-short">Cửa hàng ĐN</span></div>
+            <div class="trust-title"><span class="trust-title-full">Hệ thống Havana Đà Nẵng</span><span class="trust-title-short">Cửa hàng</span></div>
             <div class="trust-sub">Xem địa chỉ & giờ mở cửa</div>
           </div>
         </div>
@@ -5309,7 +5497,7 @@
           <div class="dm-media-wrap">
             <div class="dm-media-box" id="detailCarouselBox">
               ${mediaHtml}
-              <span class="dm-zoom-hint">${UI_ICONS.zoom}<span>Chạm ảnh để phóng to</span></span>
+              <span class="dm-zoom-hint" aria-label="Chạm ảnh để phóng to">${UI_ICONS.zoom}<span class="dm-zoom-label">Phóng to</span></span>
               ${slides.length > 1 ? `
                 <button type="button" class="carousel-nav carousel-prev" onclick="stepSlide(-1)" aria-label="Ảnh trước">${UI_ICONS.chevLeft}</button>
                 <button type="button" class="carousel-nav carousel-next" onclick="stepSlide(1)" aria-label="Ảnh tiếp">${UI_ICONS.chevRight}</button>
@@ -5397,14 +5585,16 @@
           ` : ''}
 
           <div class="dm-sticky-footer">
-            <button type="button" class="dm-btn-add num" onclick="addToCart()">
-              ${UI_ICONS.bag}
-              <span>Thêm vào giỏ (${selectedColor} - ${selectedSize}) • ${formatVND(p.price * detailQty)}</span>
-            </button>
-            <button type="button" class="dm-btn-fav ${isFav ? 'saved' : ''}" onclick="toggleFavorite('${p.code}')">
-              ${isFav ? UI_ICONS.heartFill : UI_ICONS.heart}
-              <span>${isFav ? 'Đã Lưu Yêu Thích' : 'Lưu Yêu Thích'}</span>
-            </button>
+            <div class="dm-footer-row">
+              <button type="button" class="dm-btn-fav ${isFav ? 'saved' : ''}" onclick="toggleFavorite('${p.code}')" aria-label="${isFav ? 'Bỏ lưu yêu thích' : 'Lưu yêu thích'}" title="${isFav ? 'Đã lưu yêu thích' : 'Lưu yêu thích'}">
+                ${isFav ? UI_ICONS.heartFill : UI_ICONS.heart}
+                <span class="dm-fav-txt">${isFav ? 'Đã lưu' : 'Lưu'}</span>
+              </button>
+              <button type="button" class="dm-btn-add num" onclick="addToCart()">
+                ${UI_ICONS.bag}
+                <span>Thêm vào giỏ • ${formatVND(p.price * detailQty)}</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -6081,7 +6271,9 @@
       document.body.classList.add('noel-active');
       const cfg = window.HAVANA_NOEL_CAMPAIGN;
       const dl = document.getElementById('noelDateLabel');
+      const dlm = document.getElementById('noelDateLabelMob');
       if (dl && cfg.dateRange) dl.textContent = cfg.dateRange;
+      if (dlm && cfg.dateRange) dlm.textContent = cfg.dateRange.replace(/\s+/g, '');
       const imgEl = document.getElementById('noelPopupImg');
       if (imgEl && Array.isArray(cfg.popupImages) && cfg.popupImages[0]) {
         _noelPopupImgIdx = 0;
