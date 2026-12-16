@@ -5688,27 +5688,6 @@
       if (needsRender) applyCatalogToUI();
     }
 
-    (function initApp() {
-      const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
-      if (isAdmin) document.body.classList.add('is-admin');
-      document.addEventListener('click', (e) => {
-        const anchor = document.getElementById('catalogAnchor');
-        const dd = document.getElementById('mobileCatDropdown');
-        if (dd && dd.classList.contains('open') && anchor && !anchor.contains(e.target)) closeMobileCatDropdown();
-      });
-      const syncHeaderHeight = () => {
-        const hdr = document.querySelector('.site-header');
-        if (hdr) document.documentElement.style.setProperty('--header-h', `${hdr.offsetHeight}px`);
-      };
-      syncHeaderHeight();
-      window.addEventListener('resize', syncHeaderHeight, { passive: true });
-      initHavanaTracking();
-      initNoelCampaign();
-      updateFavUI();
-      initHeroSlider();
-      reloadCatalog();
-    })();
-
     /* =========================================================================
        NOEL CAMPAIGN CONTROLLER (Đọc cấu hình từ noel/campaign.js)
        ========================================================================= */
@@ -5819,6 +5798,28 @@
         setTimeout(openNoelPopup, 400);
       }
     }
+
+    (function initApp() {
+      const isAdmin = location.protocol === 'file:' || new URLSearchParams(location.search).get('admin') === '1';
+      if (isAdmin) document.body.classList.add('is-admin');
+      document.addEventListener('click', (e) => {
+        const anchor = document.getElementById('catalogAnchor');
+        const dd = document.getElementById('mobileCatDropdown');
+        if (dd && dd.classList.contains('open') && anchor && !anchor.contains(e.target)) closeMobileCatDropdown();
+      });
+      const syncHeaderHeight = () => {
+        const hdr = document.querySelector('.site-header');
+        if (hdr) document.documentElement.style.setProperty('--header-h', `${hdr.offsetHeight}px`);
+      };
+      syncHeaderHeight();
+      window.addEventListener('resize', syncHeaderHeight, { passive: true });
+      initHavanaTracking();
+      initNoelCampaign();
+      updateFavUI();
+      initHeroSlider();
+      reloadCatalog();
+    })();
+
   </script>
 </body>
 </html>
