@@ -2917,13 +2917,15 @@
       justify-content: center;
     }
     .noel-popup-media {
+      position: relative;
       width: 100%;
       max-height: 74dvh;
-      background: #F4EFE4;
+      background: #ECF7F7;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      isolation: isolate;
     }
     .noel-popup-media img {
       width: 100%;
@@ -2931,6 +2933,116 @@
       max-height: 74dvh;
       object-fit: contain;
       display: block;
+    }
+    /* GPU-accelerated Snow & Twinkling Sparkles (only runs while popup is open) */
+    .noel-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+      contain: layout style paint;
+    }
+    .noel-flake {
+      position: absolute;
+      top: -12px;
+      left: var(--x, 50%);
+      width: var(--sz, 5px);
+      height: var(--sz, 5px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, rgba(255, 255, 255, 0.88) 55%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: noelSnowFall var(--dur, 7s) linear var(--del, 0s) infinite;
+      animation-play-state: paused;
+    }
+    .noel-popup-backdrop.open .noel-flake {
+      animation-play-state: running;
+    }
+    @keyframes noelSnowFall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -8px, 0) scale(0.85);
+      }
+      12% {
+        opacity: var(--op, 0.85);
+      }
+      50% {
+        transform: translate3d(var(--sway, 14px), 240px, 0) scale(1);
+      }
+      88% {
+        opacity: var(--op, 0.85);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(var(--sway, 14px) * -0.6), 540px, 0) scale(0.75);
+      }
+    }
+    .noel-sparkle {
+      position: absolute;
+      left: var(--x, 50%);
+      top: var(--y, 20%);
+      width: var(--sz, 14px);
+      height: var(--sz, 14px);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: noelTwinkle var(--dur, 2.8s) ease-in-out var(--del, 0s) infinite;
+      animation-play-state: paused;
+    }
+    .noel-sparkle::before,
+    .noel-sparkle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      background: radial-gradient(circle, #FFFFFF 0%, #FFF6D1 48%, rgba(255, 246, 209, 0) 75%);
+      border-radius: 999px;
+    }
+    .noel-sparkle::before {
+      width: 100%;
+      height: 22%;
+    }
+    .noel-sparkle::after {
+      width: 22%;
+      height: 100%;
+    }
+    .noel-popup-backdrop.open .noel-sparkle {
+      animation-play-state: running;
+    }
+    @keyframes noelTwinkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.35) rotate(0deg);
+      }
+      45%, 55% {
+        opacity: 0.95;
+        transform: scale(1.1) rotate(45deg);
+      }
+    }
+    .noel-shimmer-sweep {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.24) 50%, transparent 64%);
+      transform: translate3d(-120%, 0, 0);
+      will-change: transform;
+      animation: noelShimmerSweep 5.6s ease-in-out 0.8s infinite;
+      animation-play-state: paused;
+    }
+    .noel-popup-backdrop.open .noel-shimmer-sweep {
+      animation-play-state: running;
+    }
+    @keyframes noelShimmerSweep {
+      0%, 58% { transform: translate3d(-120%, 0, 0); }
+      100% { transform: translate3d(130%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .noel-flake, .noel-sparkle, .noel-shimmer-sweep {
+        animation: none !important;
+        display: none !important;
+      }
     }
     .noel-popup-actions {
       padding: 11px 14px;
@@ -2946,15 +3058,19 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .noel-popup-actions button:active {
+      transform: scale(0.97);
     }
     .noel-btn-main {
       border: 0;
-      background: #1B4332;
+      background: #3B8E8D;
       color: #FFFFFF;
     }
     .noel-btn-shoe {
       border: 0;
-      background: #9E1B24;
+      background: #B8293D;
       color: #FFFFFF;
     }
     .cart-noel-box {
@@ -3555,6 +3671,8 @@
       <button type="button" class="noel-popup-close" onclick="closeNoelPopup()" aria-label="Đóng">×</button>
       <div class="noel-popup-media" id="noelPopupMedia">
         <img id="noelPopupImg" src="noel/popup-noel.jpeg" alt="Đại Tiệc Giáng Sinh Havana 17.12 - 20.12" onerror="handleNoelPopupImgErr(this)" />
+        <div class="noel-shimmer-sweep" aria-hidden="true"></div>
+        <div class="noel-fx-layer" id="noelPopupFx" aria-hidden="true"></div>
       </div>
       <div class="noel-popup-actions">
         <button type="button" class="noel-btn-main" onclick="closeNoelPopup(); scrollToCatalog();">Chọn Quần Áo</button>
@@ -5907,9 +6025,44 @@
         `;
       }
     }
+    let _noelFxBuilt = false;
+    function ensureNoelPopupFx() {
+      if (_noelFxBuilt) return;
+      const fx = document.getElementById('noelPopupFx');
+      if (!fx) return;
+      _noelFxBuilt = true;
+      const flakes = [
+        [6, 5, 6.8, -1.2, 12, 0.85], [14, 3.5, 8.2, -4.5, -10, 0.7], [22, 6, 7.4, -2.8, 16, 0.9],
+        [31, 4, 9.1, -6.1, -14, 0.65], [39, 5.5, 6.5, -0.5, 11, 0.85], [48, 3.5, 8.6, -3.4, -9, 0.75],
+        [56, 6.5, 7.2, -5.0, 15, 0.9], [64, 4, 9.4, -1.9, -12, 0.7], [72, 5, 6.9, -4.1, 13, 0.85],
+        [80, 4.5, 8.0, -2.2, -15, 0.75], [88, 6, 7.6, -6.4, 10, 0.88], [94, 3.5, 8.8, -0.9, -11, 0.68],
+        [18, 4.5, 10.2, -7.2, 14, 0.62], [44, 5, 9.8, -5.8, -13, 0.68], [69, 3.5, 10.5, -3.1, 12, 0.65],
+        [85, 5, 9.2, -8.0, -10, 0.72]
+      ];
+      const sparkles = [
+        [16, 12, 15, 2.6, 0.2], [84, 15, 16, 3.1, 1.1], [28, 34, 12, 2.4, 1.7],
+        [78, 42, 14, 2.9, 0.6], [14, 62, 13, 3.2, 2.1], [87, 68, 15, 2.5, 1.3],
+        [50, 22, 13, 2.8, 0.9]
+      ];
+      const frag = document.createDocumentFragment();
+      flakes.forEach(([x, sz, dur, del, sway, op]) => {
+        const s = document.createElement('span');
+        s.className = 'noel-flake';
+        s.style.cssText = `--x:${x}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--sway:${sway}px;--op:${op}`;
+        frag.appendChild(s);
+      });
+      sparkles.forEach(([x, y, sz, dur, del]) => {
+        const sp = document.createElement('span');
+        sp.className = 'noel-sparkle';
+        sp.style.cssText = `--x:${x}%;--y:${y}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s`;
+        frag.appendChild(sp);
+      });
+      fx.appendChild(frag);
+    }
     function openNoelPopup() {
       const bd = document.getElementById('noelPopupBackdrop');
       if (!bd) return;
+      ensureNoelPopupFx();
       bd.classList.add('open');
       document.body.classList.add('modal-open');
     }
