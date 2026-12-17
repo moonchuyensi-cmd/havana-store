@@ -3846,7 +3846,20 @@
 
   <script>
     const HERO_EXTS = ['jpg', 'jpeg', 'png', 'webp'];
-    const HERO_IMG_VER = '202612167';
+    const HERO_IMG_VER = '202612171';
+    const HERO_GH_FALLBACKS = [
+      'https://raw.githubusercontent.com/moonchuyensi-cmd/havana-store/main/',
+      'https://cdn.jsdelivr.net/gh/moonchuyensi-cmd/havana-store@main/'
+    ];
+    function tryHeroGitHubFallback(imgEl) {
+      const ghIdx = Number(imgEl.dataset.ghIdx || 0);
+      const base = imgEl.dataset.base || '';
+      const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : ['jpeg', 'jpg', 'png', 'webp'];
+      if (!base || ghIdx >= HERO_GH_FALLBACKS.length) return false;
+      imgEl.dataset.ghIdx = String(ghIdx + 1);
+      imgEl.src = `${HERO_GH_FALLBACKS[ghIdx]}${base}.${exts[0]}?v=${HERO_IMG_VER}`;
+      return true;
+    }
     function tryNextImageExt(imgEl) {
       const exts = imgEl.dataset.exts ? imgEl.dataset.exts.split(',') : HERO_EXTS;
       const nextIdx = Number(imgEl.dataset.extIdx || 0) + 1;
@@ -3918,11 +3931,15 @@
     }
     function handleHeroAoKieuError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
-      handleHeroCardError(imgEl);
+      if (tryHeroGitHubFallback(imgEl)) return;
+      imgEl.onerror = null;
+      imgEl.src = HERO_SVG_FALLBACK;
     }
     function handleHeroNoelError(imgEl) {
       if (tryNextImageExt(imgEl)) return;
-      handleHeroCardError(imgEl);
+      if (tryHeroGitHubFallback(imgEl)) return;
+      imgEl.onerror = null;
+      imgEl.src = HERO_SVG_FALLBACK;
     }
   </script>
 </head>
@@ -4019,7 +4036,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card s0-card" onclick="openNoelPopup()" role="button" tabindex="0" aria-label="Đại Tiệc Giáng Sinh Mua Quần Áo Tặng Giày Dép 0đ">
-              <img id="heroCardNoelFeature" src="images/noel-banner.jpeg?v=202612167" decoding="async" fetchpriority="high" data-base="images/noel-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Đại Tiệc Giáng Sinh Havana Mua Quần Áo Tặng Giày Dép 0đ" onerror="handleHeroNoelError(this)" />
+              <img id="heroCardNoelFeature" src="images/noel-banner.jpeg?v=202612171" decoding="async" fetchpriority="high" data-base="images/noel-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Đại Tiệc Giáng Sinh Havana Mua Quần Áo Tặng Giày Dép 0đ" onerror="handleHeroNoelError(this)" />
             </div>
           </div>
         </div>
@@ -4063,7 +4080,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card s2-card" onclick="jumpToNicheSub('ao', 'ao-kieu')" role="button" tabindex="0" aria-label="Xem Áo Kiểu Havana">
-              <img id="heroCardAoKieuFeature" src="images/ao-kieu-banner.jpeg?v=202612165" decoding="async" data-base="images/ao-kieu-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="ao" data-fallback-sub="ao-kieu" data-fallback-idx="0" alt="Bộ Sưu Tập Áo Kiểu Havana" onerror="handleHeroAoKieuError(this)" />
+              <img id="heroCardAoKieuFeature" src="images/ao-kieu-banner.jpeg?v=202612171" decoding="async" data-base="images/ao-kieu-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="ao" data-fallback-sub="ao-kieu" data-fallback-idx="0" alt="Bộ Sưu Tập Áo Kiểu Havana" onerror="handleHeroAoKieuError(this)" />
             </div>
           </div>
         </div>
@@ -4081,7 +4098,7 @@
           </div>
           <div class="hero-visual-single">
             <div class="hero-single-card" onclick="jumpToNiche('phu-kien')" role="button" tabindex="0" aria-label="Khám Phá Phụ Kiện Havana">
-              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpeg?v=202612165" decoding="async" data-base="images/phu-kien-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
+              <img id="heroCardPhuKienFeature" src="images/phu-kien-banner.jpeg?v=202612171" decoding="async" data-base="images/phu-kien-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Giỏ Phụ Kiện Túi Xách & Giày Dép Havana" onload="fitPhuKienBanner(this)" onerror="handleHeroFeatureError(this)" />
             </div>
           </div>
         </div>
