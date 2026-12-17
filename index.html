@@ -4129,7 +4129,7 @@
           </span>
           <div class="trust-txt">
             <div class="trust-title"><span class="trust-title-full">Ví Voucher</span><span class="trust-title-short">Voucher</span></div>
-            <div class="trust-sub" id="vwTrustSub">2 gói ưu đãi sẵn dùng</div>
+            <div class="trust-sub" id="vwTrustSub">Mua nhiều giảm đến 20%</div>
           </div>
         </div>
         <div class="trust-item" onclick="openInfoModal('policy')">
@@ -4569,23 +4569,12 @@
     let sizeFilter = 'all';
     let cart = JSON.parse(localStorage.getItem('havana_cart_v2') || '[]');
     let appliedVoucherCode = localStorage.getItem('havana_voucher_v1') || '';
+    if (String(appliedVoucherCode).trim().toUpperCase() === 'HAVANA10') {
+      appliedVoucherCode = '';
+      localStorage.removeItem('havana_voucher_v1');
+    }
     const SHIPPING_FEE_UNDER_299K = 16000;
     const VOUCHERS = {
-      HAVANA10: {
-        code: 'HAVANA10',
-        percent: 10,
-        minQty: 1,
-        badgeVal: '-10%',
-        badgeTag: 'WEB',
-        title: 'Giảm 10% đặt qua Website',
-        shortNote: 'Hàng nguyên giá • Không chồng CTKM',
-        desc: 'Không áp dụng cho Phụ Kiện, hàng đang giảm giá và không áp dụng chồng chương trình.',
-        terms: [
-          'Áp dụng cho sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).',
-          '<strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá.',
-          '<strong>Không áp dụng chồng chương trình</strong> với các mã voucher khác và không kèm Freeship (phí ship 16.000đ).'
-        ]
-      },
       MUA2GIAM5: {
         code: 'MUA2GIAM5',
         percent: 5,
@@ -4894,18 +4883,10 @@
       const prefix = isCart ? 'cvw' : 'vw';
       const { eligibleSubtotal, eligibleQty } = getCartEligibilityStats();
       const rawApplied = String(appliedVoucherCode || '').trim().toUpperCase();
-      const isHavanaSaved = rawApplied === 'HAVANA10';
       const isComboSaved = rawApplied === 'COMBO' || COMBO_TIERS.some(t => t.code === rawApplied);
       const activeTier = getComboTierForQty(eligibleQty);
 
-      const havanaDisabled = isCart && eligibleSubtotal <= 0;
       const comboDisabled = isCart && (eligibleSubtotal <= 0 || !activeTier);
-
-      const havanaBtn = havanaDisabled
-        ? `<button type="button" class="voucher-apply-btn disabled" onclick="rejectVoucherClick('${prefix}Card_H10', 'Không áp dụng cho hàng Sale / CTKM khác và Phụ Kiện.')">Không áp dụng</button>`
-        : (isHavanaSaved
-            ? `<button type="button" class="voucher-apply-btn saved" onclick="${isCart ? 'removeVoucherCode()' : `applyVoucherCode('HAVANA10', true)`}">${isCart ? '✓ Đang áp' : '✓ Đã lưu'}</button>`
-            : `<button type="button" class="voucher-apply-btn" onclick="applyVoucherCode('HAVANA10', ${isCart ? 'false' : 'true'})">${isCart ? 'Áp dụng' : 'Lưu mã'}</button>`);
 
       const comboRejectMsg = eligibleSubtotal <= 0
         ? 'Không áp dụng cho hàng Sale / CTKM khác và Phụ Kiện.'
@@ -4932,33 +4913,6 @@
 
       return `
         <div class="vw-list">
-          <div class="vw-card ${isHavanaSaved && !havanaDisabled ? 'is-saved' : ''} ${havanaDisabled ? 'is-disabled' : ''}" id="${prefix}Card_H10">
-            <div class="vw-ticket-row">
-              <div class="vw-stub">
-                <span class="vw-stub-val num">-10%</span>
-                <span class="vw-stub-tag">WEB</span>
-              </div>
-              <div class="vw-main">
-                <div class="vw-info">
-                  <div class="vw-top-line">
-                    <span class="vw-code-pill num">HAVANA10</span>
-                    <span class="vw-title">Giảm 10% đặt qua Website</span>
-                  </div>
-                  <div class="vw-sub">Từ 1 SP nguyên giá • Không chồng CTKM</div>
-                  <div class="vw-meta-row">
-                    <button type="button" class="vw-cond-toggle" onclick="toggleVoucherTerms('${prefix}Card_H10', this)">Điều kiện ▾</button>
-                  </div>
-                </div>
-                ${havanaBtn}
-              </div>
-            </div>
-            <div class="vw-terms">
-              • Áp dụng cho sản phẩm <strong>nguyên giá</strong> (Áo dài, Áo, Quần, Váy, Set & Đầm).<br/>
-              • <strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá / CTKM khác.<br/>
-              • <strong>Không áp dụng chồng chương trình</strong> với gói Combo và không kèm Freeship (phí ship 16.000đ).
-            </div>
-          </div>
-
           <div class="vw-card ${isComboSaved && !comboDisabled ? 'is-saved' : ''} ${comboDisabled ? 'is-disabled' : ''}" id="${prefix}Card_COMBO">
             <div class="vw-ticket-row">
               <div class="vw-stub">
@@ -4986,7 +4940,7 @@
             <div class="vw-terms">
               • Tự động áp đúng mức giảm theo số lượng SP nguyên giá: <strong>2 SP (-5%) • 3 SP (-7%) • 5 SP (-10%) • 10–29 SP (-15%) • 30+ SP (-20%)</strong>.<br/>
               • <strong>Không áp dụng</strong> với Phụ Kiện và sản phẩm đang giảm giá / CTKM khác.<br/>
-              • <strong>Không áp dụng chồng chương trình</strong> với mã HAVANA10 và không kèm Freeship (phí ship 16.000đ).
+              • <strong>Không áp dụng chồng chương trình</strong> khuyến mãi khác và không kèm Freeship (phí ship 16.000đ).
             </div>
           </div>
         </div>
@@ -6474,7 +6428,7 @@
       if (!box) return;
       const activeTab = ['voucher', 'policy', 'size', 'stores'].includes(type) ? type : 'policy';
       const headerMeta = {
-        voucher: { title: 'Ví Voucher', sub: 'Hiện có 2 gói ưu đãi sẵn dùng — chỉ áp dụng 1 chương trình/đơn, không chồng CTKM.' },
+        voucher: { title: 'Ví Voucher', sub: 'Ưu đãi mua nhiều giảm thêm đến 20% — chỉ áp dụng 1 chương trình/đơn, không chồng CTKM.' },
         policy: { title: 'Chính Sách Đổi Trả & Giao Hàng', sub: 'Havana cam kết trải nghiệm mua sắm an tâm như tại cửa hàng.' },
         size: { title: 'Hướng Dẫn Chọn Size Chuẩn Havana', sub: 'Thông số tham khảo cho nữ 18–24 tuổi (phân vân giữa 2 size hãy chọn nhỉnh hơn 1 size).' },
         stores: { title: 'Hệ Thống Cửa Hàng Havana', sub: 'Giờ mở cửa: 08:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ Nhật).' }
