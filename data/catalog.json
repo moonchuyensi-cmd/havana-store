@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:22:02+07:00",
+  "updated_at": "2026-12-26T05:07:51+07:00",
   "sync_rules": {
     "min_year": 2026,
     "min_stock_gt": 3
@@ -31619,12 +31619,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 134,
+      "stock": 133,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 113
+          "qty": 112
         },
         {
           "id": 733785,
@@ -31656,12 +31656,12 @@
         {
           "color": "Nâu",
           "size": "Freesize",
-          "stock": 45,
+          "stock": 44,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 41
+              "qty": 40
             },
             {
               "id": 733785,
@@ -31791,12 +31791,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 182,
+      "stock": 181,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 156
+          "qty": 155
         },
         {
           "id": 733785,
@@ -31865,12 +31865,12 @@
         {
           "color": "Đỏ",
           "size": "Freesize",
-          "stock": 110,
+          "stock": 109,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 99
+              "qty": 98
             },
             {
               "id": 733785,
@@ -81938,12 +81938,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 57,
+      "stock": 58,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 53
+          "qty": 54
         },
         {
           "id": 733785,
@@ -81975,12 +81975,12 @@
         {
           "color": "Kem",
           "size": "Freesize",
-          "stock": 57,
+          "stock": 58,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 53
+              "qty": 54
             },
             {
               "id": 733785,
@@ -106691,12 +106691,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 615,
+      "stock": 614,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 605
+          "qty": 604
         },
         {
           "id": 733785,
@@ -106728,12 +106728,12 @@
         {
           "color": "Be",
           "size": "Freesize",
-          "stock": 610,
+          "stock": 609,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 605
+              "qty": 604
             },
             {
               "id": 733785,
@@ -107108,12 +107108,12 @@
         {
           "color": "Nâu",
           "size": "M",
-          "stock": 146,
+          "stock": 145,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 146
+              "qty": 145
             },
             {
               "id": 733785,
@@ -107219,12 +107219,12 @@
         {
           "color": "Kem",
           "size": "M",
-          "stock": 73,
+          "stock": 74,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 61
+              "qty": 62
             },
             {
               "id": 733785,
@@ -108946,12 +108946,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 12,
+      "stock": 11,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 12
+          "qty": 11
         },
         {
           "id": 733785,
@@ -108983,12 +108983,12 @@
         {
           "color": "Trắng",
           "size": "Freesize",
-          "stock": 12,
+          "stock": 11,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 12
+              "qty": 11
             },
             {
               "id": 733785,
@@ -116370,12 +116370,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 18,
+      "stock": 19,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 0
+          "qty": 1
         },
         {
           "id": 733785,
@@ -116407,12 +116407,12 @@
         {
           "color": "Be",
           "size": "Freesize",
-          "stock": 18,
+          "stock": 19,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 0
+              "qty": 1
             },
             {
               "id": 733785,
@@ -116678,12 +116678,12 @@
         "S",
         "M"
       ],
-      "stock": 259,
+      "stock": 258,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 239
+          "qty": 238
         },
         {
           "id": 733785,
@@ -116752,12 +116752,12 @@
         {
           "color": "Be",
           "size": "M",
-          "stock": 107,
+          "stock": 106,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 96
+              "qty": 95
             },
             {
               "id": 733785,
@@ -122460,12 +122460,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 95,
+      "stock": 94,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 64
+          "qty": 63
         },
         {
           "id": 733785,
@@ -122497,12 +122497,12 @@
         {
           "color": "Be quần be",
           "size": "Freesize",
-          "stock": 59,
+          "stock": 58,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 43
+              "qty": 42
             },
             {
               "id": 733785,
@@ -124450,12 +124450,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 239,
+      "stock": 240,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 200
+          "qty": 201
         },
         {
           "id": 733785,
@@ -124561,12 +124561,12 @@
         {
           "color": "Be quần Xanh Dương",
           "size": "Freesize",
-          "stock": 75,
+          "stock": 76,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 61
+              "qty": 62
             },
             {
               "id": 733785,
@@ -125234,12 +125234,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 1232,
+      "stock": 1228,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1209
+          "qty": 1205
         },
         {
           "id": 733785,
@@ -125271,12 +125271,12 @@
         {
           "color": "Trắng",
           "size": "Freesize",
-          "stock": 1046,
+          "stock": 1043,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 1033
+              "qty": 1030
             },
             {
               "id": 733785,
@@ -125308,12 +125308,12 @@
         {
           "color": "Ghi",
           "size": "Freesize",
-          "stock": 186,
+          "stock": 185,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 176
+              "qty": 175
             },
             {
               "id": 733785,
@@ -131383,12 +131383,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 234,
+      "stock": 235,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 228
+          "qty": 229
         },
         {
           "id": 733785,
@@ -131457,12 +131457,12 @@
         {
           "color": "Xanh Lá quần Xanh Lá",
           "size": "Freesize",
-          "stock": 166,
+          "stock": 167,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 166
+              "qty": 167
             },
             {
               "id": 733785,
@@ -132940,12 +132940,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 277,
+      "stock": 278,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 242
+          "qty": 243
         },
         {
           "id": 733785,
@@ -132977,12 +132977,12 @@
         {
           "color": "Vàng quần hồng",
           "size": "Freesize",
-          "stock": 163,
+          "stock": 164,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 151
+              "qty": 152
             },
             {
               "id": 733785,
@@ -133014,12 +133014,12 @@
         {
           "color": "Be quần xanh lá",
           "size": "Freesize",
-          "stock": 78,
+          "stock": 79,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 63
+              "qty": 64
             },
             {
               "id": 733785,
@@ -133051,12 +133051,12 @@
         {
           "color": "Hồng quần xanh dương",
           "size": "Freesize",
-          "stock": 36,
+          "stock": 35,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 28
+              "qty": 27
             },
             {
               "id": 733785,
@@ -137596,12 +137596,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 181,
+      "stock": 180,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 126
+          "qty": 125
         },
         {
           "id": 733785,
@@ -137670,12 +137670,12 @@
         {
           "color": "Hồng quần Xanh Lá",
           "size": "Freesize",
-          "stock": 55,
+          "stock": 54,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 36
+              "qty": 35
             },
             {
               "id": 733785,
@@ -141370,12 +141370,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 116,
+      "stock": 115,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 101
+          "qty": 100
         },
         {
           "id": 733785,
@@ -141407,12 +141407,12 @@
         {
           "color": "Xanh Mint quần Hồng",
           "size": "Freesize",
-          "stock": 41,
+          "stock": 40,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 33
+              "qty": 32
             },
             {
               "id": 733785,
@@ -154675,12 +154675,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 1573,
+      "stock": 1568,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1556
+          "qty": 1551
         },
         {
           "id": 733785,
@@ -154712,12 +154712,12 @@
         {
           "color": "Be xanh mint",
           "size": "Freesize",
-          "stock": 1573,
+          "stock": 1568,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 1556
+              "qty": 1551
             },
             {
               "id": 733785,
@@ -155349,12 +155349,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 61,
+      "stock": 60,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 52
+          "qty": 51
         },
         {
           "id": 733785,
@@ -155386,12 +155386,12 @@
         {
           "color": "Xanh Lá",
           "size": "Freesize",
-          "stock": 61,
+          "stock": 60,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 52
+              "qty": 51
             },
             {
               "id": 733785,
@@ -157078,12 +157078,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 75,
+      "stock": 74,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 44
+          "qty": 43
         },
         {
           "id": 733785,
@@ -157115,12 +157115,12 @@
         {
           "color": "Xanh đen",
           "size": "Freesize",
-          "stock": 63,
+          "stock": 62,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 44
+              "qty": 43
             },
             {
               "id": 733785,
@@ -165027,12 +165027,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 17,
+      "stock": 16,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 1
+          "qty": 0
         },
         {
           "id": 733785,
@@ -165101,12 +165101,12 @@
         {
           "color": "Xám",
           "size": "Freesize",
-          "stock": 9,
+          "stock": 8,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 1
+              "qty": 0
             },
             {
               "id": 733785,
@@ -180301,12 +180301,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 685,
+      "stock": 683,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 674
+          "qty": 672
         },
         {
           "id": 733785,
@@ -180375,12 +180375,12 @@
         {
           "color": "Kem Choàng Trắng",
           "size": "Freesize",
-          "stock": 219,
+          "stock": 218,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 214
+              "qty": 213
             },
             {
               "id": 733785,
@@ -180412,12 +180412,12 @@
         {
           "color": "Kem Choàng Be",
           "size": "Freesize",
-          "stock": 136,
+          "stock": 135,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 132
+              "qty": 131
             },
             {
               "id": 733785,
@@ -186496,12 +186496,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 57,
+      "stock": 55,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 57
+          "qty": 55
         },
         {
           "id": 733785,
@@ -186533,12 +186533,12 @@
         {
           "color": "Trắng",
           "size": "Freesize",
-          "stock": 57,
+          "stock": 55,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 57
+              "qty": 55
             },
             {
               "id": 733785,
@@ -195399,12 +195399,12 @@
       "sizes": [
         "Freesize"
       ],
-      "stock": 152,
+      "stock": 150,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 143
+          "qty": 141
         },
         {
           "id": 733785,
@@ -195436,12 +195436,12 @@
         {
           "color": "Xanh Đen",
           "size": "Freesize",
-          "stock": 152,
+          "stock": 150,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 143
+              "qty": 141
             },
             {
               "id": 733785,
@@ -195495,12 +195495,12 @@
         "S",
         "M"
       ],
-      "stock": 761,
+      "stock": 758,
       "branch_stocks": [
         {
           "id": 587139,
           "name": "HAVANA",
-          "qty": 741
+          "qty": 738
         },
         {
           "id": 733785,
@@ -195532,12 +195532,12 @@
         {
           "color": "Trắng",
           "size": "S",
-          "stock": 248,
+          "stock": 246,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 239
+              "qty": 237
             },
             {
               "id": 733785,
@@ -195569,12 +195569,12 @@
         {
           "color": "Trắng",
           "size": "M",
-          "stock": 513,
+          "stock": 512,
           "branch_stocks": [
             {
               "id": 587139,
               "name": "HAVANA",
-              "qty": 502
+              "qty": 501
             },
             {
               "id": 733785,
