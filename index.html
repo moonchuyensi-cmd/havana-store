@@ -594,71 +594,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Main Promo Banner (Slide 0 — Đại Tiệc Giáng Sinh, xuất hiện đầu tiên) */
-    .hero-slide.s0 {
-      background: var(--cream);
-    }
-    .hero-slide.s0 .hero-eyebrow {
-      color: #1B4332;
-      border-color: rgba(27, 67, 50, 0.35);
-      background: #F4F9F7;
-    }
-    .hero-slide.s0 .btn-editorial.noel-red {
-      background: #9E1B24;
-      color: #FFFFFF;
-    }
-    .hero-slide.s0 .btn-editorial.noel-red:hover {
-      background: #81151D;
-    }
-    @media (min-width: 768px) {
-      .hero-slide.s0 .hero-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 32px;
-        padding: 18px 0 36px;
-        align-items: center;
-      }
-      .hero-slide.s0 .hero-desc {
-        max-width: 420px;
-      }
-      .hero-slide.s0 .hero-visual-single {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .hero-slide.s0 .hero-single-card.s0-card {
-        width: 100%;
-        max-width: 440px;
-        aspect-ratio: 4 / 3;
-        border-radius: var(--r-md);
-        overflow: hidden;
-        background: #F5F2EB;
-        border: 1px solid rgba(27, 67, 50, 0.14);
-        box-shadow: 0 12px 28px rgba(22, 34, 34, 0.1);
-        cursor: pointer;
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .hero-slide.s0 .hero-single-card.s0-card img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .hero-slide.s0 .hero-single-card.s0-card:hover img {
-        transform: scale(1.03);
-      }
-    }
-    @media (min-width: 1100px) {
-      .hero-slide.s0 .hero-single-card.s0-card {
-        max-width: 480px;
-      }
-    }
-
     /* Unified Single-Card Editorial Layout (Slide 2 — Áo Kiểu, đồng bộ bố cục Slide 3) */
     .hero-slide.s2 {
       background: var(--cream);
@@ -2900,16 +2835,6 @@
       .hero-visual-strip.style-polaroid .hero-card::before { width: 46px; height: 15px; top: -8px; }
       .hero-visual-strip.style-polaroid .hero-card-label { font-size: var(--text-2xs); bottom: 6px; }
 
-      .hero-slide.s0 .hero-single-card.s0-card {
-        border-radius: var(--r-md);
-        background: #F5F2EB;
-        border: 1px solid rgba(27, 67, 50, 0.14);
-        box-shadow: 0 10px 24px rgba(22, 34, 34, 0.1);
-      }
-      .hero-slide.s0 .hero-single-card.s0-card img {
-        object-fit: cover;
-        mix-blend-mode: normal;
-      }
       .hero-slide.s2 .hero-single-card.s2-card {
         border-radius: var(--r-md);
         background: #D2ECE9;
@@ -2947,396 +2872,9 @@
     }
 
     /* =========================================================================
-       NOEL CAMPAIGN MODULE (Loaded via noel/campaign.js)
-       ========================================================================= */
-    .noel-promo-strip {
-      display: none;
-      background: linear-gradient(90deg, #1B4332 0%, #153628 55%, #1B4332 100%);
-      color: #FAF9F5;
-      border-bottom: 1.5px solid #C89B3C;
-      padding: 8px 0;
-      cursor: pointer;
-    }
-    body.noel-active .noel-promo-strip { display: block; }
-    .noel-strip-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12px;
-    }
-    .noel-strip-txt {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .noel-strip-txt strong { color: #F7D98C; }
-    .noel-strip-btns { display: inline-flex; align-items: center; gap: 6px; }
-    .noel-strip-btn {
-      border: 1px solid rgba(247, 217, 140, 0.55);
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    .noel-strip-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .noel-strip-btn.cta {
-      background: #9E1B24;
-      border-color: #9E1B24;
-      color: #FFFFFF;
-    }
-    .noel-strip-btn.cta:hover { background: #81151D; }
-
-    .noel-popup-backdrop {
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 14px !important;
-      z-index: 85 !important;
-    }
-    .noel-popup-card {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      max-height: 92dvh;
-      background: var(--cream);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      animation: noelPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes noelPopIn {
-      from { opacity: 0; transform: scale(0.92) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .noel-popup-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 5;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: rgba(27, 67, 50, 0.88);
-      color: #FFFFFF;
-      font-size: 18px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .noel-popup-media {
-      position: relative;
-      width: 100%;
-      max-height: 74dvh;
-      background: #ECF7F7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .noel-popup-media img {
-      width: 100%;
-      height: auto;
-      max-height: 74dvh;
-      object-fit: contain;
-      display: block;
-    }
-    /* GPU-accelerated Snow & Twinkling Sparkles (only runs while popup is open) */
-    .noel-fx-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 3;
-      contain: layout style paint;
-    }
-    .noel-flake {
-      position: absolute;
-      top: -12px;
-      left: var(--x, 50%);
-      width: var(--sz, 5px);
-      height: var(--sz, 5px);
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, rgba(255, 255, 255, 0.88) 55%, rgba(255, 255, 255, 0) 100%);
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: noelSnowFall var(--dur, 7s) linear var(--del, 0s) infinite;
-      animation-play-state: paused;
-    }
-    .noel-popup-backdrop.open .noel-flake {
-      animation-play-state: running;
-    }
-    @keyframes noelSnowFall {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -8px, 0) scale(0.85);
-      }
-      12% {
-        opacity: var(--op, 0.85);
-      }
-      50% {
-        transform: translate3d(var(--sway, 14px), 240px, 0) scale(1);
-      }
-      88% {
-        opacity: var(--op, 0.85);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(calc(var(--sway, 14px) * -0.6), 540px, 0) scale(0.75);
-      }
-    }
-    .noel-sparkle {
-      position: absolute;
-      left: var(--x, 50%);
-      top: var(--y, 20%);
-      width: var(--sz, 14px);
-      height: var(--sz, 14px);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: noelTwinkle var(--dur, 2.8s) ease-in-out var(--del, 0s) infinite;
-      animation-play-state: paused;
-    }
-    .noel-sparkle::before,
-    .noel-sparkle::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      background: radial-gradient(circle, #FFFFFF 0%, #FFF6D1 48%, rgba(255, 246, 209, 0) 75%);
-      border-radius: 999px;
-    }
-    .noel-sparkle::before {
-      width: 100%;
-      height: 22%;
-    }
-    .noel-sparkle::after {
-      width: 22%;
-      height: 100%;
-    }
-    .noel-popup-backdrop.open .noel-sparkle {
-      animation-play-state: running;
-    }
-    @keyframes noelTwinkle {
-      0%, 100% {
-        opacity: 0;
-        transform: scale(0.35) rotate(0deg);
-      }
-      45%, 55% {
-        opacity: 0.95;
-        transform: scale(1.1) rotate(45deg);
-      }
-    }
-    .noel-shimmer-sweep {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.24) 50%, transparent 64%);
-      transform: translate3d(-120%, 0, 0);
-      will-change: transform;
-      animation: noelShimmerSweep 5.6s ease-in-out 0.8s infinite;
-      animation-play-state: paused;
-    }
-    .noel-popup-backdrop.open .noel-shimmer-sweep {
-      animation-play-state: running;
-    }
-    @keyframes noelShimmerSweep {
-      0%, 58% { transform: translate3d(-120%, 0, 0); }
-      100% { transform: translate3d(130%, 0, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .noel-flake, .noel-sparkle, .noel-shimmer-sweep {
-        animation: none !important;
-        display: none !important;
-      }
-    }
-    .noel-popup-actions {
-      padding: 11px 14px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .noel-popup-actions button {
-      border-radius: var(--r-pill);
-      padding: 11px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-    .noel-popup-actions button:active {
-      transform: scale(0.97);
-    }
-    .noel-btn-main {
-      border: 0;
-      background: #3B8E8D;
-      color: #FFFFFF;
-    }
-    .noel-btn-shoe {
-      border: 0;
-      background: #B8293D;
-      color: #FFFFFF;
-    }
-    .cart-noel-box {
-      background: linear-gradient(135deg, #FBF7EE 0%, #ECF7F7 100%);
-      border: 1.5px solid #1B4332;
-      border-radius: var(--r-sm);
-      padding: 10px 12px;
-      margin: 10px 0;
-      font-size: 12px;
-    }
-    .cart-noel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-weight: 800;
-      color: #1B4332;
-      margin-bottom: 5px;
-    }
-    .cart-noel-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: #DFECE8;
-      overflow: hidden;
-      margin: 6px 0;
-    }
-    .cart-noel-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #3B8E8D 0%, #1B4332 60%, #9E1B24 100%);
-      transition: width 0.3s ease;
-    }
-    .cart-noel-cta {
-      margin-top: 6px;
-      border: 0;
-      background: #9E1B24;
-      color: #FFFFFF;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .cart-noel-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: #FDF1F2;
-      border: 1px solid rgba(158, 27, 36, 0.28);
-      color: #9E1B24;
-      font-size: 10.5px;
-      font-weight: 800;
-    }
-    .cart-noel-tag.soft {
-      background: #ECF7F7;
-      border-color: rgba(27, 67, 50, 0.22);
-      color: #1B4332;
-      font-weight: 700;
-    }
-    .cart-item-price-row {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: 2px;
-    }
-    .cart-item-price-promo {
-      font-weight: 800;
-      font-size: 14px;
-      color: #9E1B24;
-    }
-    .cart-item-price-old {
-      font-size: 11.5px;
-      color: var(--muted);
-      text-decoration: line-through;
-      font-weight: 500;
-    }
-    .cart-vw-accordion {
-      background: var(--surface);
-      border: 1px solid var(--line-warm);
-      border-radius: var(--r-sm);
-      margin: 10px 0 12px;
-      overflow: hidden;
-    }
-    .cart-vw-summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-      user-select: none;
-    }
-    .cart-vw-summary::-webkit-details-marker { display: none; }
-    .cart-vw-summary-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
-    .cart-vw-summary-ico {
-      color: #E11D48;
-      display: inline-flex;
-      align-items: center;
-    }
-    .cart-vw-summary-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .cart-vw-active-pill {
-      background: var(--mint-soft);
-      color: var(--mint-dark);
-      border: 1px solid var(--mint);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .cart-vw-chev {
-      display: inline-flex;
-      transition: transform 0.2s ease;
-    }
-    .cart-vw-accordion[open] .cart-vw-chev {
-      transform: rotate(180deg);
-    }
-    .cart-vw-body {
-      padding: 2px 10px 10px;
-      border-top: 1px dashed var(--line-warm);
-      background: var(--cream);
-    }
-
-    /* =========================================================================
        9. VISUAL POLISH v4 — Harmonized Typography Scale & Clean Mobile Layout
        ========================================================================= */
     /* Keep scrolling marquee visible at top of page */
-
-    .noel-txt-mobile { display: none; }
-    .noel-txt-desktop { display: inline; }
 
     /* Single-row balanced sticky footer in Detail Modal */
     .dm-footer-row {
@@ -3370,26 +2908,6 @@
 
     /* Harmonized typography & clean density on Mobile (<= 767px) */
     @media (max-width: 767px) {
-      .noel-txt-desktop { display: none; }
-      .noel-txt-mobile { display: inline; }
-      .noel-promo-strip { padding: 6px 0; }
-      .noel-strip-inner {
-        flex-wrap: nowrap;
-        gap: 6px;
-        font-size: 11.5px;
-      }
-      .noel-strip-txt {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        min-width: 0;
-      }
-      .noel-strip-btns { gap: 5px; flex-shrink: 0; }
-      .noel-strip-btn {
-        padding: 4px 9px;
-        font-size: 10.5px;
-      }
-
       /* Cleaner Hero on mobile: less text clutter, focus on visuals */
       .hero-eyebrow,
       .hero-desc { display: none; }
@@ -3540,14 +3058,6 @@
     body[data-ui-style="soft-shadow"] .trust-ico {
       border: 1px solid rgba(59, 142, 141, 0.12);
       box-shadow: 0 2px 7px rgba(22, 34, 34, 0.05);
-    }
-    body[data-ui-style="soft-shadow"] .noel-strip-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    }
-    body[data-ui-style="soft-shadow"] .noel-strip-btn.cta {
-      border: 0;
-      box-shadow: 0 2px 8px rgba(158, 27, 36, 0.32);
     }
 
     /* Option 2: Hairline — viền cực mảnh 0.75px, phẳng không bóng */
@@ -3721,15 +3231,6 @@
       background: linear-gradient(135deg, rgba(59, 142, 141, 0.94) 0%, rgba(44, 118, 117, 0.98) 100%);
       border-color: rgba(255, 255, 255, 0.35);
       color: #FFFFFF;
-    }
-    body[data-ui-style="mint-liquid"] .noel-strip-btn {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    body[data-ui-style="mint-liquid"] .noel-strip-btn.cta {
-      border: 0;
-      box-shadow: 0 2px 8px rgba(158, 27, 36, 0.32);
     }
     @media (max-width: 767px) {
       body[data-ui-style="mint-liquid"] .trust-ico {
@@ -3935,12 +3436,6 @@
       imgEl.onerror = null;
       imgEl.src = HERO_SVG_FALLBACK;
     }
-    function handleHeroNoelError(imgEl) {
-      if (tryNextImageExt(imgEl)) return;
-      if (tryHeroGitHubFallback(imgEl)) return;
-      imgEl.onerror = null;
-      imgEl.src = HERO_SVG_FALLBACK;
-    }
   </script>
 </head>
 <body data-ui-style="mint-liquid">
@@ -4010,45 +3505,16 @@
     </div>
   </header>
 
-  <!-- NOEL CAMPAIGN STRIP (Quản lý bật/tắt tại noel/campaign.js) -->
-  <div class="noel-promo-strip" id="noelPromoStrip" onclick="openNoelPopup()" role="button" tabindex="0" title="Chạm để xem chi tiết Đại Tiệc Giáng Sinh">
-    <div class="container noel-strip-inner">
-      <div class="noel-strip-txt">
-        <span class="noel-txt-desktop">🎄 <strong>ĐẠI TIỆC GIÁNG SINH (<span id="noelDateLabel">17.12 – 20.12</span>):</strong> Mua 3 quần áo <strong>TẶNG 1 ĐÔI GIÀY 0Đ</strong> • Mua 2 giảm 60% • Mua 1 giảm 30%</span>
-        <span class="noel-txt-mobile">🎄 <strong>Noel <span id="noelDateLabelMob">17–20.12</span>:</strong> Mua 3 tặng giày <strong>0đ</strong></span>
-      </div>
-    </div>
-  </div>
-
   <!-- HERO SLIDER -->
   <section class="hero-slider" id="top" onmouseenter="pauseHeroSlider()" onmouseleave="startHeroSlider()">
     <div class="hero-track" id="heroTrack">
-      <div class="hero-slide s0" data-slide-niche="all">
-        <div class="container hero-grid">
-          <div>
-            <span class="hero-eyebrow">ĐẠI TIỆC GIÁNG SINH • 17.12 – 20.12</span>
-            <h1 class="hero-title">MUA QUẦN ÁO TẶNG GIÀY DÉP 0Đ</h1>
-            <p class="hero-desc">Mua 3 quần áo bất kì tặng ngay 1 đôi giày 0đ • Mua 2 giảm 60% • Mua 1 giảm 30%.</p>
-            <div class="hero-cta-row">
-              <button class="btn-editorial" onclick="scrollToCatalog()">Chọn Quần Áo</button>
-              <button class="btn-editorial noel-red" onclick="jumpToNicheSub('phu-kien', 'giay-dep')">Xem Giày Tặng 0đ</button>
-            </div>
-          </div>
-          <div class="hero-visual-single">
-            <div class="hero-single-card s0-card" onclick="openNoelPopup()" role="button" tabindex="0" aria-label="Đại Tiệc Giáng Sinh Mua Quần Áo Tặng Giày Dép 0đ">
-              <img id="heroCardNoelFeature" src="images/noel-banner.jpeg?v=202612171" decoding="async" fetchpriority="high" data-base="images/noel-banner" data-exts="jpeg,jpg,png,webp" data-fallback-niche="phu-kien" data-fallback-sub="giay-dep" data-fallback-idx="0" alt="Đại Tiệc Giáng Sinh Havana Mua Quần Áo Tặng Giày Dép 0đ" onerror="handleHeroNoelError(this)" />
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="hero-slide s1" data-slide-niche="ao-dai">
         <img class="hero-bg-blur" src="images/banner.jpeg" data-base="images/banner" data-exts="jpeg,jpg,png,webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" onerror="handleHeroBgError(this)" />
         <div class="hero-bg-scrim"></div>
         <div class="container hero-grid">
           <div>
             <span class="hero-eyebrow">BỘ SƯU TẬP ÁO DÀI • 2026</span>
-            <h2 class="hero-title">ÁO DÀI THIẾT KẾ</h2>
+            <h1 class="hero-title">ÁO DÀI THIẾT KẾ</h1>
             <p class="hero-desc">Giao thoa giữa nét truyền thống và tinh thần hiện đại, mang đến vẻ đẹp trẻ trung, duyên dáng.</p>
             <div class="hero-cta-row">
               <button class="btn-editorial" onclick="jumpToNiche('ao-dai')">Áo Dài Thiết Kế</button>
@@ -4112,10 +3578,9 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>
     <div class="hero-dots" id="heroDots">
-      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Đại Tiệc Giáng Sinh"></button>
-      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Áo Dài"></button>
-      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Áo Kiểu"></button>
-      <button class="hero-dot" onclick="goHeroSlide(3)" aria-label="Phụ Kiện"></button>
+      <button class="hero-dot active" onclick="goHeroSlide(0)" aria-label="Áo Dài"></button>
+      <button class="hero-dot" onclick="goHeroSlide(1)" aria-label="Áo Kiểu"></button>
+      <button class="hero-dot" onclick="goHeroSlide(2)" aria-label="Phụ Kiện"></button>
     </div>
   </section>
 
@@ -4361,20 +3826,6 @@
   </div>
 
   <!-- MODALS -->
-  <div class="backdrop noel-popup-backdrop" id="noelPopupBackdrop" onclick="if(event.target===this) closeNoelPopup()">
-    <div class="noel-popup-card">
-      <button type="button" class="noel-popup-close" onclick="closeNoelPopup()" aria-label="Đóng">×</button>
-      <div class="noel-popup-media" id="noelPopupMedia">
-        <img id="noelPopupImg" src="noel/popup-noel.jpeg?v=20261216" alt="Đại Tiệc Giáng Sinh Havana 17.12 - 20.12" onerror="handleNoelPopupImgErr(this)" />
-        <div class="noel-shimmer-sweep" aria-hidden="true"></div>
-        <div class="noel-fx-layer" id="noelPopupFx" aria-hidden="true"></div>
-      </div>
-      <div class="noel-popup-actions">
-        <button type="button" class="noel-btn-main" onclick="closeNoelPopup(); scrollToCatalog();">Chọn Quần Áo</button>
-        <button type="button" class="noel-btn-shoe" onclick="closeNoelPopup(); jumpToNicheSub('phu-kien', 'giay-dep');">Xem Giày Dép →</button>
-      </div>
-    </div>
-  </div>
   <div class="backdrop detail-backdrop" id="detailBackdrop" onclick="if(event.target===this) closeDetailModal()">
     <div class="detail-modal-card" id="detailContent"></div>
   </div>
@@ -4399,7 +3850,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="noel/campaign.js?v=2"></script>
   <script>
     /* =========================================================================
        UNIFIED LUCIDE-STYLE SVG ICON REGISTRY (2px stroke, round caps/joins)
@@ -4770,39 +4220,11 @@
       }
       const code = resolvedCode;
 
-      // Tich hop tinh uu dai Dai Tiec Giang Sinh (quan ly tai noel/campaign.js)
-      let noelActive = isNoelCampaignActive();
-      let noelClothesQty = 0;
-      let noelShoesQty = 0;
-      let noelDiscountPct = 0;
-      let noelDiscountAmount = 0;
-      let noelShoeTarget = null;
-      if (noelActive && cart.length) {
-        const shoesInCart = [];
-        cart.forEach(item => {
-          if (isCartItemClothing(item)) noelClothesQty += item.qty;
-          else if (isCartItemShoe(item)) {
-            noelShoesQty += item.qty;
-            shoesInCart.push(item);
-          }
-        });
-        const tiers = (window.HAVANA_NOEL_CAMPAIGN && window.HAVANA_NOEL_CAMPAIGN.tiers) || { 1: 30, 2: 60, 3: 100 };
-        noelDiscountPct = noelClothesQty >= 3 ? (tiers[3] || 100) : (noelClothesQty === 2 ? (tiers[2] || 60) : (noelClothesQty === 1 ? (tiers[1] || 30) : 0));
-        // Khong ap dung chong voi voucher khac -> neu chua ap voucher va co giay thi tu tru tien giay
-        if (noelDiscountPct > 0 && shoesInCart.length > 0 && voucherDiscount === 0) {
-          noelShoeTarget = [...shoesInCart].sort((a, b) => b.price - a.price)[0];
-          noelDiscountAmount = Math.round(noelShoeTarget.price * (noelDiscountPct / 100));
-        }
-      }
-
-      const totalDiscount = voucherDiscount + noelDiscountAmount;
-      const afterDiscount = Math.max(0, subtotal - totalDiscount);
+      const afterDiscount = Math.max(0, subtotal - voucherDiscount);
       const hasAppliedVoucher = voucherDiscount > 0;
-      const hasNoelPromo = noelDiscountAmount > 0;
-      const fullPriceAfterDiscount = Math.max(0, fullPriceSubtotal - totalDiscount);
-      const noelShip = (window.HAVANA_NOEL_CAMPAIGN && window.HAVANA_NOEL_CAMPAIGN.shippingFee) || SHIPPING_FEE_UNDER_299K;
-      const shipFee = (cart.length > 0 && (hasAppliedVoucher || hasNoelPromo || fullPriceAfterDiscount < threshold))
-        ? (hasNoelPromo ? noelShip : SHIPPING_FEE_UNDER_299K)
+      const fullPriceAfterDiscount = Math.max(0, fullPriceSubtotal - voucherDiscount);
+      const shipFee = (cart.length > 0 && (hasAppliedVoucher || fullPriceAfterDiscount < threshold))
+        ? SHIPPING_FEE_UNDER_299K
         : 0;
       const grandTotal = afterDiscount + shipFee;
       return {
@@ -4815,13 +4237,6 @@
         voucherPercent,
         voucherStatus,
         voucherMsg,
-        noelActive,
-        noelClothesQty,
-        noelShoesQty,
-        noelDiscountPct,
-        noelDiscountAmount,
-        noelShoeTarget,
-        hasNoelPromo,
         afterDiscount,
         shipFee,
         grandTotal,
@@ -5114,14 +4529,6 @@
         y += itemH;
       });
 
-      if (t.noelDiscountAmount > 0) {
-        ctx.fillStyle = '#9E1B24';
-        ctx.font = '700 16px "Be Vietnam Pro", sans-serif';
-        ctx.fillText(`Đại Tiệc Giáng Sinh (${t.noelDiscountPct === 100 ? 'Tặng 1 đôi giày 0đ' : 'Giảm ' + t.noelDiscountPct + '% 1 đôi giày'})`, 36, y + 18);
-        const nStr = `-${formatVND(t.noelDiscountAmount)}`;
-        ctx.fillText(nStr, W - 36 - ctx.measureText(nStr).width, y + 18);
-        y += 30;
-      }
       if (t.voucherDiscount > 0) {
         ctx.fillStyle = '#0F766E';
         ctx.font = '700 16px "Be Vietnam Pro", sans-serif';
@@ -6182,9 +5589,7 @@
       }
       const t = computeCartTotals();
       const remain = Math.max(0, t.threshold - t.fullPriceAfterDiscount);
-      const shipHtml = t.hasNoelPromo
-        ? `${UI_ICONS.truck}<span>Phí vận chuyển ưu đãi CTKM: 16.000đ</span>`
-        : t.hasAppliedVoucher
+      const shipHtml = t.hasAppliedVoucher
         ? `${UI_ICONS.truck}<span>Đơn áp dụng mã ${t.code} không áp dụng Freeship • Phí vận chuyển 16.000đ</span>`
         : (remain === 0
             ? `${UI_ICONS.check}<span>Đơn hàng nguyên giá đã đủ ${formatVND(t.threshold)} • MIỄN PHÍ VẬN CHUYỂN!</span>`
@@ -6193,29 +5598,7 @@
                 : `${UI_ICONS.truck}<span>Đơn dưới ${formatVND(t.threshold)} phí ship 16.000đ • Mua thêm ${formatVND(remain)} hàng nguyên giá để Freeship</span>`));
 
       const vMsgClass = (t.voucherStatus === 'ok' || t.voucherStatus === 'partial') ? 'ok' : 'err';
-      const voucherSectionHtml = t.noelActive
-        ? `
-          <details class="cart-vw-accordion" ${t.hasAppliedVoucher ? 'open' : ''}>
-            <summary class="cart-vw-summary">
-              <span class="cart-vw-summary-left">
-                <span class="cart-vw-summary-ico" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
-                </span>
-                <span>Ví voucher Havana</span>
-              </span>
-              <span class="cart-vw-summary-right">
-                ${t.hasAppliedVoucher ? `<span class="cart-vw-active-pill num">Đang áp ${t.code}</span>` : ''}
-                <span class="cart-vw-chev">${UI_ICONS.chevDown}</span>
-              </span>
-            </summary>
-            <div class="cart-vw-body">
-              <div class="cart-vw-rule" style="margin:6px 0 8px;">Chỉ áp dụng 1 CTKM/đơn (dùng voucher sẽ thay ưu đãi Giáng Sinh)</div>
-              ${renderGroupedVoucherCards('cart')}
-              ${t.voucherMsg ? `<div class="cart-voucher-msg ${vMsgClass}" style="margin:2px 0 2px;">${t.voucherMsg}</div>` : ''}
-            </div>
-          </details>
-        `
-        : `
+      const voucherSectionHtml = `
           <div class="cart-vw-head">
             <span class="cart-vw-title">Ví voucher Havana</span>
             <span class="cart-vw-rule">Chỉ áp dụng 1 CTKM/đơn</span>
@@ -6234,30 +5617,11 @@
           ${cart.map((item, idx) => {
             const isSale = isCartItemOnSale(item);
             const isAcc = isCartItemAccessory(item);
-            const isShoe = t.noelActive && isCartItemShoe(item);
-            const isNoelTarget = Boolean(t.hasNoelPromo && t.noelShoeTarget && t.noelShoeTarget.key === item.key);
             const lineTotal = item.price * item.qty;
-
-            let priceHtml = `<div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(lineTotal)}</div>`;
-            let badgeHtml = '';
-
-            if (isNoelTarget) {
-              const afterNoel = Math.max(0, lineTotal - t.noelDiscountAmount);
-              priceHtml = `
-                <div class="cart-item-price-row num">
-                  <span class="cart-item-price-promo">${afterNoel === 0 ? '0đ' : formatVND(afterNoel)}</span>
-                  <span class="cart-item-price-old">${formatVND(lineTotal)}</span>
-                </div>`;
-              badgeHtml = `<span class="cart-noel-tag">🎁 ${t.noelDiscountPct === 100 ? 'Tặng 0đ (Noel)' : 'Đang giảm ' + t.noelDiscountPct + '% (Noel)'}</span>`;
-            } else if (isShoe && !t.hasAppliedVoucher) {
-              badgeHtml = t.noelClothesQty === 0
-                ? '<span class="cart-noel-tag soft">🎄 Mua thêm quần áo để giảm 30% – 0đ</span>'
-                : '';
-            } else {
-              badgeHtml = isSale
-                ? '<span class="cart-excl-tag">Hàng Sale • Không áp voucher</span>'
-                : (isAcc ? '<span class="cart-excl-tag">Phụ kiện • Không áp voucher</span>' : '');
-            }
+            const priceHtml = `<div class="num" style="font-weight:800;font-size:13.5px;margin-top:2px;">${formatVND(lineTotal)}</div>`;
+            const badgeHtml = isSale
+              ? '<span class="cart-excl-tag">Hàng Sale • Không áp voucher</span>'
+              : (isAcc ? '<span class="cart-excl-tag">Phụ kiện • Không áp voucher</span>' : '');
 
             return `
             <div class="cart-item">
@@ -6277,7 +5641,6 @@
           }).join('')}
         </div>
 
-        ${t.noelActive ? renderCartNoelBox(t) : ''}
         ${voucherSectionHtml}
 
         <div class="cart-summary-rows num">
@@ -6285,12 +5648,6 @@
             <span style="color:var(--ink-soft);">Tạm tính tiền hàng</span>
             <strong>${formatVND(t.subtotal)}</strong>
           </div>
-          ${t.noelDiscountAmount > 0 ? `
-            <div class="cart-summary-line" style="color:#9E1B24;">
-              <span>🎄 Đại Tiệc Giáng Sinh (${t.noelDiscountPct === 100 ? 'Tặng 1 đôi giày 0đ' : 'Giảm ' + t.noelDiscountPct + '% 1 đôi giày'})</span>
-              <strong>-${formatVND(t.noelDiscountAmount)}</strong>
-            </div>
-          ` : ''}
           ${t.voucherDiscount > 0 ? `
             <div class="cart-summary-line" style="color:var(--success);">
               <span>Voucher ${t.code} (-${t.voucherPercent}%)</span>
@@ -6349,7 +5706,6 @@
         ...cart.map((x, i) => `${i + 1}. [${x.code}] ${x.name} (${x.color} - Size ${x.size}) x${x.qty} = ${formatVND(x.price * x.qty)}`),
         '-------------------',
         `💵 Tạm tính: ${formatVND(t.subtotal)}`,
-        t.noelDiscountAmount > 0 ? `🎄 Đại Tiệc Giáng Sinh (${t.noelDiscountPct === 100 ? 'Tặng 1 đôi giày 0đ' : 'Giảm ' + t.noelDiscountPct + '% 1 đôi giày'}): -${formatVND(t.noelDiscountAmount)}` : '',
         t.voucherDiscount > 0 ? `🎟️ Voucher ${t.code} (-${t.voucherPercent}%): -${formatVND(t.voucherDiscount)}` : '',
         `🚚 Phí ship: ${t.shipFee > 0 ? formatVND(t.shipFee) : 'Miễn phí (Freeship)'}`,
         `💰 TỔNG THANH TOÁN: ${formatVND(t.grandTotal)}`
@@ -6659,163 +6015,6 @@
       if (needsRender) applyCatalogToUI();
     }
 
-    /* =========================================================================
-       NOEL CAMPAIGN CONTROLLER (Đọc cấu hình từ noel/campaign.js)
-       ========================================================================= */
-    function isNoelCampaignActive() {
-      return Boolean(window.HAVANA_NOEL_CAMPAIGN && window.HAVANA_NOEL_CAMPAIGN.enabled);
-    }
-    function isCartItemClothing(item) {
-      const prod = (catalog.products || []).find(p => p.code === item.code);
-      const niche = prod ? prod.niche : (item.niche || '');
-      return ['ao-dai', 'ao', 'quan-vay', 'set-dam'].includes(niche);
-    }
-    function isCartItemShoe(item) {
-      const prod = (catalog.products || []).find(p => p.code === item.code);
-      if (prod && prod.sub_niche === 'giay-dep') return true;
-      const nm = normalizeVN((prod && prod.name) || item.name || '');
-      return /giay|dep|sandal|boot|guoc|bup be|mary jane|cao got|sneaker|suc/.test(nm);
-    }
-    function renderCartNoelBox(t) {
-      const pctBar = Math.min(100, Math.round((Math.min(t.noelClothesQty, 3) / 3) * 100));
-      let statusLine = '';
-      if (t.noelClothesQty === 0) {
-        statusLine = 'Thêm <strong>1 quần áo</strong> giảm 30% • <strong>2 quần áo</strong> giảm 60% • <strong>3 quần áo</strong> tặng giày 0đ.';
-      } else if (t.noelClothesQty === 1) {
-        statusLine = 'Đã mở khóa <strong>GIẢM 30% giày</strong>! Thêm 1 món quần áo nữa giảm 60%.';
-      } else if (t.noelClothesQty === 2) {
-        statusLine = 'Đã mở khóa <strong>GIẢM 60% giày</strong>! Chỉ thiếu 1 món quần áo nữa nhận <strong>GIÀY 0Đ</strong>!';
-      } else {
-        statusLine = '🎉 Đã mở khóa <strong>TẶNG 1 ĐÔI GIÀY DÉP 0Đ</strong>!';
-      }
-      const needShoeBtn = (t.noelClothesQty >= 1 && t.noelShoesQty === 0)
-        ? `<button type="button" class="cart-noel-cta" onclick="closeCartSheet(); jumpToNicheSub('phu-kien', 'giay-dep');">Chọn đôi giày ưu đãi ngay →</button>`
-        : (t.voucherDiscount > 0 && t.noelClothesQty >= 1 && t.noelShoesQty >= 1
-            ? `<div style="margin-top:4px;color:var(--warn);font-size:11px;">Đang áp Voucher ${t.code} — gỡ voucher nếu muốn dùng ưu đãi Giáng Sinh.</div>`
-            : '');
-      return `
-        <div class="cart-noel-box">
-          <div class="cart-noel-head">
-            <span>🎄 Đại Tiệc Giáng Sinh (${(window.HAVANA_NOEL_CAMPAIGN && window.HAVANA_NOEL_CAMPAIGN.dateRange) || '17.12 – 20.12'})</span>
-            <span class="num">${Math.min(t.noelClothesQty, 3)}/3 quần áo</span>
-          </div>
-          <div class="cart-noel-bar"><div class="cart-noel-fill" style="width:${pctBar}%"></div></div>
-          <div style="color:var(--ink-soft);line-height:1.45;">${statusLine}</div>
-          ${needShoeBtn}
-        </div>
-      `;
-    }
-    function withNoelCacheBust(url) {
-      if (!url) return '';
-      const sep = url.includes('?') ? '&' : '?';
-      return `${url}${sep}v=${Math.floor(Date.now() / 60000)}`;
-    }
-    let _noelPopupImgIdx = 0;
-    function getNoelPopupCandidates() {
-      const cfgImgs = (window.HAVANA_NOEL_CAMPAIGN && Array.isArray(window.HAVANA_NOEL_CAMPAIGN.popupImages))
-        ? window.HAVANA_NOEL_CAMPAIGN.popupImages
-        : [];
-      const defaults = ['noel/popup-noel.jpeg', 'noel/popup-noel.jpg', 'noel/popup-noel.png', 'noel/popup-noel.webp'];
-      const merged = [];
-      [...cfgImgs, ...defaults].forEach(u => { if (u && !merged.includes(u)) merged.push(u); });
-      return merged;
-    }
-    function handleNoelPopupImgErr(imgEl) {
-      const imgs = getNoelPopupCandidates();
-      _noelPopupImgIdx += 1;
-      if (_noelPopupImgIdx < imgs.length) {
-        imgEl.src = withNoelCacheBust(imgs[_noelPopupImgIdx]);
-        return;
-      }
-      imgEl.onerror = null;
-      const wrap = document.getElementById('noelPopupMedia');
-      if (wrap) {
-        wrap.innerHTML = `
-          <div style="padding:26px 20px;text-align:center;width:100%;background:linear-gradient(160deg,#FAF9F5,#F1EBE0);">
-            <div style="font-size:12px;font-weight:800;letter-spacing:0.15em;color:#1B4332;">HAVANA</div>
-            <h2 style="margin:6px 0 14px;font-size:25px;color:#9E1B24;">ĐẠI TIỆC GIÁNG SINH</h2>
-            <div style="background:#1B4332;color:#fff;padding:15px;border-radius:14px;margin-bottom:10px;border:1.5px solid #C89B3C;">
-              <div style="font-size:19px;font-weight:800;color:#F7D98C;">TẶNG 1 ĐÔI GIÀY DÉP BẤT KÌ</div>
-              <div style="margin-top:6px;background:#FAF9F5;color:#162222;display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">Khi mua đơn 3 sản phẩm quần áo</div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-              <div style="background:#1B4332;color:#fff;padding:11px 8px;border-radius:12px;"><div style="font-size:17px;font-weight:800;color:#F7D98C;">GIẢM 60%</div><div style="font-size:11px;">Đơn 2 quần áo</div></div>
-              <div style="background:#3B8E8D;color:#fff;padding:11px 8px;border-radius:12px;"><div style="font-size:17px;font-weight:800;color:#F7D98C;">GIẢM 30%</div><div style="font-size:11px;">Đơn 1 quần áo</div></div>
-            </div>
-            <div style="font-size:12px;font-weight:700;color:#C89B3C;">✦ Áp dụng từ 17.12 – 20.12 ✦</div>
-          </div>
-        `;
-      }
-    }
-    let _noelFxBuilt = false;
-    function ensureNoelPopupFx() {
-      if (_noelFxBuilt) return;
-      const fx = document.getElementById('noelPopupFx');
-      if (!fx) return;
-      _noelFxBuilt = true;
-      const flakes = [
-        [6, 5, 6.8, -1.2, 12, 0.85], [14, 3.5, 8.2, -4.5, -10, 0.7], [22, 6, 7.4, -2.8, 16, 0.9],
-        [31, 4, 9.1, -6.1, -14, 0.65], [39, 5.5, 6.5, -0.5, 11, 0.85], [48, 3.5, 8.6, -3.4, -9, 0.75],
-        [56, 6.5, 7.2, -5.0, 15, 0.9], [64, 4, 9.4, -1.9, -12, 0.7], [72, 5, 6.9, -4.1, 13, 0.85],
-        [80, 4.5, 8.0, -2.2, -15, 0.75], [88, 6, 7.6, -6.4, 10, 0.88], [94, 3.5, 8.8, -0.9, -11, 0.68],
-        [18, 4.5, 10.2, -7.2, 14, 0.62], [44, 5, 9.8, -5.8, -13, 0.68], [69, 3.5, 10.5, -3.1, 12, 0.65],
-        [85, 5, 9.2, -8.0, -10, 0.72]
-      ];
-      const sparkles = [
-        [16, 12, 15, 2.6, 0.2], [84, 15, 16, 3.1, 1.1], [28, 34, 12, 2.4, 1.7],
-        [78, 42, 14, 2.9, 0.6], [14, 62, 13, 3.2, 2.1], [87, 68, 15, 2.5, 1.3],
-        [50, 22, 13, 2.8, 0.9]
-      ];
-      const frag = document.createDocumentFragment();
-      flakes.forEach(([x, sz, dur, del, sway, op]) => {
-        const s = document.createElement('span');
-        s.className = 'noel-flake';
-        s.style.cssText = `--x:${x}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s;--sway:${sway}px;--op:${op}`;
-        frag.appendChild(s);
-      });
-      sparkles.forEach(([x, y, sz, dur, del]) => {
-        const sp = document.createElement('span');
-        sp.className = 'noel-sparkle';
-        sp.style.cssText = `--x:${x}%;--y:${y}%;--sz:${sz}px;--dur:${dur}s;--del:${del}s`;
-        frag.appendChild(sp);
-      });
-      fx.appendChild(frag);
-    }
-    function openNoelPopup() {
-      const bd = document.getElementById('noelPopupBackdrop');
-      if (!bd) return;
-      ensureNoelPopupFx();
-      bd.classList.add('open');
-      document.body.classList.add('modal-open');
-    }
-    function closeNoelPopup() {
-      const bd = document.getElementById('noelPopupBackdrop');
-      if (bd) bd.classList.remove('open');
-      if (!document.getElementById('detailBackdrop').classList.contains('open') &&
-          !document.getElementById('cartBackdrop').classList.contains('open') &&
-          !document.getElementById('infoBackdrop').classList.contains('open')) {
-        document.body.classList.remove('modal-open');
-      }
-      try { sessionStorage.setItem('havana_noel_popup_seen', (window.HAVANA_NOEL_CAMPAIGN && window.HAVANA_NOEL_CAMPAIGN.id) || '1'); } catch (e) {}
-    }
-    function initNoelCampaign() {
-      if (!isNoelCampaignActive()) return;
-      document.body.classList.add('noel-active');
-      const cfg = window.HAVANA_NOEL_CAMPAIGN;
-      const dl = document.getElementById('noelDateLabel');
-      const dlm = document.getElementById('noelDateLabelMob');
-      if (dl && cfg.dateRange) dl.textContent = cfg.dateRange;
-      if (dlm && cfg.dateRange) dlm.textContent = cfg.dateRange.replace(/\s+/g, '');
-      const imgEl = document.getElementById('noelPopupImg');
-      const candidates = getNoelPopupCandidates();
-      if (imgEl && candidates[0]) {
-        _noelPopupImgIdx = 0;
-        imgEl.src = withNoelCacheBust(candidates[0]);
-      }
-      // Luôn bung popup ngay lập tức khi khách bấm vào link trang web
-      openNoelPopup();
-    }
-
     (function initApp() {
       const qs = new URLSearchParams(location.search);
       const uiStyle = qs.get('style');
@@ -6835,8 +6034,8 @@
       };
       syncHeaderHeight();
       window.addEventListener('resize', syncHeaderHeight, { passive: true });
+      try { sessionStorage.removeItem('havana_noel_popup_seen'); } catch (e) {}
       initHavanaTracking();
-      initNoelCampaign();
       updateFavUI();
       initHeroSlider();
       reloadCatalog();
